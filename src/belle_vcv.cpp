@@ -676,7 +676,7 @@ namespace Sapphire
                 nPolyChannels = 1;
                 recentAudio.initialize();
                 initializeEngines();
-                resetEngineSettings();
+                snapshotAllEngineSettings();
                 currentChannelCount = 0;
             }
 
@@ -764,7 +764,7 @@ namespace Sapphire
             void jsonSavePerEngineSettings(json_t* root)
             {
                 // Copy knob parameter values into the per-model persistent record.
-                saveSettingsForEngine(currentEngineIndex);
+                snapshotEngineSettings(currentEngineIndex);
                 json_object_set_new(root, "currentEngineIndex", json_integer(currentEngineIndex));
 
                 json_t* engineList = json_array();
@@ -862,7 +862,7 @@ namespace Sapphire
 
                 if (modelChangeSmoother.isDelayedActionReady() && changing)
                 {
-                    saveSettingsForEngine(currentEngineIndex);
+                    snapshotEngineSettings(currentEngineIndex);
 
                     // Silence the current engine before leaving.
                     // Otherwise it leaves residual energy in the system when we come back.
@@ -876,7 +876,15 @@ namespace Sapphire
             }
 
 
-            void saveSettingsForEngine(unsigned engineIndex)
+            void snapshotAllEngineSettings()
+            {
+                const unsigned n = engineCount();
+                for (unsigned i = 0; i < n; ++i)
+                    snapshotEngineSettings(i);
+            }
+
+
+            void snapshotEngineSettings(unsigned engineIndex)
             {
                 EngineInfo& info = polyEngineList.at(engineIndex);
                 info.attenRecords.clear();
@@ -907,15 +915,6 @@ namespace Sapphire
                     if (ShouldRestoreParameter(rec.attenId))
                         paramInfo.at(rec.attenId).context.persist = rec.persist;
             }
-
-
-            void resetEngineSettings()
-            {
-                const unsigned n = engineCount();
-                for (unsigned i = 0; i < n; ++i)
-                    saveSettingsForEngine(i);
-            }
-
 
 
             float updateChaos(float sampleRateHz, batch_t& batch)
