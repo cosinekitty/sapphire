@@ -410,169 +410,172 @@ namespace Sapphire
     };
 
 
+    template <typename mono_engine_t, unsigned MonoVoiceLog>
+    struct StereoSource
+    {
+        static constexpr unsigned MonoVoiceCount = (1 << MonoVoiceLog);
+        std::array<mono_engine_t, MonoVoiceCount> chorus;
+        std::array<StateVariableFilter<float>, MonoVoiceCount> lopass{};  // lazy-initialized via flag `needSnap`
+        AdsrEnvelope  envelope;
+        bool needSnap = true;
+        float lpResonance = 0.3;
+        float detuneWeight = 1;
+
+        void initialize(SapphireRandom& rand)
+        {
+            for (mono_engine_t& voice : chorus)
+                voice.initialize(rand);
+
+            envelope.initialize();
+            needSnap = true;        // initialize lopass filters right before processing the next audio frame
+        }
+
+        float saturation(float v, float d)
+        {
+            static constexpr float margin = 0.001;
+            static constexpr float headroom = PEAK_VOLTS * 1.05;
+
+            const float dabs = std::abs(d);
+            if (!chorus[0].supportsSaturation || (dabs <= margin))
+                return v;
+
+            const float x = v / headroom;
+            const float k = 1 + 5*dabs;
+            float y;
+            if (d > +margin)
+            {
+                y = std::tanh(k*x) / std::tanh(k);
+            }
+            else
+            {
+                static constexpr float R = 0.36;
+                static constexpr float Q = 2.5;
+                y = std::sin(R*(k + Q)*x);
+            }
+
+            y *= PEAK_VOLTS;
+
+            static constexpr float fade = 0.1;
+            const float u = (dabs - margin) / fade;
+            if (u >= 0 && u <= 1)
+                y = LinearMix<float>(u, v, y);
+
+            return y;
+        }
+
+        float updateVoice(unsigned k, float sampleRateHz, VoiceContext& context, MonoSideInfo& side, float env, float lopassCornerFreqHz)
+        {
+            float audio = chorus[k].process(sampleRateHz, context, side);
+            audio = saturation(audio, context.mod[1]);
+            audio = lopass[k].process(sampleRateHz, lopassCornerFreqHz, lpResonance, env*audio).lowpass;
+            return audio;
+        }
+
+        StereoFrame process(float sampleRateHz, VoiceContext& context)
+        {
+            float env = envelope.process(sampleRateHz, context);
+            context.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
+            context.envelopeFraction = envelope.fraction;
+            context.envelopeState = envelope.state;
+
+            // In addition to the ADSR envelope, we have a frequency attenuation envelope.
+            // Always track the center frequency pitch.
+            env *= context.amplitudeForPitch();
+
+            if (env == 0)   // Are we completely silent right now?
+            {
+                // Anti-click: force lazy init of the lowpass filters as soon as we are no longer silent.
+                needSnap = true;
+
+                // Don't burn CPU updating the voice models on silent samples.
+                return StereoFrame(0, 0, 0);
+            }
+
+            // Calculate detune.
+            const float detune = context.mod[0];    // knob range = [-1, +1].
+
+            std::array<MonoSideInfo, MonoVoiceCount> sideArray;
+            static_assert(MonoVoiceCount >= 2);     // otherwise we can't have stereo detuning
+
+            // Calculate a spectrum of detuning factors to smear out the pitch frequency.
+            const float tuneShift = 0.014 * detuneWeight * FourthPower(detune);
+            float loFactor = 1 + tuneShift;
+            float hiFactor = 1 - tuneShift;
+            if (detune < 0)
+                std::swap(loFactor, hiFactor);
+
+            for (unsigned k = 0; k < MonoVoiceCount; ++k)
+            {
+                float u = static_cast<float>(k) / (MonoVoiceCount-1);
+                sideArray[k].detuneFactor = LinearMix<float>(u, loFactor, hiFactor);
+            }
+
+            const float lopassCornerFreqHz = std::min<float>(
+                std::exp2(1.5 + 5.5*context.mod[3]) * C4_FREQUENCY_HZ,
+                sampleRateHz/2
+            );
+
+            if (needSnap)
+            {
+                needSnap = false;
+                for (auto& f : lopass)
+                    f.initialize();
+            }
+
+            if constexpr (MonoVoiceCount == 2)
+            {
+                // Most stereo models are simply a pair of two voices: (left, right).
+                const float L = updateVoice(0, sampleRateHz, context, sideArray[0], env, lopassCornerFreqHz);
+                const float R = updateVoice(1, sampleRateHz, context, sideArray[1], env, lopassCornerFreqHz);
+                const PanningFactors pf = Panning(context.pan);
+                return StereoFrame(pf.left*L, pf.right*R, chorus[0].phase);
+            }
+            else
+            {
+                // Models like 'saw' use a chorus effect with more than 2 voices running.
+                // Use the PAN knob's raw range [-1, +1] for all intermediate angular calculations.
+                // This allows us to do all the angle calculations first, then call Panning().
+                // Center of monaural field is at 0 "knobs", my new unit of angular measure.
+                // The left ear is at -1 knobs, the right ear is at +1 knobs.
+                // Arrange the voices around a semicircular arc in the stereo knob range [-1, +1].
+
+                // CHORUS: the number of saw engines we actually render (variable CPU load).
+                const float chorusCountRaw = std::exp2(MapKnob(context.mod[1], 1, MonoVoiceLog));
+                const unsigned chorusCount = std::clamp<unsigned>(std::ceil(chorusCountRaw), 2, MonoVoiceCount);
+
+                // The center angle is defined by context.pan.
+                // The total angular spread is defined by the SPREAD control.
+                static constexpr float maxSpread = 10.0;
+                const float spread = maxSpread * Cube(MapKnob(context.mod[2], 0, 1));
+                float leftSum = 0;
+                float rightSum = 0;
+                for (unsigned k = 0; k < chorusCount; ++k)
+                {
+                    float audio = updateVoice(k, sampleRateHz, context, sideArray[k], env, lopassCornerFreqHz);
+                    if (k+1 == chorusCount)
+                        audio *= (1 - (chorusCount-chorusCountRaw));   // final voice fader/attenuation
+                    const float pos = Remap<float>(k, 0, chorusCountRaw, context.pan-spread, context.pan+spread);
+                    const PanningFactors pf = Panning(pos);
+                    leftSum  += pf.left  * audio;
+                    rightSum += pf.right * audio;
+                }
+
+                const float denom = std::sqrt(2 * chorusCountRaw);
+                return StereoFrame(leftSum/denom, rightSum/denom, chorus[0].phase);
+            }
+        }
+    };
+
+
     template <typename mono_engine_t, unsigned MonoVoiceLog = 1>
     struct AdsrVoiceEngine : PolyStereoVoice
     {
-        const uint64_t seed{rack::random::u64()};
         static_assert(MonoVoiceLog >= 1);   // min = 2 voices (required for stereo)
         static_assert(MonoVoiceLog <= 8);   // max = 256 voices (absolute limit for CPU usage)
         static constexpr unsigned MonoVoiceCount = (1 << MonoVoiceLog);
+        using stereo_source_t = StereoSource<mono_engine_t, MonoVoiceLog>;
 
-        using lowpass_filter_t = StateVariableFilter<float>;
-
-        struct stereo_source_t
-        {
-            std::array<mono_engine_t, MonoVoiceCount> chorus;
-            std::array<lowpass_filter_t, MonoVoiceCount> lopass{};  // lazy-initialized via flag `needSnap`
-            AdsrEnvelope  envelope;
-            bool needSnap = true;
-            float lpResonance = 0.3;
-            float detuneWeight = 1;
-
-            void initialize(SapphireRandom& rand)
-            {
-                for (mono_engine_t& voice : chorus)
-                    voice.initialize(rand);
-
-                envelope.initialize();
-                needSnap = true;        // initialize lopass filters right before processing the next audio frame
-            }
-
-            float saturation(float v, float d)
-            {
-                static constexpr float margin = 0.001;
-                static constexpr float headroom = PEAK_VOLTS * 1.05;
-
-                const float dabs = std::abs(d);
-                if (!chorus[0].supportsSaturation || (dabs <= margin))
-                    return v;
-
-                const float x = v / headroom;
-                const float k = 1 + 5*dabs;
-                float y;
-                if (d > +margin)
-                {
-                    y = std::tanh(k*x) / std::tanh(k);
-                }
-                else
-                {
-                    static constexpr float R = 0.36;
-                    static constexpr float Q = 2.5;
-                    y = std::sin(R*(k + Q)*x);
-                }
-
-                y *= PEAK_VOLTS;
-
-                static constexpr float fade = 0.1;
-                const float u = (dabs - margin) / fade;
-                if (u >= 0 && u <= 1)
-                    y = LinearMix<float>(u, v, y);
-
-                return y;
-            }
-
-            float updateVoice(unsigned k, float sampleRateHz, VoiceContext& context, MonoSideInfo& side, float env, float lopassCornerFreqHz)
-            {
-                float audio = chorus[k].process(sampleRateHz, context, side);
-                audio = saturation(audio, context.mod[1]);
-                audio = lopass[k].process(sampleRateHz, lopassCornerFreqHz, lpResonance, env*audio).lowpass;
-                return audio;
-            }
-
-            StereoFrame process(float sampleRateHz, VoiceContext& context)
-            {
-                float env = envelope.process(sampleRateHz, context);
-                context.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
-                context.envelopeFraction = envelope.fraction;
-                context.envelopeState = envelope.state;
-
-                // In addition to the ADSR envelope, we have a frequency attenuation envelope.
-                // Always track the center frequency pitch.
-                env *= context.amplitudeForPitch();
-
-                if (env == 0)   // Are we completely silent right now?
-                {
-                    // Anti-click: force lazy init of the lowpass filters as soon as we are no longer silent.
-                    needSnap = true;
-
-                    // Don't burn CPU updating the voice models on silent samples.
-                    return StereoFrame(0, 0, 0);
-                }
-
-                // Calculate detune.
-                const float detune = context.mod[0];    // knob range = [-1, +1].
-
-                std::array<MonoSideInfo, MonoVoiceCount> sideArray;
-                static_assert(MonoVoiceCount >= 2);     // otherwise we can't have stereo detuning
-
-                // Calculate a spectrum of detuning factors to smear out the pitch frequency.
-                const float tuneShift = 0.014 * detuneWeight * FourthPower(detune);
-                float loFactor = 1 + tuneShift;
-                float hiFactor = 1 - tuneShift;
-                if (detune < 0)
-                    std::swap(loFactor, hiFactor);
-
-                for (unsigned k = 0; k < MonoVoiceCount; ++k)
-                {
-                    float u = static_cast<float>(k) / (MonoVoiceCount-1);
-                    sideArray[k].detuneFactor = LinearMix<float>(u, loFactor, hiFactor);
-                }
-
-                const float lopassCornerFreqHz = std::min<float>(
-                    std::exp2(1.5 + 5.5*context.mod[3]) * C4_FREQUENCY_HZ,
-                    sampleRateHz/2
-                );
-
-                if (needSnap)
-                {
-                    needSnap = false;
-                    for (auto& f : lopass)
-                        f.initialize();
-                }
-
-                if constexpr (MonoVoiceCount == 2)
-                {
-                    // Most stereo models are simply a pair of two voices: (left, right).
-                    const float L = updateVoice(0, sampleRateHz, context, sideArray[0], env, lopassCornerFreqHz);
-                    const float R = updateVoice(1, sampleRateHz, context, sideArray[1], env, lopassCornerFreqHz);
-                    const PanningFactors pf = Panning(context.pan);
-                    return StereoFrame(pf.left*L, pf.right*R, chorus[0].phase);
-                }
-                else
-                {
-                    // Models like 'saw' use a chorus effect with more than 2 voices running.
-                    // Use the PAN knob's raw range [-1, +1] for all intermediate angular calculations.
-                    // This allows us to do all the angle calculations first, then call Panning().
-                    // Center of monaural field is at 0 "knobs", my new unit of angular measure.
-                    // The left ear is at -1 knobs, the right ear is at +1 knobs.
-                    // Arrange the voices around a semicircular arc in the stereo knob range [-1, +1].
-
-                    // CHORUS: the number of saw engines we actually render (variable CPU load).
-                    const float chorusCountRaw = std::exp2(MapKnob(context.mod[1], 1, MonoVoiceLog));
-                    const unsigned chorusCount = std::clamp<unsigned>(std::ceil(chorusCountRaw), 2, MonoVoiceCount);
-
-                    // The center angle is defined by context.pan.
-                    // The total angular spread is defined by the SPREAD control.
-                    static constexpr float maxSpread = 10.0;
-                    const float spread = maxSpread * Cube(MapKnob(context.mod[2], 0, 1));
-                    float leftSum = 0;
-                    float rightSum = 0;
-                    for (unsigned k = 0; k < chorusCount; ++k)
-                    {
-                        float audio = updateVoice(k, sampleRateHz, context, sideArray[k], env, lopassCornerFreqHz);
-                        if (k+1 == chorusCount)
-                            audio *= (1 - (chorusCount-chorusCountRaw));   // final voice fader/attenuation
-                        const float pos = Remap<float>(k, 0, chorusCountRaw, context.pan-spread, context.pan+spread);
-                        const PanningFactors pf = Panning(pos);
-                        leftSum  += pf.left  * audio;
-                        rightSum += pf.right * audio;
-                    }
-
-                    const float denom = std::sqrt(2 * chorusCountRaw);
-                    return StereoFrame(leftSum/denom, rightSum/denom, chorus[0].phase);
-                }
-            }
-        };
+        const uint64_t seed{rack::random::u64()};
 
         std::array<stereo_source_t, NPOLY> stereoSourceArray;
 
