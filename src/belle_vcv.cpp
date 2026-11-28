@@ -675,8 +675,16 @@ namespace Sapphire
                 params.at(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM).setValue(1);     // display voltage colors on attenuverters by default
                 nPolyChannels = 1;
                 recentAudio.initialize();
+                initializeEngines();
                 resetEngineSettings();
                 currentChannelCount = 0;
+            }
+
+            void initializeEngines()
+            {
+                for (EngineInfo& info : polyEngineList)
+                    if (info.engine)
+                        info.engine->initialize();
             }
 
             void resetFountain()
