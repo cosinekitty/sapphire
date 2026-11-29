@@ -1133,8 +1133,10 @@ namespace Sapphire
                     nextSignal(decayVoltage, DECAY_ATTEN, DECAY_CV_INPUT, c, batch);
                     nextSignal(sustainVoltage, SUSTAIN_ATTEN, SUSTAIN_CV_INPUT, c, batch);
                     nextSignal(releaseVoltage, RELEASE_ATTEN, RELEASE_CV_INPUT, c, batch);
-                    for (unsigned m = 0; m < NUM_DYNAMIC_PARAMS; ++m)
-                        nextSignal(modVoltage[m], MOD_ATTEN_0+m, MOD_CV_INPUT_0+m, c, batch);
+                    nextSignal(modVoltage[0], MOD_ATTEN_0, MOD_CV_INPUT_0, c, batch);
+                    nextSignal(modVoltage[1], MOD_ATTEN_1, MOD_CV_INPUT_1, c, batch);
+                    nextSignal(modVoltage[2], MOD_ATTEN_2, MOD_CV_INPUT_2, c, batch);
+                    nextSignal(modVoltage[3], MOD_ATTEN_3, MOD_CV_INPUT_3, c, batch);
                     nextSignal(panVoltage, PAN_ATTEN, PAN_CV_INPUT, c, batch);
                     nextSignal(levelVoltage, LEVEL_ATTEN, LEVEL_CV_INPUT, c, batch);
                     nextSignal(glideVoltage, GLIDE_ATTEN, GLIDE_CV_INPUT, c, batch);
@@ -1337,10 +1339,10 @@ namespace Sapphire
                     DECAY_POLY_BUTTON,
                     SUSTAIN_POLY_BUTTON,
                     RELEASE_POLY_BUTTON,
-                    MOD_POLY_BUTTON_0 + 0,
-                    MOD_POLY_BUTTON_0 + 1,
-                    MOD_POLY_BUTTON_0 + 2,
-                    MOD_POLY_BUTTON_0 + 3,
+                    MOD_POLY_BUTTON_0,
+                    MOD_POLY_BUTTON_1,
+                    MOD_POLY_BUTTON_2,
+                    MOD_POLY_BUTTON_3,
                     PAN_POLY_BUTTON,
                     LEVEL_POLY_BUTTON,
                     GLIDE_POLY_BUTTON
