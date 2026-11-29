@@ -1118,8 +1118,8 @@ namespace Sapphire
                 float gain[PORT_MAX_CHANNELS]{};
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    const VoiceOutput& vox = polyEngine.voxArray[c];
-                    VoiceContext& context = polyEngine.contextArray[c];
+                    const VoiceOutput& vox = polyEngine.activeOutput(c);
+                    VoiceContext& context = polyEngine.activeContext(c);
                     context.isLoopModeEnabled = loop;
                     context.trackerPitch.mode = pitchMode;
                     context.trackerFreq.mode = freqMode;
@@ -1168,13 +1168,16 @@ namespace Sapphire
 
                 outEoc.setChannels(nPolyChannels);
                 for (unsigned c = 0; c < nPolyChannels; ++c)
-                    outEoc.setVoltage(polyEngine.voxArray[c].eocTriggerSender.getOutputVoltage(), c);
+                {
+                    const VoiceOutput& vox = polyEngine.activeOutput(c);
+                    outEoc.setVoltage(vox.eocTriggerSender.getOutputVoltage(), c);
+                }
 
                 bool foundTrigger = false;
                 outPitch.setChannels(nPolyChannels);
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    VoiceContext& context = polyEngine.contextArray[c];
+                    const VoiceContext& context = polyEngine.activeContext(c);
                     outPitch.setVoltage(context.getPitchVoct(), c);
 
                     // Maintain audio data snippet to be graphed on the oscilloscope display.
@@ -1203,7 +1206,7 @@ namespace Sapphire
                     if (lc < result.env.nchannels)
                     {
                         recentAudio.activeChannel = lc;
-                        const float freq = polyEngine.contextArray.at(lc).getFrequency();
+                        const float freq = polyEngine.activeContext(lc).getFrequency();
                         if (std::isfinite(freq) && freq > 10 && freq < args.sampleRate/2)
                             recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / freq);
                     }
@@ -1211,8 +1214,8 @@ namespace Sapphire
 
                 if (recentAudio.activeChannel < nPolyChannels)
                 {
-                    const VoiceOutput& vox = polyEngine.voxArray.at(recentAudio.activeChannel);
-                    const VoiceContext& context = polyEngine.contextArray.at(recentAudio.activeChannel);
+                    const VoiceOutput& vox = polyEngine.activeOutput(recentAudio.activeChannel);
+                    const VoiceContext& context = polyEngine.activeContext(recentAudio.activeChannel);
                     // Keep the envelope graphics up to date.
                     // Just save knob values. Converting to time values is expensive, so only do that in graphics updates.
                     envelopeState.attack  = context.attack;

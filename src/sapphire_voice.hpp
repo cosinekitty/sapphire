@@ -387,13 +387,16 @@ namespace Sapphire
     {
         using string = std::string;
 
+    private:
+        std::array<VoiceContext, NPOLY> contextArray;
+        std::array<VoiceOutput,  NPOLY> voxArray;
+
+    public:
         string name;
         string mod0;
         string mod1;
         string mod2;
         string mod3;
-        std::array<VoiceContext, NPOLY> contextArray;
-        std::array<VoiceOutput,  NPOLY> voxArray;
 
         explicit PolyStereoVoice(const string& _name, const string& m0, const string& m1, const string& m2, const string& m3)
             : name(_name)
@@ -417,6 +420,16 @@ namespace Sapphire
         virtual void initialize()
         {
             PolyStereoVoice_initialize();
+        }
+
+        VoiceContext& activeContext(unsigned c)
+        {
+            return contextArray.at(c);
+        }
+
+        VoiceOutput& activeOutput(unsigned c)
+        {
+            return voxArray.at(c);
         }
 
         virtual PolyResult process(float sampleRateHz, unsigned nchannels) = 0;
@@ -620,7 +633,9 @@ namespace Sapphire
             for (unsigned c = 0; c < nchannels; ++c)
             {
                 stereo_source_t& source = stereoSourceArray[c];
-                result.stereo.poly[c] = source.process(sampleRateHz, contextArray[c], voxArray[c]);
+                const VoiceContext& context = activeContext(c);
+                VoiceOutput& vox = activeOutput(c);
+                result.stereo.poly[c] = source.process(sampleRateHz, context, vox);
                 result.phase.poly[c].sample[0] = source.chorus[0].phase;
                 result.phase.poly[c].sample[1] = source.chorus[1].phase;
                 result.env.poly[c] = source.envelope.fraction;
