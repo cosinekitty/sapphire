@@ -288,7 +288,7 @@ namespace Sapphire
         bool usesOversampling = false;
         decimator_t decimator{VoiceDecimatorCutoff};
 
-        virtual void initialize(SapphireRandom& rand) = 0;
+        virtual void initialize() = 0;
         virtual float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) = 0;
         BlepSquareResult blepSquare(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side);
 
@@ -306,7 +306,7 @@ namespace Sapphire
             supportsSaturation = true;
             usesOversampling = true;
         }
-        void initialize(SapphireRandom& rand) override;
+        void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
@@ -315,21 +315,21 @@ namespace Sapphire
     {
         float triangle = 0;    // integral of BLEP-ed square
 
-        void initialize(SapphireRandom& rand) override;
+        void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
     struct SawEngine : MonoVoiceEngine
     {
-        void initialize(SapphireRandom& rand) override;
+        void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
     struct SquareEngine : MonoVoiceEngine
     {
-        void initialize(SapphireRandom& rand) override;
+        void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
@@ -348,7 +348,7 @@ namespace Sapphire
             filter.setCascade(3);
         }
 
-        void initialize(SapphireRandom& rand) override;
+        void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
@@ -434,10 +434,10 @@ namespace Sapphire
         float lpResonance = 0.3;
         float detuneWeight = 1;
 
-        void initialize(SapphireRandom& rand)
+        void initialize()
         {
             for (mono_engine_t& voice : chorus)
-                voice.initialize(rand);
+                voice.initialize();
 
             envelope.initialize();
             needSnap = true;        // initialize lopass filters right before processing the next audio frame
@@ -603,9 +603,8 @@ namespace Sapphire
 
         void AdsrVoiceEngine_initialize()
         {
-            SapphireRandom rand{seed};
             for (stereo_source_t& source : stereoSourceArray)
-                source.initialize(rand);
+                source.initialize();
         }
 
         void initialize() override

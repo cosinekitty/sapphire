@@ -5,11 +5,6 @@ namespace Sapphire
 {
     using SapphireRandom = std::mt19937_64;     // project-wide use of Mersenne Twister pseudo-random generator
 
-    inline float RandomReal(SapphireRandom& rand)       // returns 0 <= x < 1
-    {
-        return static_cast<float>(rand() >> (64-24)) * 0x1p-24f;
-    }
-
     class RandomVectorGenerator     // helps generate vectors in an N-dimensional space with unbiased directions
     {
     private:

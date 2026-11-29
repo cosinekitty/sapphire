@@ -235,7 +235,7 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    void SineEngine::initialize(SapphireRandom& rand)
+    void SineEngine::initialize()
     {
         phase = 0;
         y1 = 0;
@@ -262,9 +262,9 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    void SawEngine::initialize(SapphireRandom& rand)
+    void SawEngine::initialize()
     {
-        phase = RandomReal(rand);
+        phase = rack::random::uniform();
     }
 
 
@@ -285,7 +285,7 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    void TriangleEngine::initialize(SapphireRandom& rand)
+    void TriangleEngine::initialize()
     {
         phase = 0;
         square = triangle = 0;
@@ -310,7 +310,7 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    void SquareEngine::initialize(SapphireRandom& rand)
+    void SquareEngine::initialize()
     {
         phase = 0;
         square = 0;
@@ -327,7 +327,7 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    void WindEngine::initialize(SapphireRandom& rand)
+    void WindEngine::initialize()
     {
         filter.initialize();
         resknob = -1;
