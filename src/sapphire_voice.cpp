@@ -2,7 +2,7 @@
 
 namespace Sapphire
 {
-    double AdsrEnvelope::process(float sampleRateHz, VoiceContext &context)
+    double AdsrEnvelope::process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox)
     {
         const bool gate = context.gateTriggerReceiver.isGateActive();
 
@@ -106,7 +106,7 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
-    BlepSquareResult MonoVoiceEngine::blepSquare(float sampleRateHz, VoiceContext &context, const MonoSideInfo& side)
+    BlepSquareResult MonoVoiceEngine::blepSquare(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side)
     {
         // IMPORTANT: This function is used directly for square waves,
         // and integrated with respect to time for triangle waves.
@@ -221,16 +221,16 @@ namespace Sapphire
         return BlepSquareResult(delta, area);
     }
 
-    float MonoVoiceEngine::process(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side)
+    float MonoVoiceEngine::process(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         if (usesOversampling)
         {
             std::array<float, VoiceOversample> buffer;
             for (float& y : buffer)
-                y = update(sampleRateHz * VoiceOversample, context, side);
+                y = update(sampleRateHz * VoiceOversample, context, side, vox);
             return decimator.process(buffer.data());
         }
-        return update(sampleRateHz, context, side);
+        return update(sampleRateHz, context, side, vox);
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -244,7 +244,7 @@ namespace Sapphire
     }
 
 
-    float SineEngine::update(float sampleRateHz, VoiceContext &context, const MonoSideInfo& side)
+    float SineEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         static constexpr float twopi = 2*M_PI;
 
@@ -268,7 +268,7 @@ namespace Sapphire
     }
 
 
-    float SawEngine::update(float sampleRateHz, VoiceContext &context, const MonoSideInfo& side)
+    float SawEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         const float delta = DeltaPhase(sampleRateHz, context, side);
         phase += delta;
@@ -293,7 +293,7 @@ namespace Sapphire
     }
 
 
-    float TriangleEngine::update(float sampleRateHz, VoiceContext &context, const MonoSideInfo& side)
+    float TriangleEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         // Update the underlying square wave, which we integrate.
         const BlepSquareResult br = blepSquare(sampleRateHz, context, side);
@@ -318,7 +318,7 @@ namespace Sapphire
     }
 
 
-    float SquareEngine::update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side)
+    float SquareEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         blepSquare(sampleRateHz, context, side);
         static constexpr float amplitude = PEAK_VOLTS / 1.4;    // empirical DECREASE of volume to match sine p/p
@@ -334,7 +334,7 @@ namespace Sapphire
     }
 
 
-    float WindEngine::update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side)
+    float WindEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
         static constexpr float threshold = 0.1;
         const float movement = std::abs(resknob - context.mod[2]);
@@ -344,7 +344,7 @@ namespace Sapphire
 
         const float resonance = MapKnob(resknob, 0.3, 0.7);
         const float frequency = InstantFrequency(context, side);
-        const float x = dist(context.rand);
+        const float x = dist(vox.rand);
         const float y = filter.process(sampleRateHz, frequency, resonance, x).bandpass;
         const float gain = std::min<float>(8, TenToPower<float>(1.4*(1-resknob) - 1.75));
         return y * gain;

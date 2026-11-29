@@ -137,24 +137,43 @@ namespace Sapphire
     };
 
 
+    struct VoiceOutput
+    {
+        SapphireRandom rand{rack::random::u64()};
+        bool eocTrigger{};      // one-shot trigger on the exact end-of-cycle sample, for v/oct sample-and-hold timing
+        TriggerSender eocTriggerSender;     // envelope end-of-cycle trigger when envelope becomes zero after release
+        double envelopeFraction{};
+        AdsrState envelopeState{};
+
+        void initialize()
+        {
+            eocTrigger = false;
+            eocTriggerSender.initialize();
+            envelopeFraction = 0;
+            envelopeState = AdsrState::Quiet;
+        }
+
+        void updateEnvelopeEndOfCycle(float sampleRateHz, bool oneShotTrigger)
+        {
+            eocTrigger = oneShotTrigger;
+            eocTriggerSender.process(sampleRateHz, oneShotTrigger);
+        }
+    };
+
+
     struct VoiceContext
     {
         GateTriggerReceiver gateTriggerReceiver;
         bool isLoopModeEnabled{};
-        AdsrState envelopeState{};
-        double envelopeFraction{};
         float attack{};
         float decay{};
         float sustain{};
         float release{};
         float mod[NUM_DYNAMIC_PARAMS]{};    // Dynamic parameters. Their meaning depends on the selected engine.
         float pan{};        // -1 .. +1
-        TriggerSender eocTriggerSender;     // envelope end-of-cycle trigger when envelope becomes zero after release
-        bool eocTrigger{};                  // one-shot trigger on the exact end-of-cycle sample, for v/oct sample-and-hold timing
         PitchTracker trackerPitch;
         PitchTracker trackerFreq;
         PitchTracker trackerOct;
-        SapphireRandom rand{rack::random::u64()};
 
         explicit VoiceContext()
         {
@@ -167,19 +186,9 @@ namespace Sapphire
             trackerPitch.initialize();
             trackerFreq.initialize();
             trackerOct.initialize();
-            eocTriggerSender.initialize();
-            eocTrigger = false;
-            envelopeState = AdsrState::Quiet;
-            envelopeFraction = 0;
         }
 
-        void updateEnvelopeEndOfCycle(float sampleRateHz, bool oneShotTrigger)
-        {
-            eocTrigger = oneShotTrigger;
-            eocTriggerSender.process(sampleRateHz, oneShotTrigger);
-        }
-
-        void updateGatePitch(float gateVoltage, float pitch, float freq, float oct, float glideOctavesPerSample)
+        void updateGatePitch(float gateVoltage, float pitch, float freq, float oct, float glideOctavesPerSample, bool eocTrigger)
         {
             gateTriggerReceiver.update(gateVoltage);
             trackerPitch.update(gateTriggerReceiver, pitch, glideOctavesPerSample, eocTrigger);
@@ -225,7 +234,7 @@ namespace Sapphire
             offsetSeconds = 0;
         }
 
-        double process(float sampleRateHz, VoiceContext &context);
+        double process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox);
     };
 
 
@@ -280,10 +289,10 @@ namespace Sapphire
         decimator_t decimator{VoiceDecimatorCutoff};
 
         virtual void initialize(SapphireRandom& rand) = 0;
-        virtual float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) = 0;
-        BlepSquareResult blepSquare(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side);
+        virtual float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) = 0;
+        BlepSquareResult blepSquare(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side);
 
-        float process(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side);
+        float process(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox);
     };
 
 
@@ -298,7 +307,7 @@ namespace Sapphire
             usesOversampling = true;
         }
         void initialize(SapphireRandom& rand) override;
-        float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) override;
+        float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
@@ -307,21 +316,21 @@ namespace Sapphire
         float triangle = 0;    // integral of BLEP-ed square
 
         void initialize(SapphireRandom& rand) override;
-        float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) override;
+        float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
     struct SawEngine : MonoVoiceEngine
     {
         void initialize(SapphireRandom& rand) override;
-        float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) override;
+        float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
     struct SquareEngine : MonoVoiceEngine
     {
         void initialize(SapphireRandom& rand) override;
-        float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) override;
+        float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
@@ -340,7 +349,7 @@ namespace Sapphire
         }
 
         void initialize(SapphireRandom& rand) override;
-        float update(float sampleRateHz, VoiceContext& context, const MonoSideInfo& side) override;
+        float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
 
 
@@ -384,6 +393,7 @@ namespace Sapphire
         string mod2;
         string mod3;
         std::array<VoiceContext, NPOLY> contextArray;
+        std::array<VoiceOutput,  NPOLY> voxArray;
 
         explicit PolyStereoVoice(const string& _name, const string& m0, const string& m1, const string& m2, const string& m3)
             : name(_name)
@@ -399,6 +409,9 @@ namespace Sapphire
         {
             for (VoiceContext& context : contextArray)
                 context.initialize();
+
+            for (VoiceOutput& vox : voxArray)
+                vox.initialize();
         }
 
         virtual void initialize()
@@ -463,20 +476,20 @@ namespace Sapphire
             return y;
         }
 
-        float updateVoice(unsigned k, float sampleRateHz, VoiceContext& context, MonoSideInfo& side, float env, float lopassCornerFreqHz)
+        float updateVoice(unsigned k, float sampleRateHz, const VoiceContext& context, VoiceOutput& vox, MonoSideInfo& side, float env, float lopassCornerFreqHz)
         {
-            float audio = chorus[k].process(sampleRateHz, context, side);
+            float audio = chorus[k].process(sampleRateHz, context, side, vox);
             audio = saturation(audio, context.mod[1]);
             audio = lopass[k].process(sampleRateHz, lopassCornerFreqHz, lpResonance, env*audio).lowpass;
             return audio;
         }
 
-        StereoFrame process(float sampleRateHz, VoiceContext& context)
+        StereoFrame process(float sampleRateHz, const VoiceContext& context, VoiceOutput& vox)
         {
-            float env = envelope.process(sampleRateHz, context);
-            context.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
-            context.envelopeFraction = envelope.fraction;
-            context.envelopeState = envelope.state;
+            float env = envelope.process(sampleRateHz, context, vox);
+            vox.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
+            vox.envelopeFraction = envelope.fraction;
+            vox.envelopeState = envelope.state;
 
             // In addition to the ADSR envelope, we have a frequency attenuation envelope.
             // Always track the center frequency pitch.
@@ -525,8 +538,8 @@ namespace Sapphire
             if constexpr (MonoVoiceCount == 2)
             {
                 // Most stereo models are simply a pair of two voices: (left, right).
-                const float L = updateVoice(0, sampleRateHz, context, sideArray[0], env, lopassCornerFreqHz);
-                const float R = updateVoice(1, sampleRateHz, context, sideArray[1], env, lopassCornerFreqHz);
+                const float L = updateVoice(0, sampleRateHz, context, vox, sideArray[0], env, lopassCornerFreqHz);
+                const float R = updateVoice(1, sampleRateHz, context, vox, sideArray[1], env, lopassCornerFreqHz);
                 const PanningFactors pf = Panning(context.pan);
                 return StereoFrame(pf.left*L, pf.right*R, chorus[0].phase);
             }
@@ -551,7 +564,7 @@ namespace Sapphire
                 float rightSum = 0;
                 for (unsigned k = 0; k < chorusCount; ++k)
                 {
-                    float audio = updateVoice(k, sampleRateHz, context, sideArray[k], env, lopassCornerFreqHz);
+                    float audio = updateVoice(k, sampleRateHz, context, vox, sideArray[k], env, lopassCornerFreqHz);
                     if (k+1 == chorusCount)
                         audio *= (1 - (chorusCount-chorusCountRaw));   // final voice fader/attenuation
                     const float pos = Remap<float>(k, 0, chorusCountRaw, context.pan-spread, context.pan+spread);
@@ -608,7 +621,7 @@ namespace Sapphire
             for (unsigned c = 0; c < nchannels; ++c)
             {
                 stereo_source_t& source = stereoSourceArray[c];
-                result.stereo.poly[c] = source.process(sampleRateHz, contextArray[c]);
+                result.stereo.poly[c] = source.process(sampleRateHz, contextArray[c], voxArray[c]);
                 result.phase.poly[c].sample[0] = source.chorus[0].phase;
                 result.phase.poly[c].sample[1] = source.chorus[1].phase;
                 result.env.poly[c] = source.envelope.fraction;
