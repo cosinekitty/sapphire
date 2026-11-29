@@ -601,8 +601,6 @@ namespace Sapphire
         static constexpr unsigned MonoVoiceCount = (1 << MonoVoiceLog);
         using stereo_source_t = StereoSource<mono_engine_t, MonoVoiceLog>;
 
-        const uint64_t seed{rack::random::u64()};
-
         std::array<stereo_source_t, NPOLY> stereoSourceArray;
 
         explicit AdsrVoiceEngine(const char *_name, const char *m0, const char *m1, const char *m2, const char *m3, float detuneWeight = 1.0)
