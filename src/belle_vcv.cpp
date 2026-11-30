@@ -1118,8 +1118,8 @@ namespace Sapphire
                 float gain[PORT_MAX_CHANNELS]{};
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    const VoiceOutput& vox = polyEngine.activeOutput(c);
-                    VoiceContext& context = polyEngine.activeContext(c);
+                    NoteInfo& note = polyEngine.currentNoteForChannel(c);
+                    VoiceContext& context = note.context;
                     context.isLoopModeEnabled = loop;
                     context.trackerPitch.mode = pitchMode;
                     context.trackerFreq.mode = freqMode;
@@ -1148,7 +1148,7 @@ namespace Sapphire
                     context.pan = cvGetVoltPerOctave(PAN_PARAM, PAN_ATTEN, panVoltage, -1, +1);
                     const float glideKnob = cvGetVoltPerOctave(GLIDE_PARAM, GLIDE_ATTEN, glideVoltage, -2, +1);
                     const float glideSamples = TenToPower<float>(glideKnob) * args.sampleRate;
-                    context.updateGatePitch(drone ? 10.f : gateVoltage, pitchVoltage, freq, oct, 1/glideSamples, vox.eocTrigger);
+                    context.updateGatePitch(drone ? 10.f : gateVoltage, pitchVoltage, freq, oct, 1/glideSamples, note.vox.eocTrigger);
                     context.attack  = cvGetVoltPerOctave(ATTACK_PARAM,  ATTACK_ATTEN,  attackVoltage,  -1, +1);
                     context.decay   = cvGetVoltPerOctave(DECAY_PARAM,   DECAY_ATTEN,   decayVoltage,   -1, +1);
                     context.sustain = cvGetVoltPerOctave(SUSTAIN_PARAM, SUSTAIN_ATTEN, sustainVoltage,  0, +1);
@@ -1169,7 +1169,7 @@ namespace Sapphire
                 outEoc.setChannels(nPolyChannels);
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    const VoiceOutput& vox = polyEngine.activeOutput(c);
+                    const VoiceOutput& vox = polyEngine.currentNoteForChannel(c).vox;
                     outEoc.setVoltage(vox.eocTriggerSender.getOutputVoltage(), c);
                 }
 
@@ -1177,7 +1177,7 @@ namespace Sapphire
                 outPitch.setChannels(nPolyChannels);
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    const VoiceContext& context = polyEngine.activeContext(c);
+                    const VoiceContext& context = polyEngine.currentNoteForChannel(c).context;
                     outPitch.setVoltage(context.getPitchVoct(), c);
 
                     // Maintain audio data snippet to be graphed on the oscilloscope display.
@@ -1206,7 +1206,7 @@ namespace Sapphire
                     if (lc < result.env.nchannels)
                     {
                         recentAudio.activeChannel = lc;
-                        const float freq = polyEngine.activeContext(lc).getFrequency();
+                        const float freq = polyEngine.currentNoteForChannel(lc).context.getFrequency();
                         if (std::isfinite(freq) && freq > 10 && freq < args.sampleRate/2)
                             recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / freq);
                     }
@@ -1214,17 +1214,16 @@ namespace Sapphire
 
                 if (recentAudio.activeChannel < nPolyChannels)
                 {
-                    const VoiceOutput& vox = polyEngine.activeOutput(recentAudio.activeChannel);
-                    const VoiceContext& context = polyEngine.activeContext(recentAudio.activeChannel);
+                    const NoteInfo& note = polyEngine.currentNoteForChannel(recentAudio.activeChannel);
                     // Keep the envelope graphics up to date.
                     // Just save knob values. Converting to time values is expensive, so only do that in graphics updates.
-                    envelopeState.attack  = context.attack;
-                    envelopeState.decay   = context.decay;
-                    envelopeState.sustain = context.sustain;
-                    envelopeState.release = context.release;
+                    envelopeState.attack  = note.context.attack;
+                    envelopeState.decay   = note.context.decay;
+                    envelopeState.sustain = note.context.sustain;
+                    envelopeState.release = note.context.release;
 
                     envelopeState.envelopeFraction = result.env.poly.at(recentAudio.activeChannel);
-                    envelopeState.state = vox.envelopeState;
+                    envelopeState.state = note.vox.envelopeState;
                 }
 
                 if (isButtonEnabled(OUTPUT_MODE_BUTTON_PARAM))

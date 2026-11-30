@@ -383,13 +383,48 @@ namespace Sapphire
     };
 
 
+    struct NoteInfo
+    {
+        VoiceContext    context;
+        VoiceOutput     vox;
+
+        void initialize()
+        {
+            context.initialize();
+            vox.initialize();
+        }
+    };
+
+
+    constexpr unsigned NSIMUL = 8;      // maximum simultaneous notes per channel (1 current + NSIMUL-1 in envelope-release)
+
+
+    struct NoteRing
+    {
+        std::array<NoteInfo, NSIMUL> noteArray;
+        unsigned currentIndex{};
+
+        void initialize()
+        {
+            for (NoteInfo& note : noteArray)
+                note.initialize();
+
+            currentIndex = 0;
+        }
+
+        NoteInfo& currentNote()
+        {
+            return noteArray.at(currentIndex);
+        }
+    };
+
+
     struct PolyStereoVoice
     {
         using string = std::string;
 
     private:
-        std::array<VoiceContext, NPOLY> contextArray;
-        std::array<VoiceOutput,  NPOLY> voxArray;
+        std::array<NoteRing, NPOLY> noteRingForChannel;
 
     public:
         string name;
@@ -410,11 +445,8 @@ namespace Sapphire
 
         void PolyStereoVoice_initialize()
         {
-            for (VoiceContext& context : contextArray)
-                context.initialize();
-
-            for (VoiceOutput& vox : voxArray)
-                vox.initialize();
+            for (NoteRing& ring : noteRingForChannel)
+                ring.initialize();
         }
 
         virtual void initialize()
@@ -422,17 +454,12 @@ namespace Sapphire
             PolyStereoVoice_initialize();
         }
 
-        VoiceContext& activeContext(unsigned c)
-        {
-            return contextArray.at(c);
-        }
-
-        VoiceOutput& activeOutput(unsigned c)
-        {
-            return voxArray.at(c);
-        }
-
         virtual PolyResult process(float sampleRateHz, unsigned nchannels) = 0;
+
+        NoteInfo& currentNoteForChannel(unsigned c)
+        {
+            return noteRingForChannel.at(c).currentNote();
+        }
     };
 
 
@@ -601,21 +628,46 @@ namespace Sapphire
         static constexpr unsigned MonoVoiceCount = (1 << MonoVoiceLog);
         using stereo_source_t = StereoSource<mono_engine_t, MonoVoiceLog>;
 
-        std::array<stereo_source_t, NPOLY> stereoSourceArray;
+        struct VoiceRing
+        {
+            std::array<stereo_source_t, NSIMUL> sourceArray;
+            unsigned currentIndex{};
+
+            void initialize()
+            {
+                for (stereo_source_t& source : sourceArray)
+                    source.initialize();
+
+                currentIndex = 0;
+            }
+
+            void setDetuneWeight(float w)
+            {
+                for (stereo_source_t& source : sourceArray)
+                    source.detuneWeight = w;
+            }
+
+            stereo_source_t& currentSource()
+            {
+                return sourceArray.at(currentIndex);
+            }
+        };
+
+        std::array<VoiceRing, NPOLY> voiceRingForChannel;
 
         explicit AdsrVoiceEngine(const char *_name, const char *m0, const char *m1, const char *m2, const char *m3, float detuneWeight = 1.0)
             : PolyStereoVoice(_name, m0, m1, m2, m3)
         {
-            for (stereo_source_t& source : stereoSourceArray)
-                source.detuneWeight = detuneWeight;
+            for (VoiceRing& vr : voiceRingForChannel)
+                vr.setDetuneWeight(detuneWeight);
 
             AdsrVoiceEngine_initialize();
         }
 
         void AdsrVoiceEngine_initialize()
         {
-            for (stereo_source_t& source : stereoSourceArray)
-                source.initialize();
+            for (VoiceRing& vr : voiceRingForChannel)
+                vr.initialize();
         }
 
         void initialize() override
@@ -630,10 +682,9 @@ namespace Sapphire
             result.setChannelCount(nchannels);
             for (unsigned c = 0; c < nchannels; ++c)
             {
-                stereo_source_t& source = stereoSourceArray[c];
-                const VoiceContext& context = activeContext(c);
-                VoiceOutput& vox = activeOutput(c);
-                result.stereo.poly[c] = source.process(sampleRateHz, context, vox);
+                stereo_source_t& source = voiceRingForChannel.at(c).currentSource();
+                NoteInfo& note = currentNoteForChannel(c);
+                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox);
                 result.phase.poly[c].sample[0] = source.chorus[0].phase;
                 result.phase.poly[c].sample[1] = source.chorus[1].phase;
                 result.env.poly[c] = source.envelope.fraction;
