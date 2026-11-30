@@ -2,7 +2,7 @@
 
 namespace Sapphire
 {
-    double AdsrEnvelope::process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox)
+    double AdsrEnvelope::process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options)
     {
         const bool gate = context.gateTriggerReceiver.isGateActive();
 
@@ -59,7 +59,7 @@ namespace Sapphire
                     if (offsetSeconds >= rampTime)
                     {
                         fraction = context.sustain;
-                        if (context.isLoopModeEnabled)
+                        if (options.isLoopModeEnabled)
                         {
                             state = AdsrState::Release;
                             offsetSeconds = 0;
@@ -83,7 +83,7 @@ namespace Sapphire
                 offsetSeconds += 1.0/sampleRateHz;
                 double rampSamples = sampleRateHz * RampTimeSeconds(context.release);
                 fraction = std::clamp<double>(fraction - 1/rampSamples, 0, 1);
-                if (gate && !context.isLoopModeEnabled)
+                if (gate && !options.isLoopModeEnabled)
                 {
                     offsetSeconds = 0;
                     state = AdsrState::Attack;
@@ -92,7 +92,7 @@ namespace Sapphire
                 {
                     eoc = true;
                     offsetSeconds = 0;
-                    if (gate && context.isLoopModeEnabled)
+                    if (gate && options.isLoopModeEnabled)
                         state = AdsrState::Attack;
                     else
                         state = AdsrState::Quiet;

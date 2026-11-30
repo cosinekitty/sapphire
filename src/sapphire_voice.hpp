@@ -164,7 +164,6 @@ namespace Sapphire
     struct VoiceContext
     {
         GateTriggerReceiver gateTriggerReceiver;
-        bool isLoopModeEnabled{};
         float attack{};
         float decay{};
         float sustain{};
@@ -219,6 +218,19 @@ namespace Sapphire
     }
 
 
+    struct VoiceOptions
+    {
+        bool isLoopModeEnabled{};
+        bool isNoteStackingEnabled{};
+
+        void initialize()
+        {
+            isLoopModeEnabled = false;
+            isNoteStackingEnabled = false;
+        }
+    };
+
+
     struct AdsrEnvelope
     {
         AdsrState state{};
@@ -234,7 +246,7 @@ namespace Sapphire
             offsetSeconds = 0;
         }
 
-        double process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox);
+        double process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options);
     };
 
 
@@ -433,6 +445,8 @@ namespace Sapphire
         string mod2;
         string mod3;
 
+        VoiceOptions options;
+
         explicit PolyStereoVoice(const string& _name, const string& m0, const string& m1, const string& m2, const string& m3)
             : name(_name)
             , mod0(m0)
@@ -445,6 +459,7 @@ namespace Sapphire
 
         void PolyStereoVoice_initialize()
         {
+            options.initialize();
             for (NoteRing& ring : noteRingForChannel)
                 ring.initialize();
         }
@@ -524,9 +539,9 @@ namespace Sapphire
             return audio;
         }
 
-        StereoFrame process(float sampleRateHz, const VoiceContext& context, VoiceOutput& vox)
+        StereoFrame process(float sampleRateHz, const VoiceContext& context, VoiceOutput& vox, const VoiceOptions& options)
         {
-            float env = envelope.process(sampleRateHz, context, vox);
+            float env = envelope.process(sampleRateHz, context, vox, options);
             vox.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
             vox.envelopeFraction = envelope.fraction;
             vox.envelopeState = envelope.state;
@@ -684,7 +699,7 @@ namespace Sapphire
             {
                 stereo_source_t& source = voiceRingForChannel.at(c).currentSource();
                 NoteInfo& note = currentNoteForChannel(c);
-                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox);
+                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox, this->options);
                 result.phase.poly[c].sample[0] = source.chorus[0].phase;
                 result.phase.poly[c].sample[1] = source.chorus[1].phase;
                 result.env.poly[c] = source.envelope.fraction;

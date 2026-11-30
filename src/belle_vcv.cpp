@@ -554,7 +554,7 @@ namespace Sapphire
                 configPitchModeButton(OCT_MODE_BUTTON_PARAM,   "Octave tracker");
                 configSwitch(DRONE_BUTTON_PARAM, 0, 1, 0, "Drone", {"OFF", "ON"});
                 configSwitch(LOOP_BUTTON_PARAM, 0, 1, 0, "Loop", {"OFF", "ON"});
-                configSwitch(NOTE_OVERLAP_BUTTON_PARAM, 0, 1, 0, "Notes per channel", {"1", std::to_string(NSIMUL)});
+                configSwitch(NOTE_OVERLAP_BUTTON_PARAM, 0, 1, 0, "Notes per channel", {"1", std::to_string(NSIMUL) + " (higher CPU)"});
 
                 configControlGroup("Frequency", FREQ_PARAM, FREQ_ATTEN, FREQ_CV_INPUT, -OctaveRange, +OctaveRange, 0, " Hz", 2, C4_FREQUENCY_HZ);
                 configControlGroup("Octave", OCT_PARAM, OCT_ATTEN, OCT_CV_INPUT, -OctaveRange, +OctaveRange, 0);
@@ -1080,6 +1080,11 @@ namespace Sapphire
                 return isButtonEnabled(LOOP_BUTTON_PARAM);
             }
 
+            bool isNoteStackingEnabled() const
+            {
+                return isButtonEnabled(NOTE_OVERLAP_BUTTON_PARAM);
+            }
+
             void process(const ProcessArgs& args) override
             {
                 updateSelectedEngine(args.sampleRate);
@@ -1102,8 +1107,10 @@ namespace Sapphire
                 const PitchMode pitchMode = getPitchMode(PITCH_MODE_BUTTON_PARAM);
                 const PitchMode freqMode  = getPitchMode(FREQ_MODE_BUTTON_PARAM);
                 const PitchMode octMode   = getPitchMode(OCT_MODE_BUTTON_PARAM);
+
                 const bool drone = isDroneMode();
-                const bool loop = isLoopMode();
+                polyEngine.options.isLoopModeEnabled = isLoopMode();
+                polyEngine.options.isNoteStackingEnabled = isNoteStackingEnabled();
 
                 float levelVoltage = 0;
                 float gateVoltage = 0;
@@ -1122,7 +1129,6 @@ namespace Sapphire
                 {
                     NoteInfo& note = polyEngine.currentNoteForChannel(c);
                     VoiceContext& context = note.context;
-                    context.isLoopModeEnabled = loop;
                     context.trackerPitch.mode = pitchMode;
                     context.trackerFreq.mode = freqMode;
                     context.trackerOct.mode = octMode;
