@@ -236,14 +236,14 @@ namespace Sapphire
         AdsrState state{};
         double fraction{};          // 0 = silence, 1 = full power envelope; linear scale
         bool eoc{};                 // end of cycle flag : true only on the sample AFTER release hits zero
-        double offsetSeconds{};     // time offset into current phase (attack, decay, release)
+        double decaySeconds{};      // time offset into DECAY phase, otherwise 0.
 
         void initialize()
         {
             state = AdsrState::Quiet;
             fraction = 0;
             eoc = false;
-            offsetSeconds = 0;
+            decaySeconds = 0;
         }
 
         double process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options);

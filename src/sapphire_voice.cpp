@@ -23,7 +23,6 @@ namespace Sapphire
                 {
                     state = AdsrState::Attack;
                     fraction = 0;
-                    offsetSeconds = 0;
                 }
             }
             break;
@@ -31,7 +30,6 @@ namespace Sapphire
             case AdsrState::Attack:
             {
                 // Gradually rise from 0 to 1.
-                offsetSeconds += 1.0/sampleRateHz;
                 double rampSamples = sampleRateHz * RampTimeSeconds(context.attack);
                 fraction = std::clamp<double>(fraction + 1/rampSamples, 0, 1);
 
@@ -40,7 +38,7 @@ namespace Sapphire
                     if (fraction == 1)
                     {
                         state = AdsrState::Decay;
-                        offsetSeconds = 0;       // start a chrono to measure how much decay time has elapsed
+                        decaySeconds = 0;       // start a chrono to measure how much decay time has elapsed
                     }
                 }
                 else
@@ -54,44 +52,41 @@ namespace Sapphire
             {
                 if (gate)
                 {
-                    offsetSeconds += 1.0/sampleRateHz;
+                    decaySeconds += 1.0/sampleRateHz;
                     double rampTime = RampTimeSeconds(context.decay);
-                    if (offsetSeconds >= rampTime)
+                    if (decaySeconds >= rampTime)
                     {
                         fraction = context.sustain;
                         if (options.isLoopModeEnabled)
-                        {
                             state = AdsrState::Release;
-                            offsetSeconds = 0;
-                        }
                     }
                     else
                     {
-                        fraction = LinearMix<double>(offsetSeconds/rampTime, 1, context.sustain);
+                        // We can't use `fraction` to track time like we do in Attack and Release.
+                        // So instead we tally time spent in the decay state in `decaySeconds`,
+                        // and use this sum to calculate the envelope fraction.
+                        // This works for all values of sustain, from 0% to 100%.
+                        fraction = LinearMix<double>(decaySeconds/rampTime, 1, context.sustain);
                     }
                 }
                 else
                 {
                     state = AdsrState::Release;
-                    offsetSeconds = 0;
                 }
             }
             break;
 
             case AdsrState::Release:
             {
-                offsetSeconds += 1.0/sampleRateHz;
                 double rampSamples = sampleRateHz * RampTimeSeconds(context.release);
                 fraction = std::clamp<double>(fraction - 1/rampSamples, 0, 1);
                 if (gate && !options.isLoopModeEnabled)
                 {
-                    offsetSeconds = 0;
                     state = AdsrState::Attack;
                 }
                 else if (fraction == 0)
                 {
                     eoc = true;
-                    offsetSeconds = 0;
                     if (gate && options.isLoopModeEnabled)
                         state = AdsrState::Attack;
                     else
