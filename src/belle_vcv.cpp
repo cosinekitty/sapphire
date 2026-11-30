@@ -83,6 +83,7 @@ namespace Sapphire
             CHAOS_OUTPUT_LEVEL_PARAM,
             DRONE_BUTTON_PARAM,
             LOOP_BUTTON_PARAM,
+            NOTE_OVERLAP_BUTTON_PARAM,
 
             PARAMS_LEN
         };
@@ -553,6 +554,7 @@ namespace Sapphire
                 configPitchModeButton(OCT_MODE_BUTTON_PARAM,   "Octave tracker");
                 configSwitch(DRONE_BUTTON_PARAM, 0, 1, 0, "Drone", {"OFF", "ON"});
                 configSwitch(LOOP_BUTTON_PARAM, 0, 1, 0, "Loop", {"OFF", "ON"});
+                configSwitch(NOTE_OVERLAP_BUTTON_PARAM, 0, 1, 0, "Notes per channel", {"1", std::to_string(NSIMUL)});
 
                 configControlGroup("Frequency", FREQ_PARAM, FREQ_ATTEN, FREQ_CV_INPUT, -OctaveRange, +OctaveRange, 0, " Hz", 2, C4_FREQUENCY_HZ);
                 configControlGroup("Octave", OCT_PARAM, OCT_ATTEN, OCT_CV_INPUT, -OctaveRange, +OctaveRange, 0);
@@ -1455,6 +1457,15 @@ namespace Sapphire
         };
 
 
+        struct OverlapNoteButton : SapphireTinyToggleButton
+        {
+            explicit OverlapNoteButton()
+            {
+                addTinyButtonFrames(this, "green");
+            }
+        };
+
+
         struct BelleWidget : SapphireWidget
         {
             BelleModule* belleModule{};
@@ -1501,6 +1512,7 @@ namespace Sapphire
                 addPolyButtons();
                 addDroneButton();
                 addLoopButton();
+                addOverlappingNoteButton();
                 addSapphireChannelDisplay("channel_display");
                 addOverlays();
             }
@@ -1521,6 +1533,12 @@ namespace Sapphire
             {
                 auto button = createParamCentered<LoopButton>(Vec{}, belleModule, LOOP_BUTTON_PARAM);
                 addSapphireParam(button, "loop_button");
+            }
+
+            void addOverlappingNoteButton()
+            {
+                auto button = createParamCentered<OverlapNoteButton>(Vec{}, belleModule, NOTE_OVERLAP_BUTTON_PARAM);
+                addSapphireParam(button, "note_overlap_button");
             }
 
             void randomizeChaos() override

@@ -2940,8 +2940,19 @@ def GenerateBellePanel(cdict: ControlDict) -> int:
 
         portDeltaColumn = 0.25
         addPort(colGateInput := -portDeltaColumn, rowGateInput := 5.15, 'gate_input', 'GATE')
-        addPort(+portDeltaColumn, rowGateInput, 'pitch_input', 'PITCH')
-        controls.add('channel_display', xBelle(0.0), yBelle(rowGateInput - 0.8))
+        addPort(colPortInput := +portDeltaColumn, rowGateInput, 'pitch_input', 'PITCH')
+        xGateInput = xBelle(colGateInput)
+        xPitchInput = xBelle(colPortInput)
+        yInputPorts = yBelle(rowGateInput)
+        pl.append(HorizontalLine(xGateInput, xPitchInput, yInputPorts))
+
+        xOverlapNotesButton = xBelle(0)
+        yOverlapNotesButton = yBelle(rowGateInput)
+        controls.add('note_overlap_button', xOverlapNotesButton, yOverlapNotesButton)
+
+        xChannelDisplay = xBelle(0.0)
+        yChannelDisplay = yBelle(rowGateInput - 0.8)
+        controls.add('channel_display', xChannelDisplay, yChannelDisplay)
 
         addPort(4, 0*0.75, 'envelope_output', 'ENV')
         addPort(4, 1*0.75, 'pitch_output', 'PITCH')
