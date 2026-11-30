@@ -2,11 +2,15 @@
 
 namespace Sapphire
 {
-    double AdsrEnvelope::process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options)
+    double AdsrEnvelope::process(
+        float sampleRateHz,
+        const VoiceContext &context,
+        VoiceOutput& vox,
+        const VoiceOptions& options)
     {
         const bool gate = context.gateTriggerReceiver.isGateActive();
 
-        eoc = false;
+        bool eoc = false;
 
         switch (state)
         {
@@ -95,6 +99,8 @@ namespace Sapphire
             }
             break;
         }
+
+        vox.update(state, fraction, eoc, sampleRateHz);
 
         return fraction;
     }

@@ -147,16 +147,18 @@ namespace Sapphire
 
         void initialize()
         {
+            envelopeState = AdsrState::Quiet;
+            envelopeFraction = 0;
             eocTrigger = false;
             eocTriggerSender.initialize();
-            envelopeFraction = 0;
-            envelopeState = AdsrState::Quiet;
         }
 
-        void updateEnvelopeEndOfCycle(float sampleRateHz, bool oneShotTrigger)
+        void update(AdsrState state, double fraction, bool eoc, float sampleRateHz)
         {
-            eocTrigger = oneShotTrigger;
-            eocTriggerSender.process(sampleRateHz, oneShotTrigger);
+            envelopeState = state;
+            envelopeFraction = fraction;
+            eocTrigger = eoc;
+            eocTriggerSender.process(sampleRateHz, eoc);
         }
     };
 
@@ -235,14 +237,12 @@ namespace Sapphire
     {
         AdsrState state{};
         double fraction{};          // 0 = silence, 1 = full power envelope; linear scale
-        bool eoc{};                 // end of cycle flag : true only on the sample AFTER release hits zero
         double decaySeconds{};      // time offset into DECAY phase, otherwise 0.
 
         void initialize()
         {
             state = AdsrState::Quiet;
             fraction = 0;
-            eoc = false;
             decaySeconds = 0;
         }
 
@@ -542,9 +542,6 @@ namespace Sapphire
         StereoFrame process(float sampleRateHz, const VoiceContext& context, VoiceOutput& vox, const VoiceOptions& options)
         {
             float env = envelope.process(sampleRateHz, context, vox, options);
-            vox.updateEnvelopeEndOfCycle(sampleRateHz, envelope.eoc);
-            vox.envelopeFraction = envelope.fraction;
-            vox.envelopeState = envelope.state;
 
             // In addition to the ADSR envelope, we have a frequency attenuation envelope.
             // Always track the center frequency pitch.
