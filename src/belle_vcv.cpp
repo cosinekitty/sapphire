@@ -1161,8 +1161,10 @@ namespace Sapphire
                     context.decay   = cvGetVoltPerOctave(DECAY_PARAM,   DECAY_ATTEN,   decayVoltage,   -1, +1);
                     context.sustain = cvGetVoltPerOctave(SUSTAIN_PARAM, SUSTAIN_ATTEN, sustainVoltage,  0, +1);
                     context.release = cvGetVoltPerOctave(RELEASE_PARAM, RELEASE_ATTEN, releaseVoltage, -1, +1);
-                    for (unsigned m = 0; m < NUM_DYNAMIC_PARAMS; ++m)
-                        context.mod[m] = cvGetVoltPerOctave(MOD_PARAM_0+m, MOD_ATTEN_0+m, modVoltage[m], -1, +1);
+                    context.mod[0]  = cvGetVoltPerOctave(MOD_PARAM_0, MOD_ATTEN_0, modVoltage[0], -1, +1);
+                    context.mod[1]  = cvGetVoltPerOctave(MOD_PARAM_1, MOD_ATTEN_1, modVoltage[1], -1, +1);
+                    context.mod[2]  = cvGetVoltPerOctave(MOD_PARAM_2, MOD_ATTEN_2, modVoltage[2], -1, +1);
+                    context.mod[3]  = cvGetVoltPerOctave(MOD_PARAM_3, MOD_ATTEN_3, modVoltage[3], -1, +1);
                 }
 
                 PolyResult result = polyEngine.process(args.sampleRate, nPolyChannels);
