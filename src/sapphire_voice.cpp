@@ -10,7 +10,8 @@ namespace Sapphire
     {
         const bool gate = context.gateTriggerReceiver.isGateActive();
 
-        bool eoc = false;
+        bool eoc = false;           // end-of-cycle trigger
+        bool rotate = false;        // rotate to next ring position trigger
 
         switch (state)
         {
@@ -86,7 +87,10 @@ namespace Sapphire
                 fraction = std::clamp<double>(fraction - 1/rampSamples, 0, 1);
                 if (gate && !options.isLoopModeEnabled)
                 {
-                    state = AdsrState::Attack;
+                    if (options.isNoteStackingEnabled)
+                        rotate = true;
+                    else
+                        state = AdsrState::Attack;
                 }
                 else if (fraction == 0)
                 {
@@ -100,7 +104,7 @@ namespace Sapphire
             break;
         }
 
-        vox.update(state, fraction, eoc, sampleRateHz);
+        vox.update(state, fraction, eoc, rotate, sampleRateHz);
 
         return fraction;
     }

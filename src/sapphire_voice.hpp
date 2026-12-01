@@ -66,7 +66,7 @@ namespace Sapphire
     struct PitchTracker
     {
         PitchMode mode{};
-        float pitch{};       // V/OCT relative to C4 (261.63 Hz).
+        float pitch{};          // V/OCT relative to C4 (261.63 Hz).
         unsigned counter = 0;   // remaining frames before latch occurs
         unsigned limit = 48;    // roughly 1 ms at 48 kHz, but caller is free to calculate more precisely
         bool latched = false;
@@ -140,21 +140,24 @@ namespace Sapphire
     struct VoiceOutput
     {
         SapphireRandom rand{rack::random::u64()};
-        bool eocTrigger{};      // one-shot trigger on the exact end-of-cycle sample, for v/oct sample-and-hold timing
+        bool ringRotateTrigger{};           // one-shot trigger
+        bool eocTrigger{};                  // one-shot trigger on the exact end-of-cycle sample, for v/oct sample-and-hold timing
         TriggerSender eocTriggerSender;     // envelope end-of-cycle trigger when envelope becomes zero after release
         double envelopeFraction{};
         AdsrState envelopeState{};
 
         void initialize()
         {
+            ringRotateTrigger = false;
             envelopeState = AdsrState::Quiet;
             envelopeFraction = 0;
             eocTrigger = false;
             eocTriggerSender.initialize();
         }
 
-        void update(AdsrState state, double fraction, bool eoc, double sampleRateHz)
+        void update(AdsrState state, double fraction, bool eoc, bool rotate, double sampleRateHz)
         {
+            ringRotateTrigger = rotate;
             envelopeState = state;
             envelopeFraction = fraction;
             eocTrigger = eoc;
@@ -694,9 +697,10 @@ namespace Sapphire
             result.setChannelCount(nchannels);
             for (unsigned c = 0; c < nchannels; ++c)
             {
+                // FIXFIXFIX: graph currentSource, but process mix ALL active sources; might need to separate mixed audio from single audio for oscilloscope.
                 stereo_source_t& source = voiceRingForChannel.at(c).currentSource();
                 NoteInfo& note = currentNoteForChannel(c);
-                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox, this->options);
+                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox, options);
                 result.phase.poly[c].sample[0] = source.chorus[0].phase;
                 result.phase.poly[c].sample[1] = source.chorus[1].phase;
                 result.env.poly[c] = source.envelope.fraction;
