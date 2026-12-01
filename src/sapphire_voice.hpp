@@ -446,14 +446,12 @@ namespace Sapphire
         using string = std::string;
 
         std::array<NoteRing, NPOLY> noteRingForChannel;
-
+        VoiceOptions options;
         string name;
         string mod0;
         string mod1;
         string mod2;
         string mod3;
-
-        VoiceOptions options;
 
         explicit PolyStereoVoice(const string& _name, const string& m0, const string& m1, const string& m2, const string& m3)
             : name(_name)
@@ -483,6 +481,14 @@ namespace Sapphire
         {
             return noteRingForChannel.at(c).currentNote();
         }
+
+        virtual void eraseNote(unsigned c, unsigned r)
+        {
+            NoteRing& ring = noteRingForChannel.at(c);
+            ring.noteArray.at(r).initialize();
+        }
+
+        void enableNoteStacking(bool enable);
     };
 
 
@@ -686,6 +692,13 @@ namespace Sapphire
         {
             PolyStereoVoice::initialize();
             AdsrVoiceEngine_initialize();
+        }
+
+        void eraseNote(unsigned c, unsigned r) override
+        {
+            PolyStereoVoice::eraseNote(c, r);
+            VoiceRing& ring = voiceRingForChannel.at(c);
+            ring.sourceArray.at(r).initialize();
         }
 
         PolyResult process(float sampleRateHz, unsigned nchannels) override

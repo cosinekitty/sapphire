@@ -111,6 +111,24 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
+    void PolyStereoVoice::enableNoteStacking(bool enable)
+    {
+        if (options.isNoteStackingEnabled != enable)
+        {
+            options.isNoteStackingEnabled = enable;
+            if (enable)
+            {
+                // Erase any lingering garbage from a previous session of stacked notes.
+                for (unsigned c = 0; c < NPOLY; ++c)
+                    for (unsigned r = 0; r < NSIMUL; ++r)
+                        if (r != noteRingForChannel[c].currentIndex)
+                            eraseNote(c, r);
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------
+
     BlepSquareResult MonoVoiceEngine::blepSquare(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side)
     {
         // IMPORTANT: This function is used directly for square waves,

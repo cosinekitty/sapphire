@@ -1109,8 +1109,8 @@ namespace Sapphire
                 const PitchMode octMode   = getPitchMode(OCT_MODE_BUTTON_PARAM);
 
                 const bool drone = isDroneMode();
+                polyEngine.enableNoteStacking(isNoteStackingEnabled());
                 polyEngine.options.isLoopModeEnabled = isLoopMode();
-                polyEngine.options.isNoteStackingEnabled = isNoteStackingEnabled();
 
                 float levelVoltage = 0;
                 float gateVoltage = 0;
