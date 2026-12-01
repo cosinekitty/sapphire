@@ -424,7 +424,7 @@ namespace Sapphire
 
                     RecentAudioFrame& rec = frames.at(nextAudioOffset);
 
-                    const auto& signal = result.stereo.poly.at(activeChannel);
+                    const auto& signal = result.graph.poly.at(activeChannel);
                     rec.left.signal  = signal.sample[0];
                     rec.right.signal = signal.sample[1];
 
@@ -1242,8 +1242,8 @@ namespace Sapphire
                     outRight.setChannels(nPolyChannels);
                     for (unsigned c = 0; c < nPolyChannels; ++c)
                     {
-                        outLeft .setVoltage(result.stereo.poly[c].sample[0] * antiClick * gain[c], c);
-                        outRight.setVoltage(result.stereo.poly[c].sample[1] * antiClick * gain[c], c);
+                        outLeft .setVoltage(result.audio.poly[c].sample[0] * antiClick * gain[c], c);
+                        outRight.setVoltage(result.audio.poly[c].sample[1] * antiClick * gain[c], c);
                     }
                 }
                 else
@@ -1254,8 +1254,8 @@ namespace Sapphire
                     float sumR = 0;
                     for (unsigned c = 0; c < nPolyChannels; ++c)
                     {
-                        sumL += result.stereo.poly[c].sample[0] * gain[c];
-                        sumR += result.stereo.poly[c].sample[1] * gain[c];
+                        sumL += result.audio.poly[c].sample[0] * gain[c];
+                        sumR += result.audio.poly[c].sample[1] * gain[c];
                     }
                     outLeft .setVoltage(sumL * antiClick, 0);
                     outRight.setVoltage(sumR * antiClick, 0);

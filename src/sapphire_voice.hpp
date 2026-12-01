@@ -384,16 +384,18 @@ namespace Sapphire
 
     struct PolyResult
     {
-        PolyStereoFrame stereo;
+        PolyStereoFrame audio;      // mixed audio from all simultaneous notes on the ring
+        PolyStereoFrame graph;      // single waveform audio for oscilloscope graphing
         PolyStereoFrame phase;
         ScalarFrame env;
 
         void setChannelCount(unsigned n)
         {
             assert(n <= NPOLY);
-            stereo.nchannels = n;
-            env.nchannels = n;
+            audio.nchannels = n;
+            graph.nchannels = n;
             phase.nchannels = n;
+            env.nchannels = n;
         }
     };
 
@@ -419,6 +421,11 @@ namespace Sapphire
         std::array<NoteInfo, NSIMUL> noteArray;
         unsigned currentIndex{};
 
+        NoteRing()
+        {
+            initialize();
+        }
+
         void initialize()
         {
             for (NoteInfo& note : noteArray)
@@ -438,10 +445,8 @@ namespace Sapphire
     {
         using string = std::string;
 
-    private:
         std::array<NoteRing, NPOLY> noteRingForChannel;
 
-    public:
         string name;
         string mod0;
         string mod1;
@@ -645,26 +650,18 @@ namespace Sapphire
 
         struct VoiceRing
         {
-            std::array<stereo_source_t, NSIMUL> sourceArray;
-            unsigned currentIndex{};
+            std::array<stereo_source_t, NSIMUL> sourceArray;        // current source index is shared with NoteRing::currentIndex
 
             void initialize()
             {
                 for (stereo_source_t& source : sourceArray)
                     source.initialize();
-
-                currentIndex = 0;
             }
 
             void setDetuneWeight(float w)
             {
                 for (stereo_source_t& source : sourceArray)
                     source.detuneWeight = w;
-            }
-
-            stereo_source_t& currentSource()
-            {
-                return sourceArray.at(currentIndex);
             }
         };
 
@@ -697,13 +694,40 @@ namespace Sapphire
             result.setChannelCount(nchannels);
             for (unsigned c = 0; c < nchannels; ++c)
             {
-                // FIXFIXFIX: graph currentSource, but process mix ALL active sources; might need to separate mixed audio from single audio for oscilloscope.
-                stereo_source_t& source = voiceRingForChannel.at(c).currentSource();
-                NoteInfo& note = currentNoteForChannel(c);
-                result.stereo.poly[c] = source.process(sampleRateHz, note.context, note.vox, options);
-                result.phase.poly[c].sample[0] = source.chorus[0].phase;
-                result.phase.poly[c].sample[1] = source.chorus[1].phase;
-                result.env.poly[c] = source.envelope.fraction;
+                NoteRing& noteRing = noteRingForChannel.at(c);
+                VoiceRing& voiceRing = voiceRingForChannel.at(c);
+
+                NoteInfo& currentNote = noteRing.currentNote();
+                stereo_source_t& currentSource = voiceRing.sourceArray.at(noteRing.currentIndex);   // voiceRing and noteRing are indexed by noteRing.currentIndex
+                result.graph.poly[c] = currentSource.process(sampleRateHz, currentNote.context, currentNote.vox, options);
+                result.audio.poly[c] = result.graph.poly[c];    // graph and audio are the same, unless note stacking is enabled (see below)
+                result.phase.poly[c].sample[0] = currentSource.chorus[0].phase;
+                result.phase.poly[c].sample[1] = currentSource.chorus[1].phase;
+                result.env.poly[c] = currentSource.envelope.fraction;
+
+                if (options.isNoteStackingEnabled)
+                {
+                    for (unsigned r = 0; r < NSIMUL; ++r)
+                    {
+                        if (r != noteRing.currentIndex)     // skip the current source because we already processed it
+                        {
+                            if (stereo_source_t& otherSource = voiceRing.sourceArray.at(r); otherSource.envelope.fraction > 0)
+                            {
+                                NoteInfo& otherNote = noteRing.noteArray.at(r);
+                                otherNote.context.gateTriggerReceiver.initialize();   // force gate low, in case it was high when we left it
+                                StereoFrame frame = otherSource.process(sampleRateHz, otherNote.context, otherNote.vox, options);
+                                result.audio.poly[c].sample[0] += frame.sample[0];
+                                result.audio.poly[c].sample[1] += frame.sample[1];
+                            }
+                        }
+                    }
+
+                    if (currentNote.vox.ringRotateTrigger)
+                    {
+                        // Cycle to the next (note, source) pair in the parallel rings.
+                        noteRing.currentIndex = (noteRing.currentIndex + 1) % NSIMUL;
+                    }
+                }
             }
             return result;
         }
