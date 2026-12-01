@@ -3,7 +3,7 @@
 namespace Sapphire
 {
     double AdsrEnvelope::process(
-        float sampleRateHz,
+        double sampleRateHz,
         const VoiceContext &context,
         VoiceOutput& vox,
         const VoiceOptions& options)
@@ -56,7 +56,7 @@ namespace Sapphire
             {
                 if (gate)
                 {
-                    decaySeconds += 1.0/sampleRateHz;
+                    decaySeconds += 1/sampleRateHz;
                     double rampTime = RampTimeSeconds(context.decay);
                     if (decaySeconds >= rampTime)
                     {

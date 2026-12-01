@@ -153,7 +153,7 @@ namespace Sapphire
             eocTriggerSender.initialize();
         }
 
-        void update(AdsrState state, double fraction, bool eoc, float sampleRateHz)
+        void update(AdsrState state, double fraction, bool eoc, double sampleRateHz)
         {
             envelopeState = state;
             envelopeFraction = fraction;
@@ -246,7 +246,7 @@ namespace Sapphire
             decaySeconds = 0;
         }
 
-        double process(float sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options);
+        double process(double sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options);
     };
 
 
