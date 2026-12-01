@@ -726,6 +726,11 @@ namespace Sapphire
                     {
                         // Cycle to the next (note, source) pair in the parallel rings.
                         noteRing.currentIndex = (noteRing.currentIndex + 1) % NSIMUL;
+
+                        // We are taking over a (note, source) pair that might still be
+                        // playing audio. Force source into the quiet state before updating.
+                        noteRing.noteArray.at(noteRing.currentIndex).initialize();
+                        voiceRing.sourceArray.at(noteRing.currentIndex).initialize();
                     }
                 }
             }
