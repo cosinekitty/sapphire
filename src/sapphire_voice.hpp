@@ -724,7 +724,8 @@ namespace Sapphire
                     {
                         if (r != noteRing.currentIndex)     // skip the current source because we already processed it
                         {
-                            if (stereo_source_t& otherSource = voiceRing.sourceArray.at(r); otherSource.envelope.fraction > 0)
+                            stereo_source_t& otherSource = voiceRing.sourceArray.at(r);
+                            if (otherSource.envelope.state != AdsrState::Quiet)
                             {
                                 NoteInfo& otherNote = noteRing.noteArray.at(r);
                                 otherNote.context.gateTriggerReceiver.initialize();   // force gate low, in case it was high when we left it
