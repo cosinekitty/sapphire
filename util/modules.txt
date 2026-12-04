@@ -1,4 +1,3 @@
-belle
 chaops
 elastika
 env
