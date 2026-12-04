@@ -14,17 +14,17 @@ No talking, just patching and listening.
 
 ---
 
-# Belle
+## Belle
 
 An opinionated complex oscillator designed for polyphonic stereo operation. Includes built-in chaotic modulation, multiple voice engines, and real-time graphical display of envelope and waveform.
 
-<a href="doc/Belle.md>Sapphire Belle documentation</a>
+<a href="doc/Belle.md">Sapphire Belle documentation</a>
 
-<a href="doc/Belle.md><img src="doc/images/belle.png" /></a>
+<a href="doc/Belle.md"><img src="doc/images/belle.png" /></a>
 
 ---
 
-# Chaops
+## Chaops
 
 A left-expander module that provides additional functionality for Sapphire [chaos modules](doc/SapphireChaosModules.md).
 
