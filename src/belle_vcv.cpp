@@ -1048,6 +1048,36 @@ namespace Sapphire
                 }
             }
 
+
+            void optimizeChaosFountain()    // called by widget.step(), not module.process().
+            {
+                // Scan through the most recent sample's chaos signals, attenuverter knobs,
+                // and CV input ports to calculate the bitmask of oscillators whose outputs
+                // are currently being used. Turn off all oscillators that are not being used.
+
+                fountain.enabledOscillatorsMask = 0;
+
+                for (int attenId = 0; attenId < PARAMS_LEN; ++attenId)
+                {
+                    if (const SapphireParamInfo& param = paramInfo.at(attenId); param.isAttenuverter)
+                    {
+                        const SapphireAttenuverterContext& context = param.context;
+                        if (context.inputPortId < INPUTS_LEN)
+                        {
+                            unsigned nchannels = nPolyChannels;
+                            if (context.chaosOption == ChaoticModulation::Monophonic)
+                                nchannels = std::min<unsigned>(nchannels, 1);
+
+                            if (!inputs.at(context.inputPortId).isConnected())
+                                if (params.at(attenId).value != 0)
+                                    for (unsigned c = 0; c < nchannels; ++c)
+                                        fountain.enabledOscillatorsMask |= context.chaosArray.at(c).originMask;
+                        }
+                    }
+                }
+            }
+
+
             unsigned numChaosOutputChannels(unsigned nAudioOutputChannels) const
             {
                 // Allow user to manually override the automatic channel count by setting
@@ -1668,6 +1698,8 @@ namespace Sapphire
                         belleModule->requestSeedSplash = false;
                         splash.begin(0x80, 0x40, 0x80, 0.1, 0.25);
                     }
+
+                    belleModule->optimizeChaosFountain();
                 }
             }
 
