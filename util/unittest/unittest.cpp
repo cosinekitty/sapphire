@@ -800,7 +800,7 @@ static int ChaosFountainTest()
         {
             for (unsigned i = 0; i < nsignals; ++i)
             {
-                minValue[i] = maxValue[i] = batch.signal[i];
+                minValue[i] = maxValue[i] = batch.items.at(i).signal;
                 orbitCount[i] = 0;
             }
         }
@@ -808,9 +808,10 @@ static int ChaosFountainTest()
         {
             for (unsigned i = 0; i < nsignals; ++i)
             {
-                minValue[i] = std::min(minValue[i], batch.signal[i]);
-                maxValue[i] = std::max(maxValue[i], batch.signal[i]);
-                if (prevBatch.signal.at(i) < 0 && batch.signal.at(i) >= 0)
+                float signal = batch.items.at(i).signal;
+                minValue[i] = std::min(minValue[i], signal);
+                maxValue[i] = std::max(maxValue[i], signal);
+                if (prevBatch.items.at(i).signal < 0 && signal >= 0)
                     ++orbitCount[i];
             }
         }
