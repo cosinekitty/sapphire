@@ -79,6 +79,8 @@ namespace Sapphire
         // of several Sapphire Glee modules (Aizawa).
         // Calculate how many Aizawa triplet-generators we need by rounding up.
         static constexpr unsigned nTriplets = (nsignals + 2) / 3;
+
+        static_assert(8*sizeof(unsigned) > nTriplets);     // make sure oscillators bitmask fits inside unsigned int.
         static constexpr unsigned allOscillatorsMask = (1 << nTriplets) - 1;
 
         std::array<Aizawa, nTriplets> oscillators{};
@@ -155,6 +157,7 @@ namespace Sapphire
     private:
         void reset(rand_t& gen)
         {
+            enabledOscillatorsMask = allOscillatorsMask;
             randomizeChaoticOscillators(gen);
             MakePermutation<nsignals, rand_t>(gen, permutation);
             randomizeRates(gen);
