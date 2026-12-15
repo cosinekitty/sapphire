@@ -141,6 +141,19 @@ namespace Sapphire
         }
 
 
+        constexpr unsigned SpreadMask(float spread, unsigned cMask, unsigned negMask, unsigned posMask)
+        {
+            unsigned mask = 0;
+            if (-1 < spread && spread < +1)
+                mask |= cMask;
+            if (spread < 0)
+                mask |= negMask;
+            if (spread > 0)
+                mask |= posMask;
+            return mask;
+        }
+
+
         struct GraphWidget : OpaqueWidget
         {
             BelleModule* belleModule{};
@@ -993,7 +1006,7 @@ namespace Sapphire
             {
                 static_assert(CHAOS_MAX_CHANNELS == PORT_MAX_CHANNELS);     // otherwise fix chaos_fountain.hpp
                 const SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
-                return context.chaosVoltage[channel % PORT_MAX_CHANNELS];
+                return context.chaosArray[channel % PORT_MAX_CHANNELS].signal;
             }
 
             void reportChaosPoly(int attenId, int buttonId, float spread, const batch_t& batch, unsigned offset)
@@ -1002,18 +1015,20 @@ namespace Sapphire
                 const ChaosTransform& xform = transformForAtten.at(attenId);
                 SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
                 context.chaosOffset = offset;
-                const float vneg = batch(offset+0);
-                const float vpos = batch(offset+1);
+                ChaosItem negItem = batch.fetch(offset+0);
+                ChaosItem posItem = batch.fetch(offset+1);
                 for (unsigned c = 0; c < PORT_MAX_CHANNELS; ++c)
                 {
                     if (c==0 || poly)
                     {
-                        const float vc = batch(offset+xform.shuffle[c]) * xform.toggle[c];
-                        context.chaosVoltage[c] = SpreadMix(spread, vc, vneg, vpos);
+                        ChaosItem cItem = batch.fetch(offset + xform.shuffle[c]);
+                        const float vc = cItem.signal * xform.toggle[c];
+                        context.chaosArray[c].signal = SpreadMix(spread, vc, negItem.signal, posItem.signal);
+                        context.chaosArray[c].originMask = SpreadMask(spread, cItem.originMask, negItem.originMask, posItem.originMask);
                     }
                     else
                     {
-                        context.chaosVoltage[c] = context.chaosVoltage[0];
+                        context.chaosArray[c] = context.chaosArray[0];
                     }
                 }
             }

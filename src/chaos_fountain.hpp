@@ -19,10 +19,20 @@ namespace Sapphire
     {
         static_assert(nsignals > 0);
         std::array<float, nsignals> signal{};
+        std::array<unsigned, nsignals> originMask{};
 
         float operator() (unsigned index) const
         {
             return signal[index % nsignals];
+        }
+
+        ChaosItem fetch(unsigned index) const
+        {
+            const unsigned n = index % nsignals;
+            ChaosItem item;
+            item.signal = signal[n];
+            item.originMask = originMask[n];
+            return item;
         }
     };
 
@@ -69,9 +79,11 @@ namespace Sapphire
         // of several Sapphire Glee modules (Aizawa).
         // Calculate how many Aizawa triplet-generators we need by rounding up.
         static constexpr unsigned nTriplets = (nsignals + 2) / 3;
+        static constexpr unsigned allOscillatorsMask = (1 << nTriplets) - 1;
 
         std::array<Aizawa, nTriplets> oscillators{};
         std::array<double, nTriplets> rateFactor{};
+        unsigned enabledOscillatorsMask = allOscillatorsMask;
 
         using batch_t = ChaosBatch<nsignals>;
 
@@ -80,7 +92,8 @@ namespace Sapphire
         void update(double dt)
         {
             for (unsigned i = 0; i < nTriplets; ++i)
-                oscillators[i].step(dt * rateFactor[i]);
+                if (enabledOscillatorsMask & (1 << i))
+                    oscillators[i].step(dt * rateFactor[i]);
         }
 
         batch_t getBatch(float gain) const
@@ -91,6 +104,7 @@ namespace Sapphire
             static constexpr double r = 0.5773502691896258;     // 1/sqrt(3)
             static constexpr double w = (r+1)/2;
             static constexpr double u = (r-1)/2;
+            unsigned mask = 1;
             for (const auto& osc : oscillators)
             {
                 // The Aizawa attractor has a different average orbital period
@@ -104,9 +118,11 @@ namespace Sapphire
                 const double y = osc.ypos();
                 const double z = osc.zpos();
 
-                append(n, batch, (x + y + z)*r);
-                append(n, batch, x*w + y*u - z*r);
-                append(n, batch, x*u + y*w - z*r);
+                append(n, mask, batch, (x + y + z)*r);
+                append(n, mask, batch, x*w + y*u - z*r);
+                append(n, mask, batch, x*u + y*w - z*r);
+
+                mask <<= 1;
             }
 
             assert(n == nsignals);
@@ -144,12 +160,18 @@ namespace Sapphire
             randomizeRates(gen);
         }
 
-        void append(unsigned& n, batch_t& batch, float signal) const
+        void append(unsigned& n, unsigned mask, batch_t& batch, float signal) const
         {
             // After we fill the batch, there will still be 0, 1, or 2 leftover values.
             // Silently discard these for the convenience of the caller.
             if (n < nsignals)
-                batch.signal.at(permutation[n++]) = signal;
+            {
+                if (unsigned index = permutation[n++]; index < nsignals)
+                {
+                    batch.signal[index] = signal;
+                    batch.originMask[index] = mask;     // remember which oscillator(s) created this voltage signal
+                }
+            }
         }
 
         void randomizeChaoticOscillators(rand_t& gen)
@@ -174,7 +196,7 @@ namespace Sapphire
                 nbits -= 2;
                 osc.setKnob(ChaosKnobChoices.at(r));
 
-                for (int loop = 0; true; ++loop)        // safety limit: prevent infinite loop
+                for (int loop = 0; true; ++loop)
                 {
                     if (nbits < 8)
                     {

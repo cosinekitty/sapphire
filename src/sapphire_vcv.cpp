@@ -972,14 +972,15 @@ namespace Sapphire
         }
     }
 
+
     ChaosModulationInfo SapphireAttenuverterKnob::getChaosModulationInfo()
     {
         ChaosModulationInfo info;
-        if (SapphireModule* smod = dynamic_cast<SapphireModule*>(module))
+        if (auto smod = dynamic_cast<SapphireModule*>(module))
         {
-            if (context && (context->chaosOption != ChaoticModulation::None) && smod->shouldDisplayChaosVoltages())
+            if (context && (context->chaosOption != ChaoticModulation::None))
             {
-                info.voltage = context->chaosVoltage;           // copy the whole std::array
+                info.chaosArray = context->chaosArray;
                 info.nchannels = smod->chaosVoltagesCount();    // allow the module to limit how many array elements are used
                 if (context->chaosOption == ChaoticModulation::Monophonic)
                     info.nchannels = std::min<unsigned>(info.nchannels, 1);
@@ -988,6 +989,8 @@ namespace Sapphire
                     if (!smod->inputs.at(context->inputPortId).isConnected())     // chaos works only when the CV input port has no cables
                         if (ParamQuantity* qty = getParamQuantity())
                             info.isActive = (qty->getValue() != 0);
+
+                info.isVisible = info.isActive && smod->shouldDisplayChaosVoltages();
             }
         }
         return info;
@@ -1044,7 +1047,7 @@ namespace Sapphire
                 {
                     float angle2 = angle1 + deltaAngle;
                     nvgBeginPath(args.vg);
-                    nvgStrokeColor(args.vg, VoltageColor(chaos.voltage[c]));
+                    nvgStrokeColor(args.vg, VoltageColor(chaos.chaosArray[c].signal));
                     nvgArc(args.vg, box.size.x/2, box.size.y/2, radiusPx, angle1, angle2, NVG_CW);
                     nvgStroke(args.vg);
                     angle1 = angle2;

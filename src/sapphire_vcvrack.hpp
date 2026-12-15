@@ -1098,17 +1098,31 @@ namespace Sapphire
             return cvGetControlValue(ids.paramId, ids.attenId, cv, minValue, maxValue);
         }
 
-        void reportChaosMono(int attenId, float chaos)
+        void reportChaosMono(int attenId, const ChaosItem& chaos)
         {
             SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
-            context.chaosVoltage[0] = context.chaosVoltage[1] = chaos;
+            context.reportChaos(0, chaos.signal, chaos.originMask);
+            context.reportChaos(1, chaos.signal, chaos.originMask);
         }
 
-        void reportChaosStereo(int attenId, float stereoCrossfade, float chaosLeft, float chaosRight)
+        void reportChaosStereo(
+            int attenId,
+            float stereoCrossfade,
+            const ChaosItem& chaosLeft,
+            const ChaosItem& chaosRight)
         {
             SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
-            context.chaosVoltage[0] = chaosLeft;
-            context.chaosVoltage[1] = LinearMix(stereoCrossfade, chaosLeft, chaosRight);
+
+            const float mixedSignalRight = LinearMix(stereoCrossfade, chaosLeft.signal, chaosRight.signal);
+
+            unsigned mixedMaskRight = 0;
+            if (stereoCrossfade < 1)
+                mixedMaskRight |= chaosLeft.originMask;
+            if (stereoCrossfade > 0)
+                mixedMaskRight |= chaosRight.originMask;
+
+            context.reportChaos(0, chaosLeft.signal, chaosLeft.originMask);
+            context.reportChaos(1, mixedSignalRight, mixedMaskRight);
         }
 
         float getControlValue(int paramId, int attenId, int inputId, float minValue = 0, float maxValue = 1)
@@ -1572,14 +1586,23 @@ namespace Sapphire
             return voltage;
         }
 
-        float nextVoltageOrChaosSignal(float& voltage, int inputId, int channel, float chaos)
+        ChaosItem nextVoltageOrChaosSignal(float& voltage, int inputId, int channel, const ChaosItem& chaos)
         {
+            ChaosItem item;
             Input& input = inputs.at(inputId);
             if (!input.isConnected())
-                voltage = chaos;
-            else if (channel >= 0 && channel < input.getChannels())
-                voltage = input.getVoltage(channel);
-            return voltage;
+            {
+                voltage = chaos.signal;
+                item = chaos;
+            }
+            else
+            {
+                if (channel >= 0 && channel < input.getChannels())
+                    voltage = input.getVoltage(channel);
+                item.signal = voltage;
+                item.originMask = 0;
+            }
+            return item;
         }
 
         void configStereoInputs(int leftPortId, int rightPortId, const std::string& suffix)

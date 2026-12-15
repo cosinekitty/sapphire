@@ -1,6 +1,7 @@
 #pragma once
 #include <algorithm>
 #include <array>
+#include "chaos.hpp"
 
 namespace Sapphire
 {
@@ -8,7 +9,8 @@ namespace Sapphire
     constexpr float UnipolarAdjustVoltsDefault = 5;
 
     constexpr unsigned CHAOS_MAX_CHANNELS = 16;
-    using chaos_signal_array_t = std::array<float, CHAOS_MAX_CHANNELS>;
+
+    using chaos_item_array_t = std::array<ChaosItem, CHAOS_MAX_CHANNELS>;
 
     enum class ChaoticModulation
     {
@@ -38,20 +40,29 @@ namespace Sapphire
         SapphireAttenuverterPersist persist;
         unsigned inputPortId = -1;    // port to check for cables, for chaos display color
         ChaoticModulation chaosOption = ChaoticModulation::None;
-        chaos_signal_array_t chaosVoltage{};
+        chaos_item_array_t chaosArray;
         float sensitivity = 1;
         unsigned chaosOffset = -1;        // map attenuverter ID to offset in chaos batch
 
         void initialize()
         {
             persist.initialize();
-            for (float& v : chaosVoltage)
-                v = 0;
+            for (ChaosItem& item : chaosArray)
+                item.initialize();
         }
 
         float adjustVoltage(float v) const
         {
             return persist.unipolar ? std::max<float>(0, (v*sensitivity) + persist.adjust) : (v*sensitivity);
+        }
+
+        void reportChaos(unsigned index, float signal, unsigned originMask)
+        {
+            if (index < CHAOS_MAX_CHANNELS)
+            {
+                chaosArray[index].signal = signal;
+                chaosArray[index].originMask = originMask;
+            }
         }
     };
 
