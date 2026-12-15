@@ -21,9 +21,9 @@ static int Fail(const std::string name, const std::string message)
     return 1;
 }
 
-static int Pass(const std::string name)
+static int Pass(const std::string name, unsigned indent = 0)
 {
-    printf("%s: PASS\n", name.c_str());
+    printf("%*s%s: PASS\n", 4*indent, "", name.c_str());
     return 0;
 }
 
@@ -43,6 +43,7 @@ static int ChaosTest();
 static int ChaosFountainTest();
 static int DelayLineTest();
 static int EnvPitchTest();
+static int FastChaosTest();
 static int FilterTest();
 static int GalaxyTest();
 static int InterpolatorTest();
@@ -63,6 +64,7 @@ static const UnitTest CommandTable[] =
     { "delay",      DelayLineTest       },
     { "env",        EnvPitchTest        },
     { "galaxy",     GalaxyTest          },
+    { "fastchaos",  FastChaosTest       },
     { "filter",     FilterTest          },
     { "fountain",   ChaosFountainTest   },
     { "interp",     InterpolatorTest    },
@@ -765,6 +767,100 @@ static int FountainInitBootstrap()
         return Fail("FountainInitBootstrap", "Cannot open output file");
 
     return Pass("FountainInitBootstrap");
+}
+
+
+static constexpr unsigned nFastChaosSignals = 16;
+using fast_fountain_t = Sapphire::ChaosFountain<nFastChaosSignals>;
+
+
+static int RunFastChaos(fast_fountain_t& fountain, unsigned enableMask)
+{
+    using namespace std::chrono;
+
+    const std::string testName = "fastchaos(" + std::to_string(enableMask) + ")";
+
+    fountain.reset();
+    fountain.enabledOscillatorsMask = enableMask;
+
+    // Capture values before the update.
+    const auto batch1 = fountain.getBatch(1);
+
+    // Update the fountain enough times to make sure everything gets a chance to change significantly.
+    constexpr double sampleRateHz = 48000;
+    constexpr double dt = 1.0 / sampleRateHz;
+
+    auto start = high_resolution_clock::now();
+
+    for (unsigned i = 0; i < 1000; ++i)
+        fountain.update(dt);
+
+    auto end = high_resolution_clock::now();
+    auto duration = duration_cast<microseconds>(end - start);
+    long micros = duration.count();
+
+    // Capture values after the update.
+    const auto batch2 = fountain.getBatch(1);
+
+    // Count how many of the oscillators have changed.
+    // Do this by comparing batch1 and batch2.
+    // Any signal that changed has the origin oscillator(s) mask bits turned on.
+
+    unsigned changedOscillatorsMask = 0;
+    for (unsigned i = 0; i < nFastChaosSignals; ++i)
+    {
+        const auto& a = batch1.items.at(i);
+        const auto& b = batch2.items.at(i);
+
+        // It would never make sense for the origin masks to differ.
+        if (a.originMask != b.originMask)
+            return Fail(testName, "Origin mask mismatch [i=" + std::to_string(i) + "]: " + std::to_string(a.originMask) + " != " + std::to_string(a.originMask));
+
+        if (a.signal != b.signal)
+        {
+            // This signal changed. Accumulate the oscillators responsible.
+            changedOscillatorsMask |= b.originMask;
+        }
+    }
+
+    printf("    %s: enabled=%u, changed=%u, time=%ld μs\n", testName.c_str(), fountain.enabledOscillatorsMask, changedOscillatorsMask, micros);
+    if (fountain.enabledOscillatorsMask != changedOscillatorsMask)
+        return Fail(testName, "Oscillator bitmasks did not match - see line above.");
+
+    return 0;
+}
+
+
+static int FastChaosTest()
+{
+    // A chaos fountain must be able to report which oscillator(s)
+    // were involved with calculating a chaotic signal.
+    // Some subset of those chaotic signals might actually be used by the client.
+    // The client can bitwise-OR origin bitmasks for all relevant signals.
+    // The resulting mask defines which oscillators need to be updated.
+
+    static_assert(fast_fountain_t::nTriplets == 6);      // 6*3 = 18, to satisfy 16 signals with 2 wasted.
+    static_assert(fast_fountain_t::allOscillatorsMask == 0b111111);
+
+    // # To obtain a 64-bit random seed value, run this...
+    // python -c "import random; print(random.SystemRandom().getrandbits(64))"
+    fast_fountain_t fountain(6811678188552049027);
+
+    if (fountain.enabledOscillatorsMask != fast_fountain_t::allOscillatorsMask)
+        return Fail("FastChaosTest", std::string("enabled=") + std::to_string(fountain.enabledOscillatorsMask) + ", all=" + std::to_string(fast_fountain_t::allOscillatorsMask));
+
+    return
+        RunFastChaos(fountain, 0b000000) ||
+        RunFastChaos(fountain, 0b000001) ||
+        RunFastChaos(fountain, 0b000010) ||
+        RunFastChaos(fountain, 0b000100) ||
+        RunFastChaos(fountain, 0b001000) ||
+        RunFastChaos(fountain, 0b010000) ||
+        RunFastChaos(fountain, 0b100000) ||
+        RunFastChaos(fountain, 0b111111) ||
+        RunFastChaos(fountain, 0b101001) ||
+        RunFastChaos(fountain, 0b010110) ||
+        Pass("FastChaosTest");
 }
 
 
