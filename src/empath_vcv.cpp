@@ -167,7 +167,7 @@ namespace Sapphire
         constexpr int OctaveRange = 5;
 
 
-        constexpr ChaosItem ChaosControlVoltage(unsigned channel, float stereoCrossfade, const ChaosItem& chaosLeft, const ChaosItem& chaosRight)
+        inline ChaosItem ChaosControlVoltage(unsigned channel, float stereoCrossfade, const ChaosItem& chaosLeft, const ChaosItem& chaosRight)
         {
             if (channel & 1)
             {

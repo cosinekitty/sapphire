@@ -154,6 +154,18 @@ namespace Sapphire
         }
 
 
+        inline ChaosItem ChaosSpreadMix(
+            float spread,
+            const ChaosItem& center,
+            const ChaosItem& neg,
+            const ChaosItem& pos)
+        {
+            float voltage = SpreadMix(spread, center.signal, neg.signal, pos.signal);
+            unsigned originMask = SpreadMask(spread, center.originMask, neg.originMask, pos.originMask);
+            return ChaosItem(voltage, originMask);
+        }
+
+
         struct GraphWidget : OpaqueWidget
         {
             BelleModule* belleModule{};
@@ -521,7 +533,7 @@ namespace Sapphire
         struct BelleModule : SapphireModule
         {
             fountain_t fountain{rack::random::u64()};
-            float speedChaos{};
+            ChaosItem speedChaos;
             Smoother chaosSeedSmoother{0.025};
             Smoother modelChangeSmoother{0.015};
             bool requestSeedSplash = false;
@@ -683,7 +695,7 @@ namespace Sapphire
             void initialize()
             {
                 resetFountain();
-                speedChaos = 0;
+                speedChaos.initialize();
                 chaosSeedSmoother.initialize();
                 modelChangeSmoother.initialize();
                 params.at(OUTPUT_MODE_BUTTON_PARAM).setValue(1);    // polyphonic output by default
@@ -938,7 +950,7 @@ namespace Sapphire
                     CHAOS_SPEED_PARAM,
                     CHAOS_SPEED_ATTEN,
                     CHAOS_SPEED_CV_INPUT,
-                    speedChaos,
+                    speedChaos.signal,
                     -ChaosOctaveRange,
                     +ChaosOctaveRange
                 );
@@ -1017,19 +1029,22 @@ namespace Sapphire
                 context.chaosOffset = offset;
                 ChaosItem negItem = batch.fetch(offset+0);
                 ChaosItem posItem = batch.fetch(offset+1);
-                for (unsigned c = 0; c < PORT_MAX_CHANNELS; ++c)
+                if (poly)
                 {
-                    if (c==0 || poly)
+                    for (unsigned c = 0; c < PORT_MAX_CHANNELS; ++c)
                     {
                         ChaosItem cItem = batch.fetch(offset + xform.shuffle[c]);
-                        const float vc = cItem.signal * xform.toggle[c];
-                        context.chaosArray[c].signal = SpreadMix(spread, vc, negItem.signal, posItem.signal);
-                        context.chaosArray[c].originMask = SpreadMask(spread, cItem.originMask, negItem.originMask, posItem.originMask);
+                        ChaosItem vc = cItem.multiplyScalar(xform.toggle[c]);
+                        context.chaosArray[c] = ChaosSpreadMix(spread, vc, negItem, posItem);
                     }
-                    else
-                    {
+                }
+                else
+                {
+                    ChaosItem cItem = batch.fetch(offset + xform.shuffle[0]);
+                    ChaosItem vc = cItem.multiplyScalar(xform.toggle[0]);
+                    context.chaosArray[0] = ChaosSpreadMix(spread, vc, negItem, posItem);
+                    for (unsigned c = 1; c < PORT_MAX_CHANNELS; ++c)
                         context.chaosArray[c] = context.chaosArray[0];
-                    }
                 }
             }
 
@@ -1056,14 +1071,16 @@ namespace Sapphire
 
                     const float chaosGain = Cube(params.at(CHAOS_OUTPUT_LEVEL_PARAM).value);
                     const batch_t outbatch = fountain.getBatch(chaosGain);
-                    const float vneg = outbatch(offset+0);
-                    const float vpos = outbatch(offset+1);
+                    ChaosItem vneg = outbatch.fetch(offset+0);
+                    ChaosItem vpos = outbatch.fetch(offset+1);
 
                     for (unsigned c = 0; c < nOutputChannels; ++c)
                     {
-                        const float vc = outbatch(offset+chaosOutputTransform.shuffle[c]) * chaosOutputTransform.toggle[c];
-                        const float outVoltage = SpreadMix(spread, vc, vneg, vpos);
-                        outChaos.setVoltage(outVoltage, c);
+                        ChaosItem item = outbatch.fetch(offset + chaosOutputTransform.shuffle[c]);
+                        ChaosItem vc = item.multiplyScalar(chaosOutputTransform.toggle[c]);
+                        ChaosItem outVoltage = ChaosSpreadMix(spread, vc, vneg, vpos);
+                        outChaos.setVoltage(outVoltage.signal, c);
+                        fountain.enabledOscillatorsMask |= outVoltage.originMask;
                     }
                 }
             }
@@ -1116,7 +1133,7 @@ namespace Sapphire
 
                 batch_t batch;
                 const float spread = updateChaos(args.sampleRate, batch);
-                speedChaos = batch(10);
+                speedChaos = batch.fetch(10);
                 sendChaosOutput(spread, batch, 14, nPolyChannels);
 
                 const PitchMode pitchMode = getPitchMode(PITCH_MODE_BUTTON_PARAM);

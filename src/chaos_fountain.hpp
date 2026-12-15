@@ -18,21 +18,11 @@ namespace Sapphire
     struct ChaosBatch
     {
         static_assert(nsignals > 0);
-        std::array<float, nsignals> signal{};
-        std::array<unsigned, nsignals> originMask{};
-
-        float operator() (unsigned index) const
-        {
-            return signal[index % nsignals];
-        }
+        std::array<ChaosItem, nsignals> items;
 
         ChaosItem fetch(unsigned index) const
         {
-            const unsigned n = index % nsignals;
-            ChaosItem item;
-            item.signal = signal[n];
-            item.originMask = originMask[n];
-            return item;
+            return items[index % nsignals];
         }
     };
 
@@ -129,8 +119,8 @@ namespace Sapphire
 
             assert(n == nsignals);
 
-            for (float& x : batch.signal)
-                x *= gain;
+            for (ChaosItem& item : batch.items)
+                item.signal *= gain;
 
             return batch;
         }
@@ -168,13 +158,7 @@ namespace Sapphire
             // After we fill the batch, there will still be 0, 1, or 2 leftover values.
             // Silently discard these for the convenience of the caller.
             if (n < nsignals)
-            {
-                if (unsigned index = permutation[n++]; index < nsignals)
-                {
-                    batch.signal[index] = signal;
-                    batch.originMask[index] = mask;     // remember which oscillator(s) created this voltage signal
-                }
-            }
+                batch.items.at(permutation[n++]) = ChaosItem(signal, mask);
         }
 
         void randomizeChaoticOscillators(rand_t& gen)

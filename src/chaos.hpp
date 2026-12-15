@@ -16,10 +16,22 @@ namespace Sapphire
         float signal{};
         unsigned originMask{};
 
+        explicit ChaosItem() {}
+
+        explicit ChaosItem(float _signal, unsigned _originMask)
+            : signal(_signal)
+            , originMask(_originMask)
+            {}
+
         void initialize()
         {
             signal = 0;
             originMask = 0;
+        }
+
+        ChaosItem multiplyScalar(float scalar)
+        {
+            return ChaosItem(scalar * signal, originMask);
         }
     };
 
