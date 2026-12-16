@@ -1578,15 +1578,15 @@ namespace Sapphire
             return std::clamp(nc, 0, PORT_MAX_CHANNELS);
         }
 
-        float nextChannelInputVoltage(float& voltage, int inputId, int channel)
+        float nextChannelInputVoltage(float& voltage, int inputId, unsigned channel)
         {
             Input& input = inputs[inputId];
-            if (channel >= 0 && channel < input.getChannels())
+            if (channel < static_cast<unsigned>(input.getChannels()))
                 voltage = input.getVoltage(channel);
             return voltage;
         }
 
-        ChaosItem nextVoltageOrChaosSignal(float& voltage, int inputId, int channel, const ChaosItem& chaos)
+        ChaosItem nextVoltageOrChaosSignal(float& voltage, int inputId, unsigned channel, const ChaosItem& chaos)
         {
             ChaosItem item;
             Input& input = inputs[inputId];
@@ -1597,7 +1597,7 @@ namespace Sapphire
             }
             else
             {
-                if (channel >= 0 && channel < input.getChannels())
+                if (channel < static_cast<unsigned>(input.getChannels()))
                     voltage = input.getVoltage(channel);
                 item.signal = voltage;
                 item.originMask = 0;
