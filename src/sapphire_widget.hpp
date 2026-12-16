@@ -145,12 +145,13 @@ namespace Sapphire
     struct ChaosModulationInfo
     {
         bool isActive{};
+        bool isVisible{};
         unsigned nchannels{};
-        chaos_signal_array_t voltage{};
+        chaos_item_array_t chaosArray;
 
         bool shouldRender() const
         {
-            return isActive && (nchannels > 0) && (nchannels <= CHAOS_MAX_CHANNELS);
+            return isVisible && (nchannels > 0) && (nchannels <= CHAOS_MAX_CHANNELS);
         }
     };
 

@@ -167,19 +167,19 @@ namespace Sapphire
         constexpr int OctaveRange = 5;
 
 
-        constexpr float ChaosControlVoltage(unsigned channel, float stereoCrossfade, float leftCv, float rightCv)
+        inline ChaosItem ChaosControlVoltage(unsigned channel, float stereoCrossfade, const ChaosItem& chaosLeft, const ChaosItem& chaosRight)
         {
             if (channel & 1)
             {
                 // All odd channels 1, 3, 5, ... 15 are considered "right" channels.
                 // So the output can crossfade between left and right on a right channel,
                 // whenever the user toggles the chaos mono/stereo button.
-                return LinearMix(stereoCrossfade, leftCv, rightCv);
+                return ChaosLinearMix(stereoCrossfade, chaosLeft, chaosRight);
             }
 
             // Otherwise, we have an even-index channel 0, 2, 4, ... 14.
             // These are all considered "left" channels.
-            return leftCv;
+            return chaosLeft;
         }
 
 
@@ -761,7 +761,7 @@ namespace Sapphire
                 PortLabelMode inputLabels = PortLabelMode::Stereo;
                 fountain_t fountain{rack::random::u64()};
                 Crossfader chaosStereoCrossfader;
-                float speedChaos{};
+                ChaosItem speedChaos;
                 InterpolatorKind interpolatorKind = InterpolatorKind::Default;
                 Smoother chaosAntiClickSmoother{0.025};
 
@@ -796,7 +796,7 @@ namespace Sapphire
                 {
                     chaosStereoCrossfader.setCrossfadeDuration(0.1);
                     chaosStereoCrossfader.snapToFront();
-                    speedChaos = 0;
+                    speedChaos.initialize();
                     chaosAntiClickSmoother.initialize();
                     requestedCableCount.store(0);
                 }
@@ -850,14 +850,15 @@ namespace Sapphire
                         : SpectrumDisplayMode::Monophonic;
                 }
 
-                Frame readCascade(int nchannels, float chaosLeft, float chaosRight)
+                Frame readCascade(int nchannels, const ChaosItem& chaosLeft, const ChaosItem& chaosRight)
                 {
                     Frame frame;
                     float cv = 0;
                     frame.nchannels = nchannels;
                     for (int c = 0; c < nchannels; ++c)
                     {
-                        nextVoltageOrChaosSignal(cv, CASCADE_CV_INPUT, c, (c&1)?chaosRight:chaosLeft);
+                        const ChaosItem& item = *((c&1) ? &chaosRight : &chaosLeft);
+                        nextVoltageOrChaosSignal(cv, CASCADE_CV_INPUT, c, item);
                         frame.sample[c] = cvGetControlValue(CASCADE_PARAM, CASCADE_ATTEN, cv, MIN_FILTER_STAGES, MAX_FILTER_STAGES);
                     }
                     return frame;
@@ -870,13 +871,13 @@ namespace Sapphire
                     return chaosStereoCrossfader.process(sampleRateHz, 0, 1);
                 }
 
-                void applyInputGain(Frame& audio, float stereoCrossfade, float chaosL, float chaosR)
+                void applyInputGain(Frame& audio, float stereoCrossfade, const ChaosItem& chaosL, const ChaosItem& chaosR)
                 {
                     const int nc = audio.nchannels;
                     float cvInputGain = 0;
                     for (int c = 0; c < nc; ++c)
                     {
-                        const float chaos = ChaosControlVoltage(c, stereoCrossfade, chaosL, chaosR);
+                        const ChaosItem chaos = ChaosControlVoltage(c, stereoCrossfade, chaosL, chaosR);
                         nextVoltageOrChaosSignal(cvInputGain, INPUT_GAIN_CV_INPUT, c, chaos);
                         const float gain = Cube(cvGetControlValue(INPUT_GAIN_PARAM, INPUT_GAIN_ATTEN, cvInputGain, 0, 2));
                         audio.sample[c] *= gain;
@@ -894,7 +895,7 @@ namespace Sapphire
                         CHAOS_SPEED_PARAM,
                         CHAOS_SPEED_ATTEN,
                         CHAOS_SPEED_CV_INPUT,
-                        speedChaos,
+                        speedChaos.signal,
                         -ChaosOctaveRange,
                         +ChaosOctaveRange
                     );
@@ -936,17 +937,17 @@ namespace Sapphire
 
                     const batch_t batch = fountain.getBatch(outMessage.chaos.levelKnob);
 
-                    const float cascadeChaosL = batch(0);
-                    const float cascadeChaosR = batch(1);
-                    speedChaos = batch(2);
-                    const float inputGainChaosL = batch(3);
-                    const float inputGainChaosR = batch(4);
+                    ChaosItem cascadeChaosL = batch.fetch(0);
+                    ChaosItem cascadeChaosR = batch.fetch(1);
+                    speedChaos = batch.fetch(2);
+                    ChaosItem inputGainChaosL = batch.fetch(3);
+                    ChaosItem inputGainChaosR = batch.fetch(4);
 
                     reportChaosStereo(CASCADE_ATTEN, outMessage.chaos.stereoCrossfade, cascadeChaosL, cascadeChaosR);
                     reportChaosMono(CHAOS_SPEED_ATTEN, speedChaos);
                     reportChaosStereo(INPUT_GAIN_ATTEN, outMessage.chaos.stereoCrossfade, inputGainChaosL, inputGainChaosR);
 
-                    const float smoothChaosR = LinearMix(
+                    ChaosItem smoothChaosR = ChaosLinearMix(
                         outMessage.chaos.stereoCrossfade,
                         cascadeChaosL,
                         cascadeChaosR
@@ -1690,13 +1691,13 @@ namespace Sapphire
                     return mode;
                 }
 
-                Frame panFrame(const Frame& rawAudio, float chaos)
+                Frame panFrame(const Frame& rawAudio, const ChaosItem& chaos)
                 {
                     Frame pannedAudio = rawAudio;
                     if (const int nc = pannedAudio.nchannels; nc >= 2)
                     {
                         constexpr float sensitivity = 1.0 / 5.0;        // 1 knob unit per 5V at 100%
-                        const float x = getControlValueChaos(PAN_PARAM, PAN_ATTEN, PAN_CV_INPUT, chaos, -1, +1, sensitivity);
+                        const float x = getControlValueChaos(PAN_PARAM, PAN_ATTEN, PAN_CV_INPUT, chaos.signal, -1, +1, sensitivity);
                         const PanningFactors pf = Panning(x);
 
                         // Support panning for all pairs of supplied channels.
@@ -1796,13 +1797,13 @@ namespace Sapphire
 
                     const batch_t batch = fountain.getBatch(inMessage.chaos.levelKnob);
 
-                    const float freqChaosL  = batch(0);
-                    const float freqChaosR  = batch(1);
-                    const float resChaosL   = batch(2);
-                    const float resChaosR   = batch(3);
-                    const float levelChaosL = batch(4);
-                    const float levelChaosR = batch(5);
-                    const float panChaos    = batch(6);
+                    ChaosItem freqChaosL  = batch.fetch(0);
+                    ChaosItem freqChaosR  = batch.fetch(1);
+                    ChaosItem resChaosL   = batch.fetch(2);
+                    ChaosItem resChaosR   = batch.fetch(3);
+                    ChaosItem levelChaosL = batch.fetch(4);
+                    ChaosItem levelChaosR = batch.fetch(5);
+                    ChaosItem panChaos    = batch.fetch(6);
 
                     // The "report" calls are for updating voltage colors around the attenuverter knobs.
                     reportChaosStereo(FREQ_ATTEN,  inMessage.chaos.stereoCrossfade, freqChaosL,  freqChaosR);
@@ -1846,9 +1847,9 @@ namespace Sapphire
                             }
                             else
                             {
-                                float freqChaos  = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, freqChaosL,  freqChaosR);
-                                float resChaos   = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, resChaosL,   resChaosR);
-                                float levelChaos = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, levelChaosL, levelChaosR);
+                                ChaosItem freqChaos  = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, freqChaosL,  freqChaosR);
+                                ChaosItem resChaos   = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, resChaosL,   resChaosR);
+                                ChaosItem levelChaos = ChaosControlVoltage(c, inMessage.chaos.stereoCrossfade, levelChaosL, levelChaosR);
 
                                 nextVoltageOrChaosSignal(cvFreq, FREQ_CV_INPUT, c, freqChaos);
                                 nextVoltageOrChaosSignal(cvRes, RES_CV_INPUT, c, resChaos);
@@ -2392,10 +2393,10 @@ namespace Sapphire
                     float soloFactor,
                     const batch_t& chaosBatch)
                 {
-                    const float mixChaosL   = chaosBatch.signal.at(0);
-                    const float mixChaosR   = chaosBatch.signal.at(1);
-                    const float levelChaosL = chaosBatch.signal.at(2);
-                    const float levelChaosR = chaosBatch.signal.at(3);
+                    ChaosItem mixChaosL   = chaosBatch.fetch(0);
+                    ChaosItem mixChaosR   = chaosBatch.fetch(1);
+                    ChaosItem levelChaosL = chaosBatch.fetch(2);
+                    ChaosItem levelChaosR = chaosBatch.fetch(3);
 
                     reportChaosStereo(GLOBAL_MIX_ATTEN, chaosStereoCrossfade, mixChaosL, mixChaosR);
                     reportChaosStereo(GLOBAL_LEVEL_ATTEN, chaosStereoCrossfade, levelChaosL, levelChaosR);
@@ -2408,8 +2409,8 @@ namespace Sapphire
                     result.nchannels = nc;
                     for (int c = 0; c < nc; ++c)
                     {
-                        float mixChaos = ChaosControlVoltage(c, chaosStereoCrossfade, mixChaosL, mixChaosR);
-                        float levelChaos = ChaosControlVoltage(c, chaosStereoCrossfade, levelChaosL, levelChaosR);
+                        ChaosItem mixChaos = ChaosControlVoltage(c, chaosStereoCrossfade, mixChaosL, mixChaosR);
+                        ChaosItem levelChaos = ChaosControlVoltage(c, chaosStereoCrossfade, levelChaosL, levelChaosR);
                         nextVoltageOrChaosSignal(cvMix, GLOBAL_MIX_CV_INPUT, c, mixChaos);
                         nextVoltageOrChaosSignal(cvLevel, GLOBAL_LEVEL_CV_INPUT, c, levelChaos);
                         float level = Cube(cvGetVoltPerOctave(GLOBAL_LEVEL_PARAM, GLOBAL_LEVEL_ATTEN, cvLevel * gainSensitivity, 0, 2));

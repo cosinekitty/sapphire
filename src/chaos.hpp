@@ -11,6 +11,45 @@
 
 namespace Sapphire
 {
+    struct ChaosItem
+    {
+        float signal{};
+        unsigned originMask{};
+
+        explicit ChaosItem() {}
+
+        explicit ChaosItem(float _signal, unsigned _originMask)
+            : signal(_signal)
+            , originMask(_originMask)
+            {}
+
+        void initialize()
+        {
+            signal = 0;
+            originMask = 0;
+        }
+
+        ChaosItem multiplyScalar(float scalar)
+        {
+            return ChaosItem(scalar * signal, originMask);
+        }
+    };
+
+    inline ChaosItem ChaosLinearMix(float mix, const ChaosItem& dry, const ChaosItem& wet)
+    {
+        ChaosItem c;
+
+        c.signal = (1-mix)*dry.signal + mix*wet.signal;
+
+        c.originMask = 0;
+        if (mix < 1)
+            c.originMask |= dry.originMask;
+        if (mix > 0)
+            c.originMask |= wet.originMask;
+
+        return c;
+    }
+
     inline double SimulationTimeIncrement(double sampleRateHz, double speedKnob)
     {
         return std::exp2(speedKnob) / sampleRateHz;
