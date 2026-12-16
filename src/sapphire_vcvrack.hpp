@@ -1058,14 +1058,14 @@ namespace Sapphire
 
         float cvGetControlValue(int paramId, int attenId, float cv, float minValue = 0, float maxValue = 1)
         {
-            float slider = params.at(paramId).getValue();
+            float slider = params[paramId].value;
             // When the attenuverter is set to 100%, and the cv is +5V, we want
             // to swing a slider that is all the way down (minSlider)
             // to act like it is all the way up (maxSlider).
             // Thus we allow the complete range of control for any CV whose
             // range is [-5, +5] volts.
-            float attenu = params.at(attenId).getValue();
-            const auto& context = paramInfo.at(attenId).context;
+            float attenu = params[attenId].value;
+            const auto& context = paramInfo[attenId].context;
             if (isLowSensitive(attenId))
                 attenu /= AttenuverterLowSensitivityDenom;
             slider += attenu*(context.adjustVoltage(cv) / 5)*(maxValue - minValue);
@@ -1077,9 +1077,9 @@ namespace Sapphire
             // Make it easy for a human to use this control voltage for V/OCT.
             // Just turn the attenuverter to +100%, disable "low sensitivity",
             // and each 1V change in CV is reflected in the return value (within clamping limits).
-            float slider = params.at(paramId).getValue();
-            float attenu = params.at(attenId).getValue();
-            const auto& context = paramInfo.at(attenId).context;
+            float slider = params[paramId].value;
+            float attenu = params[attenId].value;
+            const auto& context = paramInfo[attenId].context;
             if (isLowSensitive(attenId))
                 attenu /= AttenuverterLowSensitivityDenom;
             slider += attenu * context.adjustVoltage(cv);
@@ -1100,7 +1100,7 @@ namespace Sapphire
 
         void reportChaosMono(int attenId, const ChaosItem& chaos)
         {
-            SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
+            SapphireAttenuverterContext& context = paramInfo[attenId].context;
             context.reportChaos(0, chaos.signal, chaos.originMask);
             context.reportChaos(1, chaos.signal, chaos.originMask);
         }
@@ -1111,7 +1111,7 @@ namespace Sapphire
             const ChaosItem& chaosLeft,
             const ChaosItem& chaosRight)
         {
-            SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
+            SapphireAttenuverterContext& context = paramInfo[attenId].context;
 
             const float mixedSignalRight = LinearMix(stereoCrossfade, chaosLeft.signal, chaosRight.signal);
 
@@ -1127,7 +1127,7 @@ namespace Sapphire
 
         float getControlValue(int paramId, int attenId, int inputId, float minValue = 0, float maxValue = 1)
         {
-            float cv = inputs.at(inputId).getVoltageSum();
+            float cv = inputs[inputId].getVoltageSum();
             return cvGetControlValue(paramId, attenId, cv, minValue, maxValue);
         }
 
@@ -1143,20 +1143,20 @@ namespace Sapphire
 
         float getControlValueVoltPerOctave(int paramId, int attenId, int inputId, float minValue = 0, float maxValue = 1, float cvScalar = 1)
         {
-            float cv = inputs.at(inputId).getVoltageSum();
+            float cv = inputs[inputId].getVoltageSum();
             return cvGetVoltPerOctave(paramId, attenId, cvScalar * cv, minValue, maxValue);
         }
 
         float getControlValueChaos(int paramId, int attenId, int inputId, float chaos, float minValue = 0, float maxValue = 1, float cvScalar = 1)
         {
-            Input& input = inputs.at(inputId);
+            Input& input = inputs[inputId];
             float cv = input.isConnected() ? input.getVoltageSum() : chaos;
             return cvGetVoltPerOctave(paramId, attenId, cvScalar * cv, minValue, maxValue);
         }
 
         bool isButtonEnabled(int buttonParamId) const
         {
-            return params.at(buttonParamId).value > 0.5f;
+            return params[buttonParamId].value > 0.5f;
         }
 
         bool isButtonEnabledSafe(int buttonParamId, bool fallback = false) const
@@ -1170,46 +1170,46 @@ namespace Sapphire
         {
             // We need to know which parameter IDs are actually for attenuverter knobs.
             // This is a hook for passing in that information.
-            SapphireParamInfo& info = paramInfo.at(attenId);
+            SapphireParamInfo& info = paramInfo[attenId];
             info.isAttenuverter = true;
             info.context.inputPortId = cvInputId;
         }
 
         void attenuverterChaosOptIn(int attenId, ChaoticModulation option, float sensitivity = 1)
         {
-            SapphireParamInfo& info = paramInfo.at(attenId);
+            SapphireParamInfo& info = paramInfo[attenId];
             info.context.chaosOption = option;
             info.context.sensitivity = sensitivity;
         }
 
         bool isAttenuverter(int paramId) const
         {
-            return paramInfo.at(paramId).isAttenuverter;
+            return paramInfo[paramId].isAttenuverter;
         }
 
         SapphireAttenuverterContext* getAttenuverterContext(int attenId)
         {
-            return &paramInfo.at(attenId).context;
+            return &paramInfo[attenId].context;
         }
 
         bool isLowSensitive(int attenId) const
         {
-            return paramInfo.at(attenId).context.persist.lowSensitivityMode;
+            return paramInfo[attenId].context.persist.lowSensitivityMode;
         }
 
         void setLowSensitive(int attenId, bool state)
         {
-            paramInfo.at(attenId).context.persist.lowSensitivityMode = state;
+            paramInfo[attenId].context.persist.lowSensitivityMode = state;
         }
 
         void resetAttenuverter(int attenId)
         {
-            paramInfo.at(attenId).context.initialize();
+            paramInfo[attenId].context.initialize();
         }
 
         bool isUnipolar(int attenId) const
         {
-            return paramInfo.at(attenId).context.persist.unipolar;
+            return paramInfo[attenId].context.persist.unipolar;
         }
 
         MenuItem* createToggleAllSensitivityMenuItem()
@@ -1489,8 +1489,8 @@ namespace Sapphire
 
         void loadStereoInputs(float& inLeft, float& inRight, int leftPortIndex, int rightPortIndex)
         {
-            const int ncl = inputs.at(leftPortIndex ).channels;
-            const int ncr = inputs.at(rightPortIndex).channels;
+            const int ncl = inputs[leftPortIndex ].channels;
+            const int ncr = inputs[rightPortIndex].channels;
 
             if (enableStereoSplitter)
             {
@@ -1499,16 +1499,16 @@ namespace Sapphire
 
                 if (ncl >= 2 && ncr == 0)
                 {
-                    inLeft  = inputs.at(leftPortIndex).getVoltage(0);
-                    inRight = inputs.at(leftPortIndex).getVoltage(1);
+                    inLeft  = inputs[leftPortIndex].getVoltage(0);
+                    inRight = inputs[leftPortIndex].getVoltage(1);
                     inputStereoMode = InputStereoMode::Left2;
                     return;
                 }
 
                 if (ncr >= 2 && ncl == 0)
                 {
-                    inLeft  = inputs.at(rightPortIndex).getVoltage(0);
-                    inRight = inputs.at(rightPortIndex).getVoltage(1);
+                    inLeft  = inputs[rightPortIndex].getVoltage(0);
+                    inRight = inputs[rightPortIndex].getVoltage(1);
                     inputStereoMode = InputStereoMode::Right2;
                     return;
                 }
@@ -1517,8 +1517,8 @@ namespace Sapphire
             // Assume separate data fed to each input port.
             inputStereoMode = InputStereoMode::LeftRight;
 
-            inLeft  = inputs.at(leftPortIndex ).getVoltageSum();
-            inRight = inputs.at(rightPortIndex).getVoltageSum();
+            inLeft  = inputs[leftPortIndex ].getVoltageSum();
+            inRight = inputs[rightPortIndex].getVoltageSum();
 
             // But if only one of the two input ports has a cable,
             // split that cable's voltage equally between the left and right inputs.
@@ -1534,20 +1534,20 @@ namespace Sapphire
         {
             if (enableStereoMerge)
             {
-                outputs.at(leftPortIndex).setChannels(2);
-                outputs.at(leftPortIndex).setVoltage(outLeft,  0);
-                outputs.at(leftPortIndex).setVoltage(outRight, 1);
+                outputs[leftPortIndex].setChannels(2);
+                outputs[leftPortIndex].setVoltage(outLeft,  0);
+                outputs[leftPortIndex].setVoltage(outRight, 1);
 
-                outputs.at(rightPortIndex).setChannels(1);
-                outputs.at(rightPortIndex).setVoltage(0);
+                outputs[rightPortIndex].setChannels(1);
+                outputs[rightPortIndex].setVoltage(0);
             }
             else
             {
-                outputs.at(leftPortIndex).setChannels(1);
-                outputs.at(leftPortIndex ).setVoltage(outLeft);
+                outputs[leftPortIndex].setChannels(1);
+                outputs[leftPortIndex].setVoltage(outLeft);
 
-                outputs.at(rightPortIndex).setChannels(1);
-                outputs.at(rightPortIndex).setVoltage(outRight);
+                outputs[rightPortIndex].setChannels(1);
+                outputs[rightPortIndex].setVoltage(outRight);
             }
         }
 
@@ -1566,7 +1566,7 @@ namespace Sapphire
         {
             int nc = minChannels;
             for (int i = 0; i < numInputs; ++i)
-                nc = std::max(nc, inputs.at(i).getChannels());
+                nc = std::max(nc, inputs[i].getChannels());
             return std::clamp(nc, 0, PORT_MAX_CHANNELS);
         }
 
@@ -1574,13 +1574,13 @@ namespace Sapphire
         {
             int nc = minChannels;
             for (int iid : inputList)
-                nc = std::max(nc, inputs.at(iid).getChannels());
+                nc = std::max(nc, inputs[iid].getChannels());
             return std::clamp(nc, 0, PORT_MAX_CHANNELS);
         }
 
         float nextChannelInputVoltage(float& voltage, int inputId, int channel)
         {
-            Input& input = inputs.at(inputId);
+            Input& input = inputs[inputId];
             if (channel >= 0 && channel < input.getChannels())
                 voltage = input.getVoltage(channel);
             return voltage;
@@ -1589,7 +1589,7 @@ namespace Sapphire
         ChaosItem nextVoltageOrChaosSignal(float& voltage, int inputId, int channel, const ChaosItem& chaos)
         {
             ChaosItem item;
-            Input& input = inputs.at(inputId);
+            Input& input = inputs[inputId];
             if (!input.isConnected())
             {
                 voltage = chaos.signal;
@@ -1811,8 +1811,8 @@ namespace Sapphire
             int buttonParamId,
             int buttonLightId)
         {
-            Input& input  = inputs.at(inputId);
-            Param& button = params.at(buttonParamId);
+            Input& input  = inputs[inputId];
+            Param& button = params[buttonParamId];
 
             // We treat the button state as if it is a 0V/10V input voltage.
             // Then we boolean-OR the logic levels of the input port and button.
@@ -1827,7 +1827,7 @@ namespace Sapphire
         void setLightBrightness(int lightId, bool lit)
         {
             if (IsSafeAccess(lights, lightId))
-                lights.at(lightId).setBrightness(lit ? 1.0f : 0.06f);
+                lights[lightId].setBrightness(lit ? 1.0f : 0.06f);
         }
 
         void updateParamTooltip(int paramId, const std::string& text)
@@ -1849,7 +1849,7 @@ namespace Sapphire
         void updateInputTooltip(int inputId, const std::string& text)
         {
             if (IsSafeAccess(inputInfos, inputId))
-                if (PortInfo* info = inputInfos.at(inputId))
+                if (PortInfo* info = inputInfos[inputId])
                     if (info->name != text)
                         info->name = text;
         }
@@ -1886,9 +1886,7 @@ namespace Sapphire
 
         float readSample(float normal, int inLeftPortId, int inRightPortId, int c)
         {
-            Input& inLeft  = inputs.at(inLeftPortId);
-            Input& inRight = inputs.at(inRightPortId);
-            return readSample(normal, inLeft, inRight, c);
+            return readSample(normal, inputs[inLeftPortId], inputs[inRightPortId], c);
         }
 
         void addPolyphonicEnvelopeMenuItem(Menu* menu);
@@ -1897,11 +1895,11 @@ namespace Sapphire
 
         void updateEnvelope(int outputId, int envGainParamId, float sampleRateHz, int nchannels, const float* sample)
         {
-            Output& envOutput = outputs.at(outputId);
+            Output& envOutput = outputs[outputId];
             if (envOutput.isConnected())
             {
                 const int nc = VcvSafeChannelCount(nchannels);
-                const float gain = FourthPower(params.at(envGainParamId).getValue());
+                const float gain = FourthPower(params[envGainParamId].getValue());
 
                 if (envelopeFollower.polyphonicOutput)
                 {
@@ -2024,9 +2022,9 @@ namespace Sapphire
             if (!smod || inputId<0 || buttonParamId<0 || buttonLightId<0)
                 return false;
 
-            Input& input = smod->inputs.at(inputId);
-            Param& button = smod->params.at(buttonParamId);
-            const bool buttonActive = (button.getValue() > 0);
+            Input& input = smod->inputs[inputId];
+            Param& button = smod->params[buttonParamId];
+            const bool buttonActive = (button.value > 0);
 
             receiver.update(input.getVoltageSum());
             switch (mode)
