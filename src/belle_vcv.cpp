@@ -533,6 +533,7 @@ namespace Sapphire
         struct BelleModule : SapphireModule
         {
             fountain_t fountain{rack::random::u64()};
+            unsigned chaosOutputOriginMask{};
             ChaosItem speedChaos;
             Smoother chaosSeedSmoother{0.025};
             Smoother modelChangeSmoother{0.015};
@@ -695,6 +696,7 @@ namespace Sapphire
             void initialize()
             {
                 resetFountain();
+                chaosOutputOriginMask = 0;
                 speedChaos.initialize();
                 chaosSeedSmoother.initialize();
                 modelChangeSmoother.initialize();
@@ -1051,11 +1053,12 @@ namespace Sapphire
 
             void optimizeChaosFountain()    // called by widget.step(), not module.process().
             {
+                // Start with oscillators already known to be in use for the CHAOS output port.
+                unsigned mask = chaosOutputOriginMask;
+
                 // Scan through the most recent sample's chaos signals, attenuverter knobs,
                 // and CV input ports to calculate the bitmask of oscillators whose outputs
-                // are currently being used. Turn off all oscillators that are not being used.
-
-                fountain.enabledOscillatorsMask = 0;
+                // are currently being used. Only enable oscillators that have at least one consumer.
 
                 for (int attenId = 0; attenId < PARAMS_LEN; ++attenId)
                 {
@@ -1071,10 +1074,12 @@ namespace Sapphire
                             if (!inputs.at(context.inputPortId).isConnected())
                                 if (params.at(attenId).value != 0)
                                     for (unsigned c = 0; c < nchannels; ++c)
-                                        fountain.enabledOscillatorsMask |= context.chaosArray.at(c).originMask;
+                                        mask |= context.chaosArray.at(c).originMask;
                         }
                     }
                 }
+
+                fountain.enabledOscillatorsMask = mask;     // the single source of truth for Belle's fountain
             }
 
 
@@ -1094,6 +1099,7 @@ namespace Sapphire
 
             void sendChaosOutput(float spread, const batch_t& batch, unsigned offset, unsigned nAudioOutputChannels)
             {
+                unsigned mask = 0;
                 if (auto& outChaos = outputs.at(CHAOS_OUTPUT); outChaos.isConnected())
                 {
                     const unsigned nOutputChannels = numChaosOutputChannels(nAudioOutputChannels);
@@ -1110,9 +1116,10 @@ namespace Sapphire
                         ChaosItem vc = item.multiplyScalar(chaosOutputTransform.toggle[c]);
                         ChaosItem outVoltage = ChaosSpreadMix(spread, vc, vneg, vpos);
                         outChaos.setVoltage(outVoltage.signal, c);
-                        fountain.enabledOscillatorsMask |= outVoltage.originMask;
+                        mask |= outVoltage.originMask;
                     }
                 }
+                chaosOutputOriginMask = mask;
             }
 
             PitchMode getPitchMode(int buttonParamId)
