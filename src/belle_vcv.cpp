@@ -948,23 +948,12 @@ namespace Sapphire
 
             float updateChaos(float sampleRateHz, batch_t& batch)
             {
-                const float speedKnob = getControlValueChaos(
-                    CHAOS_SPEED_PARAM,
-                    CHAOS_SPEED_ATTEN,
-                    CHAOS_SPEED_CV_INPUT,
-                    speedChaos,
-                    -ChaosOctaveRange,
-                    +ChaosOctaveRange
-                );
-
                 const bool isChaosLevelZero =
                     (params.at(CHAOS_LEVEL_PARAM).getValue() == 0) &&
                     (params.at(CHAOS_LEVEL_ATTEN).getValue() == 0);
 
                 const bool isChaosFreezeButtonPressed =
                     (params.at(CHAOS_FREEZE_BUTTON_PARAM).getValue() == 1);
-
-                const bool isChaosFrozen = isChaosLevelZero || isChaosFreezeButtonPressed;
 
                 const float chaosGain = Cube(getControlValueVoltPerOctave(
                     CHAOS_LEVEL_PARAM,
@@ -983,9 +972,17 @@ namespace Sapphire
                     0.2
                 );
 
-                if (!isChaosFrozen)
+                if (!isChaosLevelZero && !isChaosFreezeButtonPressed && fountain.enabledOscillatorsMask)
                 {
-                    const float dt = SimulationTimeIncrement(sampleRateHz, speedKnob);
+                    const float speedKnob = getControlValueChaos(
+                        CHAOS_SPEED_PARAM,
+                        CHAOS_SPEED_ATTEN,
+                        CHAOS_SPEED_CV_INPUT,
+                        speedChaos,
+                        -ChaosOctaveRange,
+                        +ChaosOctaveRange
+                    );
+                    const double dt = SimulationTimeIncrement(sampleRateHz, speedKnob);
                     fountain.update(dt);
                 }
 
@@ -1157,7 +1154,6 @@ namespace Sapphire
             void process(const ProcessArgs& args) override
             {
                 updateSelectedEngine(args.sampleRate);
-
 
                 nPolyChannels = numOutputChannels(1, {GATE_INPUT, PITCH_INPUT});
                 currentChannelCount = nPolyChannels;    // keep channel count display up to date
