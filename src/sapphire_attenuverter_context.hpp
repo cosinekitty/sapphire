@@ -42,7 +42,6 @@ namespace Sapphire
         ChaoticModulation chaosOption = ChaoticModulation::None;
         chaos_item_array_t chaosArray;
         float sensitivity = 1;
-        unsigned chaosOffset = -1;        // map attenuverter ID to offset in chaos batch
 
         void initialize()
         {

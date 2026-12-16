@@ -1022,10 +1022,9 @@ namespace Sapphire
 
             void reportChaosPoly(int attenId, int buttonId, float spread, const batch_t& batch, unsigned offset)
             {
-                const bool poly = isButtonEnabledSafe(buttonId);
+                const bool poly = isButtonEnabledSafe(buttonId);    // use "safe" to skip buttonId == -1
                 const ChaosTransform& xform = transformForAtten.at(attenId);
                 SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
-                context.chaosOffset = offset;
                 ChaosItem negItem = batch.fetch(offset+0);
                 ChaosItem posItem = batch.fetch(offset+1);
                 if (poly)
