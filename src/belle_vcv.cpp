@@ -299,7 +299,7 @@ namespace Sapphire
             {
                 float peak = 0;
                 for (unsigned i = w.front; i < w.back; ++i)
-                    peak = std::max<float>(peak, std::abs(signal.at(i)));
+                    peak = std::max<float>(peak, std::abs(signal[i]));
                 return peak;
             }
 
@@ -315,7 +315,7 @@ namespace Sapphire
                     return AudioSection(0, 0);
 
                 front -= requestedSamples;
-                while (front > 0 && phase.at(front-1) < phase.at(front))
+                while (front > 0 && phase[front-1] < phase[front])
                     --front;
 
                 unsigned back = std::min<unsigned>(n, front + requestedSamples);
@@ -447,13 +447,13 @@ namespace Sapphire
                             f.clear();
                     }
 
-                    RecentAudioFrame& rec = frames.at(nextAudioOffset);
+                    RecentAudioFrame& rec = frames[nextAudioOffset];
 
-                    const auto& signal = result.graph.poly.at(activeChannel);
+                    const auto& signal = result.graph.poly[activeChannel];
                     rec.left.signal  = signal.sample[0];
                     rec.right.signal = signal.sample[1];
 
-                    const auto& phase = result.phase.poly.at(activeChannel);
+                    const auto& phase = result.phase.poly[activeChannel];
                     rec.left.phase   = phase.sample[0];
                     rec.right.phase  = phase.sample[1];
 
@@ -879,8 +879,8 @@ namespace Sapphire
 
             void updateSelectedEngine(float sampleRateHz)
             {
-                const float knob = params.at(MODEL_SELECT_PARAM).getValue();
-                const float cv = inputs.at(MODEL_INPUT).getVoltageSum();
+                const float knob = params[MODEL_SELECT_PARAM].value;
+                const float cv = inputs[MODEL_INPUT].getVoltageSum();
                 const unsigned targetEngineIndex = MOD(std::round(knob + cv), engineCount());
                 const bool changing = (targetEngineIndex != currentEngineIndex);
 
@@ -949,11 +949,11 @@ namespace Sapphire
             float updateChaos(float sampleRateHz, batch_t& batch)
             {
                 const bool isChaosLevelZero =
-                    (params.at(CHAOS_LEVEL_PARAM).getValue() == 0) &&
-                    (params.at(CHAOS_LEVEL_ATTEN).getValue() == 0);
+                    (params[CHAOS_LEVEL_PARAM].value == 0) &&
+                    (params[CHAOS_LEVEL_ATTEN].value == 0);
 
                 const bool isChaosFreezeButtonPressed =
-                    (params.at(CHAOS_FREEZE_BUTTON_PARAM).getValue() == 1);
+                    (params[CHAOS_FREEZE_BUTTON_PARAM].value == 1);
 
                 const float chaosGain = Cube(getControlValueVoltPerOctave(
                     CHAOS_LEVEL_PARAM,
@@ -1023,8 +1023,8 @@ namespace Sapphire
             void reportChaosPoly(int attenId, int buttonId, float spread, const batch_t& batch, unsigned offset)
             {
                 const bool poly = isButtonEnabledSafe(buttonId);    // use "safe" to skip buttonId == -1 for CHAOS_SPEED_ATTEN.
-                const ChaosTransform& xform = transformForAtten.at(attenId);
-                SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
+                const ChaosTransform& xform = transformForAtten[attenId];
+                SapphireAttenuverterContext& context = paramInfo[attenId].context;
                 ChaosItem negItem = batch.fetch(offset+0);
                 ChaosItem posItem = batch.fetch(offset+1);
                 if (poly)
@@ -1057,7 +1057,7 @@ namespace Sapphire
 
                 for (int attenId = 0; attenId < PARAMS_LEN; ++attenId)
                 {
-                    if (const SapphireParamInfo& param = paramInfo.at(attenId); param.isAttenuverter)
+                    if (const SapphireParamInfo& param = paramInfo[attenId]; param.isAttenuverter)
                     {
                         const SapphireAttenuverterContext& context = param.context;
                         if (context.inputPortId < INPUTS_LEN)
@@ -1066,10 +1066,10 @@ namespace Sapphire
                             if (context.chaosOption == ChaoticModulation::Monophonic)
                                 nchannels = std::min<unsigned>(nchannels, 1);
 
-                            if (!inputs.at(context.inputPortId).isConnected())
-                                if (params.at(attenId).value != 0)
+                            if (!inputs[context.inputPortId].isConnected())
+                                if (params[attenId].value != 0)
                                     for (unsigned c = 0; c < nchannels; ++c)
-                                        mask |= context.chaosArray.at(c).originMask;
+                                        mask |= context.chaosArray[c].originMask;
                         }
                     }
                 }
@@ -1077,29 +1077,29 @@ namespace Sapphire
                 fountain.enabledOscillatorsMask = mask;     // the single source of truth for Belle's fountain
             }
 
-            unsigned numChaosOutputChannels(unsigned nAudioOutputChannels) const
+            unsigned numChaosOutputChannels() const
             {
                 // Allow user to manually override the automatic channel count by setting
                 // the knob to a value 1..16.
-                const unsigned knob = static_cast<unsigned>(params.at(CHAOS_OUTPUT_CHANNELS_PARAM).value);
+                const unsigned knob = static_cast<unsigned>(params[CHAOS_OUTPUT_CHANNELS_PARAM].value);
                 if (knob > 0 && knob <= PORT_MAX_CHANNELS)
                     return knob;
 
                 // When the chaos output channel count knob is at zero (the default),
                 // we make the output chaos signal have the same number of channels as
                 // the output audio.
-                return std::min<unsigned>(nAudioOutputChannels, PORT_MAX_CHANNELS);
+                return nPolyChannels;
             }
 
-            void sendChaosOutput(float spread, const batch_t& batch, unsigned offset, unsigned nAudioOutputChannels)
+            void sendChaosOutput(float spread, const batch_t& batch, unsigned offset)
             {
                 unsigned mask = 0;
-                if (auto& outChaos = outputs.at(CHAOS_OUTPUT); outChaos.isConnected())
+                if (outputs[CHAOS_OUTPUT].isConnected())
                 {
-                    const unsigned nOutputChannels = numChaosOutputChannels(nAudioOutputChannels);
-                    outChaos.setChannels(nOutputChannels);
+                    const unsigned nOutputChannels = numChaosOutputChannels();
+                    outputs[CHAOS_OUTPUT].setChannels(nOutputChannels);
 
-                    const float chaosGain = Cube(params.at(CHAOS_OUTPUT_LEVEL_PARAM).value);
+                    const float chaosGain = Cube(params[CHAOS_OUTPUT_LEVEL_PARAM].value);
                     const batch_t outbatch = fountain.getBatch(chaosGain);
                     ChaosItem vneg = outbatch.fetch(offset+0);
                     ChaosItem vpos = outbatch.fetch(offset+1);
@@ -1109,7 +1109,7 @@ namespace Sapphire
                         ChaosItem item = outbatch.fetch(offset + chaosOutputTransform.shuffle[c]);
                         ChaosItem vc = item.multiplyScalar(chaosOutputTransform.toggle[c]);
                         ChaosItem outVoltage = ChaosSpreadMix(spread, vc, vneg, vpos);
-                        outChaos.setVoltage(outVoltage.signal, c);
+                        outputs[CHAOS_OUTPUT].setVoltage(outVoltage.signal, c);
                         mask |= outVoltage.originMask;
                     }
                 }
@@ -1118,14 +1118,13 @@ namespace Sapphire
 
             PitchMode getPitchMode(int buttonParamId)
             {
-                float v = params.at(buttonParamId).getValue();
-                int n = static_cast<int>(std::round(v));
+                int n = static_cast<int>(std::round(params[buttonParamId].value));
                 return static_cast<PitchMode>(n);
             }
 
-            float nextSignal(float& voltage, int attenId, int inputId, unsigned channel, batch_t& batch)
+            float nextSignal(float& voltage, int attenId, int inputId, unsigned channel)
             {
-                Input& input = inputs.at(inputId);
+                Input& input = inputs[inputId];
                 if (!input.isConnected())
                     voltage = chaosSignal(attenId, channel);
                 else if (channel < static_cast<unsigned>(input.getChannels()))
@@ -1159,7 +1158,7 @@ namespace Sapphire
                 batch_t batch;
                 const float spread = updateChaos(args.sampleRate, batch);
                 speedChaos = batch.fetch(10).signal;    // safely discard originMask; it is already included in CHAOS_SPEED_ATTEN
-                sendChaosOutput(spread, batch, 14, nPolyChannels);
+                sendChaosOutput(spread, batch, 14);
 
                 const PitchMode pitchMode = getPitchMode(PITCH_MODE_BUTTON_PARAM);
                 const PitchMode freqMode  = getPitchMode(FREQ_MODE_BUTTON_PARAM);
@@ -1192,19 +1191,19 @@ namespace Sapphire
 
                     nextChannelInputVoltage(gateVoltage, GATE_INPUT, c);
                     nextChannelInputVoltage(pitchVoltage, PITCH_INPUT, c);
-                    nextSignal(freqVoltage, FREQ_ATTEN, FREQ_CV_INPUT, c, batch);
-                    nextSignal(octaveVoltage, OCT_ATTEN, OCT_CV_INPUT, c, batch);
-                    nextSignal(attackVoltage, ATTACK_ATTEN, ATTACK_CV_INPUT, c, batch);
-                    nextSignal(decayVoltage, DECAY_ATTEN, DECAY_CV_INPUT, c, batch);
-                    nextSignal(sustainVoltage, SUSTAIN_ATTEN, SUSTAIN_CV_INPUT, c, batch);
-                    nextSignal(releaseVoltage, RELEASE_ATTEN, RELEASE_CV_INPUT, c, batch);
-                    nextSignal(modVoltage[0], MOD_ATTEN_0, MOD_CV_INPUT_0, c, batch);
-                    nextSignal(modVoltage[1], MOD_ATTEN_1, MOD_CV_INPUT_1, c, batch);
-                    nextSignal(modVoltage[2], MOD_ATTEN_2, MOD_CV_INPUT_2, c, batch);
-                    nextSignal(modVoltage[3], MOD_ATTEN_3, MOD_CV_INPUT_3, c, batch);
-                    nextSignal(panVoltage, PAN_ATTEN, PAN_CV_INPUT, c, batch);
-                    nextSignal(levelVoltage, LEVEL_ATTEN, LEVEL_CV_INPUT, c, batch);
-                    nextSignal(glideVoltage, GLIDE_ATTEN, GLIDE_CV_INPUT, c, batch);
+                    nextSignal(freqVoltage, FREQ_ATTEN, FREQ_CV_INPUT, c);
+                    nextSignal(octaveVoltage, OCT_ATTEN, OCT_CV_INPUT, c);
+                    nextSignal(attackVoltage, ATTACK_ATTEN, ATTACK_CV_INPUT, c);
+                    nextSignal(decayVoltage, DECAY_ATTEN, DECAY_CV_INPUT, c);
+                    nextSignal(sustainVoltage, SUSTAIN_ATTEN, SUSTAIN_CV_INPUT, c);
+                    nextSignal(releaseVoltage, RELEASE_ATTEN, RELEASE_CV_INPUT, c);
+                    nextSignal(modVoltage[0], MOD_ATTEN_0, MOD_CV_INPUT_0, c);
+                    nextSignal(modVoltage[1], MOD_ATTEN_1, MOD_CV_INPUT_1, c);
+                    nextSignal(modVoltage[2], MOD_ATTEN_2, MOD_CV_INPUT_2, c);
+                    nextSignal(modVoltage[3], MOD_ATTEN_3, MOD_CV_INPUT_3, c);
+                    nextSignal(panVoltage, PAN_ATTEN, PAN_CV_INPUT, c);
+                    nextSignal(levelVoltage, LEVEL_ATTEN, LEVEL_CV_INPUT, c);
+                    nextSignal(glideVoltage, GLIDE_ATTEN, GLIDE_CV_INPUT, c);
 
                     static constexpr float gainSensitivity = 1.0 / 5.0;    // one knob unit per 5V change in CV
                     gain[c] = Cube(cvGetVoltPerOctave(LEVEL_PARAM, LEVEL_ATTEN, levelVoltage * gainSensitivity, 0, 2));
@@ -1255,14 +1254,14 @@ namespace Sapphire
 
                 if (!foundTrigger &&
                     (result.env.nchannels > 0) &&
-                    (recentAudio.activeChannel >= result.env.nchannels || result.env.poly.at(recentAudio.activeChannel) == 0))
+                    (recentAudio.activeChannel >= result.env.nchannels || result.env.poly[recentAudio.activeChannel] == 0))
                 {
                     // If the active channel has gone quiet, search for any other
                     // channel that is still making sound.
                     // Pick the "loudest", based on the envelope.
                     unsigned lc = -1;
                     for (unsigned c = 0; c < result.env.nchannels; ++c)
-                        if (lc >= result.env.nchannels || result.env.poly.at(c) > result.env.poly.at(lc))
+                        if (lc >= result.env.nchannels || result.env.poly[c] > result.env.poly[lc])
                             lc = c;
 
                     if (lc < result.env.nchannels)
@@ -1284,7 +1283,7 @@ namespace Sapphire
                     envelopeState.sustain = note.context.sustain;
                     envelopeState.release = note.context.release;
 
-                    envelopeState.envelopeFraction = result.env.poly.at(recentAudio.activeChannel);
+                    envelopeState.envelopeFraction = result.env.poly[recentAudio.activeChannel];
                     envelopeState.state = note.vox.envelopeState;
                 }
 
