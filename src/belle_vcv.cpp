@@ -1158,11 +1158,6 @@ namespace Sapphire
             {
                 updateSelectedEngine(args.sampleRate);
 
-                auto& outLeft  = outputs.at(AUDIO_LEFT_OUTPUT);
-                auto& outRight = outputs.at(AUDIO_RIGHT_OUTPUT);
-                auto& outEnv   = outputs.at(ENVELOPE_OUTPUT);
-                auto& outEoc   = outputs.at(EOC_OUTPUT);
-                auto& outPitch = outputs.at(PITCH_OUTPUT);
 
                 nPolyChannels = numOutputChannels(1, {GATE_INPUT, PITCH_INPUT});
                 currentChannelCount = nPolyChannels;    // keep channel count display up to date
@@ -1241,32 +1236,27 @@ namespace Sapphire
 
                 const float antiClick = chaosSeedSmoother.getGain() * modelChangeSmoother.getGain();
 
-                outEnv.setChannels(nPolyChannels);
-                for (unsigned c = 0; c < nPolyChannels; ++c)
-                    outEnv.setVoltage(10 * result.env.poly[c] * antiClick, c);
-
-                outEoc.setChannels(nPolyChannels);
-                for (unsigned c = 0; c < nPolyChannels; ++c)
-                {
-                    const VoiceOutput& vox = polyEngine.currentNoteForChannel(c).vox;
-                    outEoc.setVoltage(vox.eocTriggerSender.getOutputVoltage(), c);
-                }
+                outputs[ENVELOPE_OUTPUT].setChannels(nPolyChannels);
+                outputs[EOC_OUTPUT].setChannels(nPolyChannels);
+                outputs[PITCH_OUTPUT].setChannels(nPolyChannels);
 
                 bool foundTrigger = false;
-                outPitch.setChannels(nPolyChannels);
                 for (unsigned c = 0; c < nPolyChannels; ++c)
                 {
-                    const VoiceContext& context = polyEngine.currentNoteForChannel(c).context;
-                    outPitch.setVoltage(context.getPitchVoct(), c);
+                    const NoteInfo& note = polyEngine.currentNoteForChannel(c);
+
+                    outputs[ENVELOPE_OUTPUT].setVoltage(10 * result.env.poly[c] * antiClick, c);
+                    outputs[EOC_OUTPUT].setVoltage(note.vox.eocTriggerSender.getOutputVoltage(), c);
+                    outputs[PITCH_OUTPUT].setVoltage(note.context.getPitchVoct(), c);
 
                     // Maintain audio data snippet to be graphed on the oscilloscope display.
                     // Any rising gate on a channel makes it become the actively graphed channel.
                     // Break ties by whichever channel number is higher (arbitrary).
-                    if (context.gateTriggerReceiver.isTriggerActive())
+                    if (note.context.gateTriggerReceiver.isTriggerActive())
                     {
                         foundTrigger = true;
                         recentAudio.activeChannel = c;
-                        recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / context.getFrequency());
+                        recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / note.context.getFrequency());
                     }
                 }
 
@@ -1307,18 +1297,18 @@ namespace Sapphire
 
                 if (isButtonEnabled(OUTPUT_MODE_BUTTON_PARAM))
                 {
-                    outLeft.setChannels(nPolyChannels);
-                    outRight.setChannels(nPolyChannels);
+                    outputs[AUDIO_LEFT_OUTPUT ].setChannels(nPolyChannels);
+                    outputs[AUDIO_RIGHT_OUTPUT].setChannels(nPolyChannels);
                     for (unsigned c = 0; c < nPolyChannels; ++c)
                     {
-                        outLeft .setVoltage(result.audio.poly[c].sample[0] * antiClick * gain[c], c);
-                        outRight.setVoltage(result.audio.poly[c].sample[1] * antiClick * gain[c], c);
+                        outputs[AUDIO_LEFT_OUTPUT ].setVoltage(result.audio.poly[c].sample[0] * antiClick * gain[c], c);
+                        outputs[AUDIO_RIGHT_OUTPUT].setVoltage(result.audio.poly[c].sample[1] * antiClick * gain[c], c);
                     }
                 }
                 else
                 {
-                    outLeft.setChannels(1);
-                    outRight.setChannels(1);
+                    outputs[AUDIO_LEFT_OUTPUT ].setChannels(1);
+                    outputs[AUDIO_RIGHT_OUTPUT].setChannels(1);
                     float sumL = 0;
                     float sumR = 0;
                     for (unsigned c = 0; c < nPolyChannels; ++c)
@@ -1326,8 +1316,8 @@ namespace Sapphire
                         sumL += result.audio.poly[c].sample[0] * gain[c];
                         sumR += result.audio.poly[c].sample[1] * gain[c];
                     }
-                    outLeft .setVoltage(sumL * antiClick, 0);
-                    outRight.setVoltage(sumR * antiClick, 0);
+                    outputs[AUDIO_LEFT_OUTPUT ].setVoltage(sumL * antiClick, 0);
+                    outputs[AUDIO_RIGHT_OUTPUT].setVoltage(sumR * antiClick, 0);
                 }
             }
 
