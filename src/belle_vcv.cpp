@@ -1151,7 +1151,14 @@ namespace Sapphire
             {
                 updateSelectedEngine(args.sampleRate);
 
-                nPolyChannels = numOutputChannels(1, {GATE_INPUT, PITCH_INPUT});
+                nPolyChannels = std::max(
+                    1,
+                    std::max(
+                        inputs[GATE_INPUT].getChannels(),
+                        inputs[PITCH_INPUT].getChannels()
+                    )
+                );
+
                 currentChannelCount = nPolyChannels;    // keep channel count display up to date
                 PolyStereoVoice& polyEngine = getCurrentEngine();
 

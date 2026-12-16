@@ -1570,14 +1570,6 @@ namespace Sapphire
             return std::clamp(nc, 0, PORT_MAX_CHANNELS);
         }
 
-        int numOutputChannels(int minChannels, std::initializer_list<int> inputList)
-        {
-            int nc = minChannels;
-            for (int iid : inputList)
-                nc = std::max(nc, inputs[iid].getChannels());
-            return std::clamp(nc, 0, PORT_MAX_CHANNELS);
-        }
-
         float nextChannelInputVoltage(float& voltage, int inputId, unsigned channel)
         {
             Input& input = inputs[inputId];
