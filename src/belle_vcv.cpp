@@ -765,7 +765,7 @@ namespace Sapphire
 
             PolyStereoVoice& getCurrentEngine() const
             {
-                return *polyEngineList.at(currentEngineIndex).engine;
+                return *polyEngineList[currentEngineIndex].engine;
             }
 
             void onReset(const ResetEvent& e) override
