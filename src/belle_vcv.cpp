@@ -1029,7 +1029,7 @@ namespace Sapphire
                 ChaosItem posItem = batch.fetch(offset+1);
                 if (poly)
                 {
-                    for (unsigned c = 0; c < PORT_MAX_CHANNELS; ++c)
+                    for (unsigned c = 0; c < nPolyChannels; ++c)
                     {
                         ChaosItem cItem = batch.fetch(offset + xform.shuffle[c]);
                         ChaosItem vc = cItem.multiplyScalar(xform.toggle[c]);
@@ -1041,7 +1041,7 @@ namespace Sapphire
                     ChaosItem cItem = batch.fetch(offset + xform.shuffle[0]);
                     ChaosItem vc = cItem.multiplyScalar(xform.toggle[0]);
                     context.chaosArray[0] = ChaosSpreadMix(spread, vc, negItem, posItem);
-                    for (unsigned c = 1; c < PORT_MAX_CHANNELS; ++c)
+                    for (unsigned c = 1; c < nPolyChannels; ++c)
                         context.chaosArray[c] = context.chaosArray[0];
                 }
             }
