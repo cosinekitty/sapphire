@@ -1022,7 +1022,7 @@ namespace Sapphire
 
             void reportChaosPoly(int attenId, int buttonId, float spread, const batch_t& batch, unsigned offset)
             {
-                const bool poly = isButtonEnabledSafe(buttonId);    // use "safe" to skip buttonId == -1
+                const bool poly = isButtonEnabledSafe(buttonId);    // use "safe" to skip buttonId == -1 for CHAOS_SPEED_ATTEN.
                 const ChaosTransform& xform = transformForAtten.at(attenId);
                 SapphireAttenuverterContext& context = paramInfo.at(attenId).context;
                 ChaosItem negItem = batch.fetch(offset+0);
@@ -1045,7 +1045,6 @@ namespace Sapphire
                         context.chaosArray[c] = context.chaosArray[0];
                 }
             }
-
 
             void optimizeChaosFountain()    // called by widget.step(), not module.process().
             {
@@ -1077,7 +1076,6 @@ namespace Sapphire
 
                 fountain.enabledOscillatorsMask = mask;     // the single source of truth for Belle's fountain
             }
-
 
             unsigned numChaosOutputChannels(unsigned nAudioOutputChannels) const
             {
