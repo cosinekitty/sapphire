@@ -2015,21 +2015,13 @@ namespace Sapphire
                 return false;
 
             receiver.update(smod->inputs[inputId].getVoltageSum());
-            switch (mode)
-            {
-            case ToggleGroupMode::Gate:
-            default:
-                portActive = receiver.isGateActive();
-                break;
-
-            case ToggleGroupMode::Trigger:
+            if (mode == ToggleGroupMode::Trigger)
                 portActive ^= receiver.isTriggerActive();
-                break;
-            }
+            else
+                portActive = receiver.isGateActive();
 
             // Allow the button to toggle the gate state, so the gate can be active-low or active-high.
-            const bool buttonActive = (smod->params[buttonParamId].value > 0);
-            const bool active = portActive ^ buttonActive;
+            const bool active = portActive ^ smod->isButtonEnabled(buttonParamId);
             smod->setLightBrightness(buttonLightId, active);
             return active;
         }
