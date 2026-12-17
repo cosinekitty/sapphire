@@ -269,8 +269,6 @@ namespace Sapphire
 
     float SineEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
-        static constexpr float twopi = 2*M_PI;
-
         phase += DeltaPhase(sampleRateHz, context, side);
         if (phase >= 1)
             phase -= 1;
@@ -278,7 +276,7 @@ namespace Sapphire
         const float beta = 0.11f * context.mod[2];
         const float angle = phase + beta*(y1+y2);
         y2 = y1;
-        y1 = std::sin(twopi * angle);
+        y1 = sin_2pi_9<float>(angle);      // This sine operates on angles in phase units [0, 1]; not radians [0, 2pi].
 
         return PEAK_VOLTS * y1;
     }

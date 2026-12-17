@@ -747,4 +747,14 @@ namespace Sapphire
             return result;
         }
     };
+
+    // The following optimized sine function was copied from VCV Rack's VCO source code.
+    template <typename T>
+    inline T sin_2pi_9(T x)
+    {
+        // Shift argument to [-1, 1]
+        x = T(2) * x - T(1);
+        T x2 = x * x;
+        return x * (x2 - T(1)) * (T(3.1415211942925003) + x2 * (T(-2.0247734792732333) + x2 * (T(0.51749274223813413) + x2 * T(-0.063691093590695858))));
+    }
 }
