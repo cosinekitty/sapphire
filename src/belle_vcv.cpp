@@ -1116,10 +1116,9 @@ namespace Sapphire
                 chaosOutputOriginMask = mask;
             }
 
-            PitchMode getPitchMode(int buttonParamId)
+            PitchMode getPitchMode(int buttonParamId) const
             {
-                int n = static_cast<int>(std::round(params[buttonParamId].value));
-                return static_cast<PitchMode>(n);
+                return static_cast<PitchMode>(static_cast<int>(params[buttonParamId].value));
             }
 
             float nextSignal(float& voltage, int attenId, int inputId, unsigned channel)
@@ -1130,21 +1129,6 @@ namespace Sapphire
                 else if (channel < static_cast<unsigned>(input.getChannels()))
                     voltage = input.getVoltage(channel);
                 return voltage;
-            }
-
-            bool isDroneMode() const
-            {
-                return isButtonEnabled(DRONE_BUTTON_PARAM);
-            }
-
-            bool isLoopMode() const
-            {
-                return isButtonEnabled(LOOP_BUTTON_PARAM);
-            }
-
-            bool isNoteStackingEnabled() const
-            {
-                return isButtonEnabled(NOTE_OVERLAP_BUTTON_PARAM);
             }
 
             void process(const ProcessArgs& args) override
@@ -1171,9 +1155,9 @@ namespace Sapphire
                 const PitchMode freqMode  = getPitchMode(FREQ_MODE_BUTTON_PARAM);
                 const PitchMode octMode   = getPitchMode(OCT_MODE_BUTTON_PARAM);
 
-                const bool drone = isDroneMode();
-                polyEngine.enableNoteStacking(isNoteStackingEnabled());
-                polyEngine.options.isLoopModeEnabled = isLoopMode();
+                const bool drone = isButtonEnabled(DRONE_BUTTON_PARAM);
+                polyEngine.enableNoteStacking(isButtonEnabled(NOTE_OVERLAP_BUTTON_PARAM));
+                polyEngine.options.isLoopModeEnabled = isButtonEnabled(LOOP_BUTTON_PARAM);
 
                 float levelVoltage = 0;
                 float gateVoltage = 0;

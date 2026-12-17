@@ -1156,7 +1156,7 @@ namespace Sapphire
 
         bool isButtonEnabled(int buttonParamId) const
         {
-            return params[buttonParamId].value > 0.5f;
+            return params[buttonParamId].value != 0;
         }
 
         bool isButtonEnabledSafe(int buttonParamId, bool fallback = false) const

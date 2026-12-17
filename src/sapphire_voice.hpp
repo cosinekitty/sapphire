@@ -1,7 +1,6 @@
 #pragma once
 #include <array>
 #include <algorithm>
-#include <cassert>
 #include <cmath>
 #include <utility>
 #include "rack.hpp"
@@ -391,7 +390,6 @@ namespace Sapphire
 
         void setChannelCount(unsigned n)
         {
-            assert(n <= NPOLY);
             audio.nchannels = n;
             graph.nchannels = n;
             phase.nchannels = n;
@@ -436,7 +434,7 @@ namespace Sapphire
 
         NoteInfo& currentNote()
         {
-            return noteArray.at(currentIndex);
+            return noteArray[currentIndex];
         }
     };
 
@@ -479,13 +477,12 @@ namespace Sapphire
 
         NoteInfo& currentNoteForChannel(unsigned c)
         {
-            return noteRingForChannel.at(c).currentNote();
+            return noteRingForChannel[c].currentNote();
         }
 
         virtual void eraseNote(unsigned c, unsigned r)
         {
-            NoteRing& ring = noteRingForChannel.at(c);
-            ring.noteArray.at(r).initialize();
+            noteRingForChannel[c].noteArray[r].initialize();
         }
 
         void enableNoteStacking(bool enable);
@@ -697,8 +694,7 @@ namespace Sapphire
         void eraseNote(unsigned c, unsigned r) override
         {
             PolyStereoVoice::eraseNote(c, r);
-            VoiceRing& ring = voiceRingForChannel.at(c);
-            ring.sourceArray.at(r).initialize();
+            voiceRingForChannel[c].sourceArray[r].initialize();
         }
 
         PolyResult process(float sampleRateHz, unsigned nchannels) override
@@ -707,11 +703,11 @@ namespace Sapphire
             result.setChannelCount(nchannels);
             for (unsigned c = 0; c < nchannels; ++c)
             {
-                NoteRing& noteRing = noteRingForChannel.at(c);
-                VoiceRing& voiceRing = voiceRingForChannel.at(c);
+                NoteRing& noteRing = noteRingForChannel[c];
+                VoiceRing& voiceRing = voiceRingForChannel[c];
 
                 NoteInfo& currentNote = noteRing.currentNote();
-                stereo_source_t& currentSource = voiceRing.sourceArray.at(noteRing.currentIndex);   // voiceRing and noteRing are indexed by noteRing.currentIndex
+                stereo_source_t& currentSource = voiceRing.sourceArray[noteRing.currentIndex];   // voiceRing and noteRing are indexed by noteRing.currentIndex
                 result.graph.poly[c] = currentSource.process(sampleRateHz, currentNote.context, currentNote.vox, options);
                 result.audio.poly[c] = result.graph.poly[c];    // graph and audio are the same, unless note stacking is enabled (see below)
                 result.phase.poly[c].sample[0] = currentSource.chorus[0].phase;
@@ -724,10 +720,10 @@ namespace Sapphire
                     {
                         if (r != noteRing.currentIndex)     // skip the current source because we already processed it
                         {
-                            stereo_source_t& otherSource = voiceRing.sourceArray.at(r);
+                            stereo_source_t& otherSource = voiceRing.sourceArray[r];
                             if (otherSource.envelope.state != AdsrState::Quiet)
                             {
-                                NoteInfo& otherNote = noteRing.noteArray.at(r);
+                                NoteInfo& otherNote = noteRing.noteArray[r];
                                 otherNote.context.gateTriggerReceiver.initialize();   // force gate low, in case it was high when we left it
                                 StereoFrame frame = otherSource.process(sampleRateHz, otherNote.context, otherNote.vox, options);
                                 result.audio.poly[c].sample[0] += frame.sample[0];
@@ -743,8 +739,8 @@ namespace Sapphire
 
                         // We are taking over a (note, source) pair that might still be
                         // playing audio. Force source into the quiet state before updating.
-                        noteRing.noteArray.at(noteRing.currentIndex).initialize();
-                        voiceRing.sourceArray.at(noteRing.currentIndex).initialize();
+                        noteRing.noteArray[noteRing.currentIndex].initialize();
+                        voiceRing.sourceArray[noteRing.currentIndex].initialize();
                     }
                 }
             }
