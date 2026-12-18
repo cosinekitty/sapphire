@@ -46,11 +46,9 @@ To complete the simple "musical instrument" setup of Belle, we connect the outpu
 
 ### ADSR envelope
 
-As part of its philosophy of being a complete musical instrument, Belle comes with a built-in ADSR envelope, so you don't need to use an external envelope module. This is especially helpful because it's hard to use external module with Belle's internal 16-channel by 2-side (stereo left and right architecture).
+As part of its philosophy of being a complete musical instrument, Belle comes with a built-in ADSR envelope, so you don't need to use an external envelope module.
 
-Most other single modules are not equipped to handle Belle's "polyphonic stereo" 16&times;2 = 32-signal audio path. Using a pair of modules, one for the left 16 channels, one for the right 16 channels, can also work, but keeping their respective parameters in tandem can be difficult. This led me to fully integrate an envelope into Belle.
-
-The panel at the bottom middle is the ADSR envelope display, and it is similar in spirit to the [VCV ADSR](https://library.vcvrack.com/Fundamental/ADSR) envelope generator model. Watching the display and the animated dot will help you understand the built-in envelope controls
+The panel at the bottom middle is the ADSR envelope display, and it is similar to the [VCV ADSR](https://library.vcvrack.com/Fundamental/ADSR) envelope generator model. Watching the display and the animated dot will help you understand the built-in envelope controls
 
 * **ATT**: Attack (1 ms to 10 sec)
 * **DEC**: Decay (1 ms to 10 sec)
@@ -63,6 +61,40 @@ Attack, Decday, and Release are 3 time parameters that add up to the bottom hori
 
 To the right of the envelope graph is the oscilloscope display.
 
-### Chaos engine
+### Chaos
 
-### Output ports
+To the left side of Belle's panel is a box labeled **CHAOS**.
+
+![Belle CHAOS box](images/belle_chaos_box.png)
+
+This box contains controls for a built-in chaotic modulation source. These controls allow you to manage the behavior of the chaos generator. Chaotic modulation is available for almost every control that has an attenuverter.
+
+By adjusting a control's attenuverter knob, you can adjust the modulation amount. You can break this internal connection by simply connecting a different modulation source to the CV input. Any cable connection will override the internal chaos and replace it with whatever voltage signals that cable is carrying. You can use chaos (without cable) or voltage (with cable), but not both.
+
+#### Controls
+
+There are 3 controls groups inside the CHAOS box.
+
+* **SPEED**: This control adjusts the rate of the chaotic source's movement. It has a CV input port and an attenuverter knob (±5V). (Tip: the chaotic source is also internally routed to the Speed control, so you can make the speed itself vary chaotically).
+* **LEVEL**: This will control the global level of the chaotic source. It has a dedicated CV input and attenuverter (±5V). Usually you can leave LEVEL at its default setting of 0&nbsp;dB, and adjust it a little up or down to globally increase or decrease how much chaotic signals are affecting all the controls whose attenuverter is not set to zero. Setting LEVEL to zero essentially removes chaos from the entire patch.
+* **SPREAD**: When a control that is using chaos is in polyphonic chaos mode, each channel receives a different polyphonic signal by default. By adjusting the SPREAD knob to +1 or &minus;1, the different values are forced to converge together to a common third (or fourth) value: the converging value is also chaotic, and the &minus;1 knob position represents a different chaotic signal than the +1 knob postion.
+
+#### Corner buttons
+
+Inside the curved corners of the CHAOS box are 4 buttons.
+
+* **Randomize Chaotic CV** (upper left corner): Pressing this button instantly randomizes the chaos generator across the expander chain.
+* **Mono/Stereo** (upper right corner): Toggles between mono and stereo modes. When set to mono, the same chaotic signal will influence both the left and right channels. When set to stereo, however, the left and right channels will each get their own unique chaotic source, allowing you to add stereo movement, or process two different signals in the left and right inputs. When the input has more than 2 channels, stereo mode will apply one chaotic signal to every even channel (0, 2, ... 14), and a different signal to every odd channel (1, 3, ... 15). This generalizes stereo operation where channel 0 is left and channel 1 is right.
+* **Display voltages** (lower left corner): Toggles whether colored rings/sectors are shown around attenuverters that are using chaos. The shifting colors are similar to the color coding of voltages elsewhere in VCV Rack. Black = 0V, red = negative, green = positive. This has no effect on Belle's audio output, only the graphical display.
+* **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Empath's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
+
+### Output ports and controls
+
+On the right side of Belle's panel are some output ports and a few controls.
+
+* **ENV**: Belle provides a polyphonic envelope output. This exposes the internal ADSR envelope as a voltage for other modules to use.
+* **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you cansome other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
+* **EOC** (end of cycle): Polyphonic port that outputs a trigger at the end of each envelope cycle. Thus you can send a trigger to make something happen every time a note ends on a given channel. When Belle is in LOOP mode, an end-of-cycle trigger occurs after each loop.
+* **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. To the left of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.
+* **LEVEL**: Controls the output audio level.
+* **L** and **R** output audio ports: Belle is designed to provide stereo output, but it can do so either with monophonic L and monophonic R (all the polyphonic channels unity-mixed), or with both output ports polyphonic, preserving the channels as defined by the input ports GATE and PITCH.
