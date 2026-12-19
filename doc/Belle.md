@@ -4,19 +4,23 @@
 
 ### Demo video
 
+*(Coming soon... Omri, can you hear me?  LOL.)*
+
 ### Introduction
 
 **Sapphire Belle** is an opinionated complex oscillator designed for polyphonic stereo operation.
 
 Belle is much more than a VCO. It includes:
 * An ADSR envelope
-* Several voice models with lots of timbre parameters
-* An integrated chaos engine to modulate parameters
+* Five voice models with lots of timbre parameters
+* An integrated chaos engine to facilitate generative movement in your patches
 * Real-time graphical display of envelope and waveform to help you "pilot" your patch
 
 Most importantly, Belle is a **musical instrument**. Belle allows you to connect a GATE cable and PITCH cable as input, a pair of stereo left and right output audio cables, and immediately you have a working instrument voice you can play.
 
-### Getting Started: Basic Operation
+You can get started quickly, then spend time afterward playing with modulation and chaos to take it to the next level.
+
+### Getting started: basic operation
 
 To get started, connect a MIDI keyboard to the GATE and PITCH inputs ports in the lower left corner:
 
@@ -24,7 +28,7 @@ To get started, connect a MIDI keyboard to the GATE and PITCH inputs ports in th
 
 Right-click on the MIDI-CV module and select how many polyphonic channels you want (1..16).
 
-As shown by the channel count indicator above the GATE and PITCH ports, Belle displays the polyphonic channel count, which in turn is based on the number of channels in the GATE cable, or in the PITCH cable, whichever is larger. Most of the time it will make sense to have the same number of channels in both input cables.
+As shown by the channel count indicator above the GATE and PITCH ports, Belle displays the polyphonic channel count, which in turn is based on the number of channels in the GATE cable, or in the PITCH cable, whichever is larger. Most of the time it will make sense to have the same number of channels in both input cables. If you connect no cables to GATE or PITCH, Belle will default to 1 channel.
 
 Configure the left and right audio output ports to produce monophonic output each, since we want a simple stereo audio signal going to the output audio device. To do this look for the button between the L and R output audio ports in the lower right corner.
 
@@ -44,6 +48,66 @@ To complete the simple "musical instrument" setup of Belle, we connect the outpu
 
 ![Belle playing a note](images/belle_playing_note.png)
 
+### Model selection
+
+Belle provides 5 different voice models. Each of the models maintains independent control settings for the 3&times;4 grid. For example, if you set the envelope release **REL** for the sine model, then change to the triangle model, the **REL** control will snap to a different setting. If you change back to sine, the original value you set will be restored. This allows you to **configure each of the 5 voice models independently**. You can then rapidly jump back and forth during a performance just by turning the MODEL knob, and settings will remain "sticky" for each model.
+
+Also, different models redefine two of the control groups: in the right column of 4 controls, the middle 2 will change depending on the model, because different timbre effects are more approriate for different models.
+
+* **sine**: A sinewave with saturation (**SAT**) and phase feedback (**FDBK**) timbre controls.
+* **triangle**: A triangle wave that is a time-integral of the **square** model. Like square, provides **PWM** and **SPLIT** controls.
+* **saw**: A chorus of sawtooth waves at slightly different frequencies (controled by **DETUNE**) and stereo field positions (controlled by **SPREAD** and **PAN**). Increasing **CHORUS** fades in more and more voices, which also increases CPU overhead.
+* **square**: A bandlimited square wave oscillator with a **PWM** (pulse width modulation) control and a shape-morphing **SPLIT** control.
+* **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control.
+
+You can select the voice model using the **MODEL** stepper knob in the upper left corner of Belle's panel. Also, there is a CV input port to adjust which model is selected. Each increase or decrease of 1 volt causes the model to change. Models "wrap around", so no matter how high or low the voltage goes, the model will change with each additional volt.
+
+### Pitch control
+
+For each note that Belle plays, three different values are combined to determine its frequency:
+
+* **PITCH**: the polyphonic input port in the lower left corner. This allows an external source to control the notes being played through volt-per-octave (V/OCT) signals.
+* **FREQ**: the frequency control. Like the large frequency knobs on most VCOs, this control allows you to offset the notes played by a frequency shift up or down.
+* **OCT**: the octave control. Just like FREQ, but with a stepped knob and a 1-volt internal quantizer.
+
+The PITCH, FREQ, and OCT controls all have a **pitch tracking button** beneath them. Using the FREQ control as an option, you can choose the following modes:
+
+#### Follow mode
+
+![Follow pitch](images/belle_freq_follow.png)
+
+This is the simplest mode. The sum PITCH + FREQ + OCT is always the current oscillator frequency. The frequency can change continously, whether or not the GATE is active.
+
+---
+
+#### Sample and hold / Gate mode
+
+![Gate hold](images/belle_freq_gate.png)
+
+In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising edge of the input GATE signal. The sampled value is held for the duration of the note, whether or not the note is looped.
+
+---
+
+#### Sample and hold / Loop mode
+
+![Loop hold](images/belle_freq_loop.png)
+
+In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising edge of the input GATE signal, **and** at the beginning of each loop, when the **GATE** input has loop mode enabled. The sampled value is held for the duration of each note in the loop. As the note loops, it can change pitch each time at the beginning of the next note.
+
+---
+
+#### Glide mode
+
+![Glide](images/belle_freq_glide.png)
+
+Glide mode follows the input frequency sum PITCH + FREQ + OCT, only with an adjustable slew rate to "glide" between notes as they change.  Use the **GLIDE** control to adjust how slowly frequencies can shift, expressed in seconds per octave (sec/oct). Lower settings cause snappy response to pitch changes. Higher settings provide longer and longer portamento to adjust to pitch changes.
+
+### Panning
+
+The **PAN** control is polyphonic, and allows common or independent control of the left/right position of each note in the stereo field. By default, PAN is 0 and sends equal output to both the left and right channels. Turning PAN to &minus;1 sends all the audio output to the left channel. A value of +1 sends all audio output to the right channel. 
+
+When shifted toward either side (left or right), power is incrementally boosted using the power identity $L^2 + R^2 = 1$. This means if you pan all the way to the right or left, the audio level on the single channel will increase by about 41% (or +3&nbsp;dB) to maintain consistent perceived loudness of the original signal being heard on both channels.
+
 ### ADSR envelope
 
 As part of its philosophy of being a complete musical instrument, Belle comes with a built-in ADSR envelope, so you don't need to use an external envelope module.
@@ -57,17 +121,31 @@ The panel at the bottom middle is the ADSR envelope display, and it is similar t
 
 Attack, Decday, and Release are 3 time parameters that add up to the bottom horizontal span on the envelope graph. Sustain is a percentage of how high the final decay point is when a GATE is held high for a long time.
 
+### Detune
+
+The **DETUNE** control adjusts the relative frequency between the left and right sides. By default, there is very slight offset between both sides, creating a subtle stereo effect. If you turn DETUNE to its minimum setting &minus;1, the two sides have equal frequency (but generally have drifted apart in phase). When DETUNE is set to its maximum value +1, the frequencies are very far apart and the resulting sound is highly discordant.
+
+### Lowpass filter
+
+The **LP** control adjusts the corner frequency of a lowpass filter applied at the audio output stage. By default it is turned all the way up, to have a minimal effect on the audio. As it is turned down, more and more high frequency content is removed from the audio output. This can provide a mellower, more "lo-fi" sound.
+
+When modulated, the **LP** control can also make "vowel" sounds or formant-shifting effects, especially when using the saw or square voice models.
+
 ### Oscilloscope
 
-To the right of the envelope graph is the oscilloscope display.
+To the right of the envelope graph is the oscilloscope display. It shows **one** of the currently active audio waveforms, for one channel only. The idea is that you want to see an individual waveform's shape, not the final mix of all waveforms. It is part of the visual feedback for how the timbre parameters affect the output audio.
+
+Belle automatically selects the most recent waveform that is loud enough to graph. It automatically provides a trigger mode to make it easy to monitor the wave's shape in real time.
 
 ### Chaos
+
+Belle is designed to make it easy to create very complex movement in generative patches, over a large array of internal parameters. It does so using an internal **chaos engine** that generates up to 16 independent, slowly-changing sources of smooth but unpredictable modulation.
 
 To the left side of Belle's panel is a box labeled **CHAOS**.
 
 ![Belle CHAOS box](images/belle_chaos_box.png)
 
-This box contains controls for a built-in chaotic modulation source. These controls allow you to manage the behavior of the chaos generator. Chaotic modulation is available for almost every control that has an attenuverter.
+This box contains controls for the chaos engine. Chaotic modulation is available for almost every control that has an attenuverter.
 
 By adjusting a control's attenuverter knob, you can adjust the modulation amount. You can break this internal connection by simply connecting a different modulation source to the CV input. Any cable connection will override the internal chaos and replace it with whatever voltage signals that cable is carrying. You can use chaos (without cable) or voltage (with cable), but not both.
 
@@ -83,8 +161,8 @@ There are 3 controls groups inside the CHAOS box.
 
 Inside the curved corners of the CHAOS box are 4 buttons.
 
-* **Randomize Chaotic CV** (upper left corner): Pressing this button instantly randomizes the chaos generator across the expander chain.
-* **Mono/Stereo** (upper right corner): Toggles between mono and stereo modes. When set to mono, the same chaotic signal will influence both the left and right channels. When set to stereo, however, the left and right channels will each get their own unique chaotic source, allowing you to add stereo movement, or process two different signals in the left and right inputs. When the input has more than 2 channels, stereo mode will apply one chaotic signal to every even channel (0, 2, ... 14), and a different signal to every odd channel (1, 3, ... 15). This generalizes stereo operation where channel 0 is left and channel 1 is right.
+* **Randomize Chaotic CV** (upper left corner): Pressing this button instantly randomizes the chaos engine across the expander chain.
+* **Mono/Poly** (upper right corner): Toggles all attenuverters that can support polyphonic chaos between polyphonic mode and mono mode. When set to mono, the same chaotic signal will influence all polyphonic channels. When set to poly, however, each channel will receive a different chaotic signal. This is just a shortcut for having to manually toggle the mono/poly toggle button beneath each poly/mono-capable attenuverter.
 * **Display voltages** (lower left corner): Toggles whether colored rings/sectors are shown around attenuverters that are using chaos. The shifting colors are similar to the color coding of voltages elsewhere in VCV Rack. Black = 0V, red = negative, green = positive. This has no effect on Belle's audio output, only the graphical display.
 * **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Empath's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
 
@@ -96,5 +174,5 @@ On the right side of Belle's panel are some output ports and a few controls.
 * **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you cansome other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
 * **EOC** (end of cycle): Polyphonic port that outputs a trigger at the end of each envelope cycle. Thus you can send a trigger to make something happen every time a note ends on a given channel. When Belle is in LOOP mode, an end-of-cycle trigger occurs after each loop.
 * **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. To the left of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.
-* **LEVEL**: Controls the output audio level.
-* **L** and **R** output audio ports: Belle is designed to provide stereo output, but it can do so either with monophonic L and monophonic R (all the polyphonic channels unity-mixed), or with both output ports polyphonic, preserving the channels as defined by the input ports GATE and PITCH.
+* **LEVEL**: Controls the output audio level. This can be used as an additional VCA at the output layer, beyond the integrated ADSR envelope. The CV input port is polyphonic, so you can automate per-channel volume control using an external envelope if you want.
+* **L** and **R** output audio ports: Belle is designed to provide stereo output, but it can do so either with monophonic L and monophonic R (all the polyphonic channels unity-mixed), or with both output ports polyphonic, preserving the channels as defined by the input ports GATE and PITCH. Press the small button between the ports to toggle mono/poly.
