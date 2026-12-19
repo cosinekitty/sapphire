@@ -116,6 +116,28 @@ The **OCT** control can be especially fun to combine with glide mode. It can mak
 
 ---
 
+### GATE port and controls
+
+The **GATE** port is polyphonic and allows independent articulation of up to 16 simultaneous stereo notes.
+
+Beneath the port are two buttons connected to the port by diagonal lines.
+
+On the left is the **drone button**.
+
+![Drone button](images/belle_drone.png)
+
+Turning it on simulates receiving a "high" 10&nbsp;V signal on all gate channels, keeping the note active perpetually.
+
+---
+
+On the right is the **loop button**.
+
+![Loop button](images/belle_loop.png)
+
+When a note is held continuously, either by a high GATE signal or by having the drone button enabled, the loop button causes the note to repeat the ADSR envelope until the GATE/drone is released. When looping, the repeat cycle duration is controlled by the sum of the ADSR envelope controls attack, decay, and release.
+
+---
+
 ### Panning
 
 The **PAN** control is polyphonic, and allows common or independent control of the left/right position of each note in the stereo field. By default, PAN is 0 and sends equal output to both the left and right channels. Turning PAN to &minus;1 sends all the audio output to the left channel. A value of +1 sends all audio output to the right channel. 
