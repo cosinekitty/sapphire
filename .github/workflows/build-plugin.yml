@@ -1,5 +1,11 @@
 name: Build VCV Rack Plugin
-on: [push, pull_request]
+on:
+  push:
+    paths-ignore:
+      - 'doc/**'
+  pull_request:
+    paths-ignore:
+      - 'doc/**'
 
 env:
   rack-sdk-version: 2.6.6

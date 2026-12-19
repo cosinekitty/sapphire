@@ -1,5 +1,8 @@
 name: Sapphire Tests
-on: [push]
+on:
+  push:
+    paths-ignore:
+      - 'doc/**'
 jobs:
   SapphireTest:
     runs-on: ubuntu-24.04
