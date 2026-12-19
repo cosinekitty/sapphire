@@ -2,9 +2,13 @@
 
 ![Belle](images/belle.png)
 
+---
+
 ### Demo video
 
 *(Coming soon... Omri, can you hear me?  LOL.)*
+
+---
 
 ### Introduction
 
@@ -19,6 +23,8 @@ Belle is much more than a VCO. It includes:
 Most importantly, Belle is a **musical instrument**. Belle allows you to connect a GATE cable and PITCH cable as input, a pair of stereo left and right output audio cables, and immediately you have a working instrument voice you can play.
 
 You can get started quickly, then spend time afterward playing with modulation and chaos to take it to the next level.
+
+---
 
 ### Getting started: basic operation
 
@@ -48,6 +54,8 @@ To complete the simple "musical instrument" setup of Belle, we connect the outpu
 
 ![Belle playing a note](images/belle_playing_note.png)
 
+---
+
 ### Model selection
 
 Belle provides 5 different voice models. Each of the models maintains independent control settings for the 3&times;4 grid. For example, if you set the envelope release **REL** for the sine model, then change to the triangle model, the **REL** control will snap to a different setting. If you change back to sine, the original value you set will be restored. This allows you to **configure each of the 5 voice models independently**. You can then rapidly jump back and forth during a performance just by turning the MODEL knob, and settings will remain "sticky" for each model.
@@ -61,6 +69,8 @@ Also, different models redefine two of the control groups: in the right column o
 * **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control.
 
 You can select the voice model using the **MODEL** stepper knob in the upper left corner of Belle's panel. Also, there is a CV input port to adjust which model is selected. Each increase or decrease of 1 volt causes the model to change. Models "wrap around", so no matter how high or low the voltage goes, the model will change with each additional volt.
+
+---
 
 ### Pitch control
 
@@ -84,7 +94,7 @@ This is the simplest mode. The sum PITCH + FREQ + OCT is always the current osci
 
 ![Gate hold](images/belle_freq_gate.png)
 
-In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising edge of the input GATE signal. The sampled value is held for the duration of the note, whether or not the note is looped.
+In this mode, the frequency is sampled once at the rising edge of the input GATE signal. The sampled value is held for the duration of the note, whether or not the note is looped.
 
 ---
 
@@ -92,7 +102,7 @@ In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising
 
 ![Loop hold](images/belle_freq_loop.png)
 
-In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising edge of the input GATE signal, **and** at the beginning of each loop, when the **GATE** input has loop mode enabled. The sampled value is held for the duration of each note in the loop. As the note loops, it can change pitch each time at the beginning of the next note.
+In this mode, the frequency is sampled once at the rising edge of the input GATE signal, **and** at the beginning of each loop, when the **GATE** input has loop mode enabled. The sampled value is held for the duration of each note in the loop. As the note loops, it can change pitch each time at the beginning of the next note.
 
 ---
 
@@ -100,13 +110,19 @@ In this mode, the frequency sum PITCH + FREQ + OCT is sampled once at the rising
 
 ![Glide](images/belle_freq_glide.png)
 
-Glide mode follows the input frequency sum PITCH + FREQ + OCT, only with an adjustable slew rate to "glide" between notes as they change.  Use the **GLIDE** control to adjust how slowly frequencies can shift, expressed in seconds per octave (sec/oct). Lower settings cause snappy response to pitch changes. Higher settings provide longer and longer portamento to adjust to pitch changes.
+Glide mode follows the input frequency, only with an adjustable slew rate to "glide" between notes as they change.  Use the **GLIDE** control to adjust how slowly frequencies can shift, expressed in seconds per octave (sec/oct). Lower settings cause snappy response to pitch changes. Higher settings provide longer and longer portamento to adjust to pitch changes.
+
+The **OCT** control can be especially fun to combine with glide mode. It can make the model sound more like a trombone or a human voice by limiting the rate of pitch change when jumping up or down by an octave.
+
+---
 
 ### Panning
 
 The **PAN** control is polyphonic, and allows common or independent control of the left/right position of each note in the stereo field. By default, PAN is 0 and sends equal output to both the left and right channels. Turning PAN to &minus;1 sends all the audio output to the left channel. A value of +1 sends all audio output to the right channel. 
 
 When shifted toward either side (left or right), power is incrementally boosted using the power identity $L^2 + R^2 = 1$. This means if you pan all the way to the right or left, the audio level on the single channel will increase by about 41% (or +3&nbsp;dB) to maintain consistent perceived loudness of the original signal being heard on both channels.
+
+---
 
 ### ADSR envelope
 
@@ -121,9 +137,13 @@ The panel at the bottom middle is the ADSR envelope display, and it is similar t
 
 Attack, Decday, and Release are 3 time parameters that add up to the bottom horizontal span on the envelope graph. Sustain is a percentage of how high the final decay point is when a GATE is held high for a long time.
 
+---
+
 ### Detune
 
 The **DETUNE** control adjusts the relative frequency between the left and right sides. By default, there is very slight offset between both sides, creating a subtle stereo effect. If you turn DETUNE to its minimum setting &minus;1, the two sides have equal frequency (but generally have drifted apart in phase). When DETUNE is set to its maximum value +1, the frequencies are very far apart and the resulting sound is highly discordant.
+
+---
 
 ### Lowpass filter
 
@@ -131,11 +151,15 @@ The **LP** control adjusts the corner frequency of a lowpass filter applied at t
 
 When modulated, the **LP** control can also make "vowel" sounds or formant-shifting effects, especially when using the saw or square voice models.
 
+---
+
 ### Oscilloscope
 
 To the right of the envelope graph is the oscilloscope display. It shows **one** of the currently active audio waveforms, for one channel only. The idea is that you want to see an individual waveform's shape, not the final mix of all waveforms. It is part of the visual feedback for how the timbre parameters affect the output audio.
 
 Belle automatically selects the most recent waveform that is loud enough to graph. It automatically provides a trigger mode to make it easy to monitor the wave's shape in real time.
+
+---
 
 ### Chaos
 
@@ -165,6 +189,8 @@ Inside the curved corners of the CHAOS box are 4 buttons.
 * **Mono/Poly** (upper right corner): Toggles all attenuverters that can support polyphonic chaos between polyphonic mode and mono mode. When set to mono, the same chaotic signal will influence all polyphonic channels. When set to poly, however, each channel will receive a different chaotic signal. This is just a shortcut for having to manually toggle the mono/poly toggle button beneath each poly/mono-capable attenuverter.
 * **Display voltages** (lower left corner): Toggles whether colored rings/sectors are shown around attenuverters that are using chaos. The shifting colors are similar to the color coding of voltages elsewhere in VCV Rack. Black = 0V, red = negative, green = positive. This has no effect on Belle's audio output, only the graphical display.
 * **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Empath's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
+
+---
 
 ### Output ports and controls
 
