@@ -9,6 +9,17 @@
 </tr>
 
 <tr valign="top">
+    <td align="center">20 Dec 2026</td>
+    <td align="center">2.6.008</td>
+    <td align="left">
+        <ul>
+            <li>Added new module <a href="doc/Belle.md">Belle</a>.</li>
+            <li>Miscellaneous CPU performance improvements across the Sapphire plugin.</li>
+        </ul>
+    </td>
+</tr>
+
+<tr valign="top">
     <td align="center">30 Jun 2026</td>
     <td align="center">2.6.007</td>
     <td align="left">
