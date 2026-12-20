@@ -1389,6 +1389,31 @@ namespace Sapphire
             using fft_delay_line_t = DelayLine<float, SpectrumLength>;
 
 
+            struct SpectrumData
+            {
+                // The audio thread writes this data in FilterModule::process(),
+                // and the UI thread reads it in SpectrumWidget to draw the spectrum.
+                // It lives inside FilterModule, not inside SpectrumWidget, because
+                // the widget can be deleted while the module is still running.
+                // The module always outlives its widget, so the widget can safely read it.
+                std::array<fft_delay_line_t, PORT_MAX_CHANNELS> fftDelayLines;
+                std::atomic<unsigned> nchannels{0};
+                std::atomic<SpectrumDisplayMode> displayMode{SpectrumDisplayMode::Monophonic};
+                std::atomic<float> powerScale{1};
+                std::atomic<unsigned> resetCount{0};    // incremented to tell the widget to reset its VU meters
+
+                void initialize()
+                {
+                    nchannels = 0;
+                    displayMode = SpectrumDisplayMode::Monophonic;
+                    powerScale = 1;
+                    for (fft_delay_line_t& delayLine : fftDelayLines)
+                        delayLine.clear();
+                    ++resetCount;
+                }
+            };
+
+
             struct SpectrumWidget : OpaqueWidget
             {
                 static constexpr unsigned fdenom = 4;
@@ -1396,20 +1421,22 @@ namespace Sapphire
                 static_assert(niter > 0);
 
                 FilterModule* filterModule{};
-                unsigned nchannels{};
+                SpectrumData* data{};           // owned by filterModule; null when there is no module (e.g. module browser)
+                unsigned nchannels{};           // snapshot of data->nchannels, taken at the start of each drawLayer()
                 unsigned prev_nchannels{};
-                std::array<fft_delay_line_t, PORT_MAX_CHANNELS> fftDelayLines;
+                unsigned prevResetCount{};
                 std::vector<float> fftBufferIn;
                 std::vector<float> fftBufferOut;
                 std::array<std::vector<float>, PORT_MAX_CHANNELS> vuMeter;
                 bool vuReset{};
                 rack::dsp::RealFFT fftEngine{SpectrumLength};
-                SpectrumDisplayMode displayMode = SpectrumDisplayMode::Monophonic;
+                SpectrumDisplayMode displayMode = SpectrumDisplayMode::Monophonic;     // snapshot of data->displayMode
                 SpectrumDisplayMode prevDisplayMode = SpectrumDisplayMode::Monophonic;
-                float powerScale = 1;
+                float powerScale = 1;                                                   // snapshot of data->powerScale
 
-                explicit SpectrumWidget(FilterModule* _filterModule)
+                explicit SpectrumWidget(FilterModule* _filterModule, SpectrumData* _data)
                     : filterModule(_filterModule)
+                    , data(_data)
                 {
                     ComponentLocation upperLeft  = FindComponent("empath_filter", "spectrum_upper_left");
                     ComponentLocation lowerRight = FindComponent("empath_filter", "spectrum_lower_right");
@@ -1431,9 +1458,6 @@ namespace Sapphire
                     displayMode = prevDisplayMode = SpectrumDisplayMode::Monophonic;
                     prev_nchannels = 0;
                     vuReset = true;
-
-                    for (fft_delay_line_t& delayLine : fftDelayLines)
-                        delayLine.clear();
                 }
 
                 void draw(const DrawArgs& args) override
@@ -1480,13 +1504,13 @@ namespace Sapphire
                             // Produce a monophonic voltage from the average of all channel voltages.
                             y = 0;
                             for (unsigned k=0; k < nchannels; ++k)
-                                y += fftDelayLines[k].readForward(offset);
+                                y += data->fftDelayLines[k].readForward(offset);
                             y /= nc;
                         }
                         else
                         {
                             // Produce a polyphonic voltage from each individual channel.
-                            y = fftDelayLines[c].readForward(offset);
+                            y = data->fftDelayLines[c].readForward(offset);
                         }
                         y *= Square(std::sin(factor * offset));   // Hann window function
                     }
@@ -1579,7 +1603,8 @@ namespace Sapphire
                 Crossfader soloFader;       // front=normal,   back=solo
                 int totalSoloCount = 0;     // the total number of solo-enabled filters in this chain
                 fountain_t fountain{rack::random::u64()};
-                std::atomic<SpectrumWidget*> spectrum{nullptr};     // written by UI thread, read by audio thread
+                SpectrumData spectrumData;          // written by audio thread, read by SpectrumWidget on the UI thread
+                SpectrumWidget* spectrum{};         // UI thread only: the audio thread must never use this pointer
 
                 explicit FilterModule()
                     : EmpathModule(PARAMS_LEN, OUTPUTS_LEN)
@@ -1626,8 +1651,7 @@ namespace Sapphire
                     muteFader.snapToFront();
                     soloFader.snapToFront();
                     totalSoloCount = 0;
-                    if (SpectrumWidget* spectrumWidget = spectrum.load())
-                        spectrumWidget->initialize();
+                    spectrumData.initialize();
                 }
 
                 void onReset(const ResetEvent& e) override
@@ -1815,11 +1839,8 @@ namespace Sapphire
                     Frame sendFrame;    // audio sent to the SEND ports
                     Frame returnFrame;  // audio received back from the RTRN ports or normalled from sendFrame
 
-                    // The UI thread can change `spectrum` at any time, so read it exactly once.
-                    SpectrumWidget* const spectrumWidget = spectrum.load();
-
-                    if (spectrumWidget)
-                        spectrumWidget->nchannels = 0;    // blank the graph unless we find data below
+                    if (!inMessage.valid)
+                        spectrumData.nchannels = 0;     // blank the graph
 
                     if (inMessage.valid)
                     {
@@ -1829,12 +1850,9 @@ namespace Sapphire
                         sendFrame.nchannels = nc;
                         levelFrame.nchannels = nc;
                         returnFrame.nchannels = nc;
-                        if (spectrumWidget)
-                        {
-                            spectrumWidget->nchannels = nc;
-                            spectrumWidget->displayMode = inMessage.spectrumDisplayMode;
-                            spectrumWidget->powerScale = inBackMessage.spectrumPowerScale;
-                        }
+                        spectrumData.nchannels = VcvSafeChannelCount(nc);
+                        spectrumData.displayMode = inMessage.spectrumDisplayMode;
+                        spectrumData.powerScale = inBackMessage.spectrumPowerScale;
 
                         float cvFreq = 0;
                         float cvRes = 0;
@@ -1888,8 +1906,7 @@ namespace Sapphire
                                     returnFrame.sample[c];
                             }
 
-                            if (spectrumWidget)
-                                spectrumWidget->fftDelayLines[c].write(sendFrame.sample[c]);
+                            spectrumData.fftDelayLines[c].write(sendFrame.sample[c]);
                         }
 
                         Frame outputFrame = panFrame(levelFrame, panChaos);
@@ -2000,7 +2017,7 @@ namespace Sapphire
 
                 void addSpectrumWidget()
                 {
-                    auto spectrum = new SpectrumWidget(filterModule);
+                    auto spectrum = new SpectrumWidget(filterModule, filterModule ? &filterModule->spectrumData : nullptr);
                     if (filterModule)
                         filterModule->spectrum = spectrum;
                     addChild(spectrum);
@@ -2110,15 +2127,14 @@ namespace Sapphire
 
                 void drawSpectrumConnectorLine(NVGcontext* vg)
                 {
-                    SpectrumWidget* spectrumWidget = filterModule ? filterModule->spectrum.load() : nullptr;
-                    if (spectrumWidget)
+                    if (filterModule && filterModule->spectrum)
                     {
                         bool left  = isConnectedOnLeft();
                         bool right = isConnectedOnRight();
                         if (left || right)
                         {
-                            const Vec& pos  = spectrumWidget->box.pos;
-                            const Vec& size = spectrumWidget->box.size;
+                            const Vec& pos  = filterModule->spectrum->box.pos;
+                            const Vec& size = filterModule->spectrum->box.size;
                             float y = pos.y + size.y/2;
 
                             nvgBeginPath(vg);
@@ -2192,7 +2208,23 @@ namespace Sapphire
 
             void SpectrumWidget::drawLayer(const DrawArgs &args, int layer)
             {
-                if (layer==1 && filterModule && nchannels>0 && nchannels<=PORT_MAX_CHANNELS)
+                if (layer==1 && data)
+                {
+                    if (const unsigned resetCount = data->resetCount; resetCount != prevResetCount)
+                    {
+                        // The module was reset, so reset the VU meters too.
+                        prevResetCount = resetCount;
+                        initialize();
+                    }
+
+                    // Take a snapshot of the values the audio thread writes,
+                    // so they cannot change while we are drawing.
+                    nchannels = std::min<unsigned>(data->nchannels, PORT_MAX_CHANNELS);
+                    displayMode = data->displayMode;
+                    powerScale = data->powerScale;
+                }
+
+                if (layer==1 && filterModule && data && nchannels>0 && nchannels<=PORT_MAX_CHANNELS)
                 {
                     if (prev_nchannels != nchannels || prevDisplayMode != displayMode)
                     {
@@ -2472,10 +2504,10 @@ namespace Sapphire
                     {
                         if (auto leftModule = dynamic_cast<FilterStage::FilterModule*>(outputModule->leftExpander.module))
                         {
-                            if (auto spectrumWidget = leftModule->spectrum.load())
+                            if (leftModule->spectrum)
                             {
-                                const Vec& pos  = spectrumWidget->box.pos;
-                                const Vec& size = spectrumWidget->box.size;
+                                const Vec& pos  = leftModule->spectrum->box.pos;
+                                const Vec& size = leftModule->spectrum->box.size;
                                 const float y = pos.y + size.y/2;
                                 const float x1 = mm2px(0.0) - DX_REMOVE_GAP;
                                 const float x2 = mm2px(2.0);
