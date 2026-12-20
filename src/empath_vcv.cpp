@@ -2,6 +2,7 @@
 // https://github.com/cosinekitty/sapphire
 
 #include <array>
+#include <atomic>
 #include "sapphire_vcvrack.hpp"
 #include "sapphire_widget.hpp"
 #include "sapphire_crossfader.hpp"
@@ -1578,7 +1579,7 @@ namespace Sapphire
                 Crossfader soloFader;       // front=normal,   back=solo
                 int totalSoloCount = 0;     // the total number of solo-enabled filters in this chain
                 fountain_t fountain{rack::random::u64()};
-                SpectrumWidget* spectrum{};
+                std::atomic<SpectrumWidget*> spectrum{nullptr};     // written by UI thread, read by audio thread
 
                 explicit FilterModule()
                     : EmpathModule(PARAMS_LEN, OUTPUTS_LEN)
@@ -1625,8 +1626,8 @@ namespace Sapphire
                     muteFader.snapToFront();
                     soloFader.snapToFront();
                     totalSoloCount = 0;
-                    if (spectrum)
-                        spectrum->initialize();
+                    if (SpectrumWidget* spectrumWidget = spectrum.load())
+                        spectrumWidget->initialize();
                 }
 
                 void onReset(const ResetEvent& e) override
@@ -1814,8 +1815,11 @@ namespace Sapphire
                     Frame sendFrame;    // audio sent to the SEND ports
                     Frame returnFrame;  // audio received back from the RTRN ports or normalled from sendFrame
 
-                    if (spectrum)
-                        spectrum->nchannels = 0;    // blank the graph unless we find data below
+                    // The UI thread can change `spectrum` at any time, so read it exactly once.
+                    SpectrumWidget* const spectrumWidget = spectrum.load();
+
+                    if (spectrumWidget)
+                        spectrumWidget->nchannels = 0;    // blank the graph unless we find data below
 
                     if (inMessage.valid)
                     {
@@ -1825,11 +1829,11 @@ namespace Sapphire
                         sendFrame.nchannels = nc;
                         levelFrame.nchannels = nc;
                         returnFrame.nchannels = nc;
-                        if (spectrum)
+                        if (spectrumWidget)
                         {
-                            spectrum->nchannels = nc;
-                            spectrum->displayMode = inMessage.spectrumDisplayMode;
-                            spectrum->powerScale = inBackMessage.spectrumPowerScale;
+                            spectrumWidget->nchannels = nc;
+                            spectrumWidget->displayMode = inMessage.spectrumDisplayMode;
+                            spectrumWidget->powerScale = inBackMessage.spectrumPowerScale;
                         }
 
                         float cvFreq = 0;
@@ -1884,8 +1888,8 @@ namespace Sapphire
                                     returnFrame.sample[c];
                             }
 
-                            if (spectrum)
-                                spectrum->fftDelayLines[c].write(sendFrame.sample[c]);
+                            if (spectrumWidget)
+                                spectrumWidget->fftDelayLines[c].write(sendFrame.sample[c]);
                         }
 
                         Frame outputFrame = panFrame(levelFrame, panChaos);
@@ -2106,14 +2110,15 @@ namespace Sapphire
 
                 void drawSpectrumConnectorLine(NVGcontext* vg)
                 {
-                    if (filterModule && filterModule->spectrum)
+                    SpectrumWidget* spectrumWidget = filterModule ? filterModule->spectrum.load() : nullptr;
+                    if (spectrumWidget)
                     {
                         bool left  = isConnectedOnLeft();
                         bool right = isConnectedOnRight();
                         if (left || right)
                         {
-                            const Vec& pos  = filterModule->spectrum->box.pos;
-                            const Vec& size = filterModule->spectrum->box.size;
+                            const Vec& pos  = spectrumWidget->box.pos;
+                            const Vec& size = spectrumWidget->box.size;
                             float y = pos.y + size.y/2;
 
                             nvgBeginPath(vg);
@@ -2467,10 +2472,10 @@ namespace Sapphire
                     {
                         if (auto leftModule = dynamic_cast<FilterStage::FilterModule*>(outputModule->leftExpander.module))
                         {
-                            if (leftModule->spectrum)
+                            if (auto spectrumWidget = leftModule->spectrum.load())
                             {
-                                const Vec& pos  = leftModule->spectrum->box.pos;
-                                const Vec& size = leftModule->spectrum->box.size;
+                                const Vec& pos  = spectrumWidget->box.pos;
+                                const Vec& size = spectrumWidget->box.size;
                                 const float y = pos.y + size.y/2;
                                 const float x1 = mm2px(0.0) - DX_REMOVE_GAP;
                                 const float x2 = mm2px(2.0);

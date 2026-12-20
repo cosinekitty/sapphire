@@ -57,6 +57,18 @@ namespace Sapphire
             float frequencyHz = TwoToPower(frequencyVoct) * centerFrequencyHz;
             float delaySamples = sampleRateHz / frequencyHz;
 
+            // Keep the delay within the range the delay line can handle, including
+            // the extra samples needed on either side by the interpolators.
+            // At high sample rates and low frequencies, the requested delay can
+            // exceed the delay line's capacity, which would cause an exception.
+            // Also protect against NAN/infinite values, which std::clamp does not fix.
+            constexpr float minDelaySamples = windowSize + 1;
+            const float maxDelaySamples = static_cast<float>(delay.getMaxLength() - (windowSize + 1));
+            if (std::isfinite(delaySamples))
+                delaySamples = std::clamp(delaySamples, minDelaySamples, maxDelaySamples);
+            else
+                delaySamples = maxDelaySamples;
+
             value_t oldSample;
             if (interpKind == InterpolatorKind::Sinc)
             {

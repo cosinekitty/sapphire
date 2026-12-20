@@ -1,5 +1,7 @@
 #pragma once
+#include <atomic>
 #include <cinttypes>
+#include <mutex>
 #include <vector>
 #include <string>
 #include "chaos.hpp"
@@ -336,6 +338,21 @@ namespace Sapphire
         int paramRegister[ParamCount]{};
         int inputRegister[InputCount]{};
 
+        // The installed program `prog` is owned by the audio thread.
+        // The UI thread must never modify it directly, because the audio thread
+        // could be running it at the same time. Instead, the UI thread compiles
+        // a new program into `pendingProg` while holding `pendingMutex`, then sets
+        // `isPendingReady`. The audio thread later swaps it in by calling installPendingProgram().
+        BytecodeProgram pendingProg;
+        int pendingParamRegister[ParamCount]{};
+        int pendingInputRegister[InputCount]{};
+        std::mutex pendingMutex;
+        std::atomic<bool> isPendingReady{false};
+
+        // A copy of the installed program's lowercase variable mask,
+        // so the UI thread can safely find out which variables are in use.
+        std::atomic<uint32_t> installedVarsMask{0};
+
         static int ValidateParamIndex(int index)
         {
             if (index >= 0 && index < ParamCount)
@@ -410,38 +427,103 @@ namespace Sapphire
         {
             return
                 ChaoticOscillator::isModeEnabled(mode)
-                && prog.isLowercaseVarUsed('a' + mode);
+                && BytecodeProgram::IsLowercaseVarUsed(installedVarsMask.load(), 'a' + mode);
+        }
+
+        void initProgram(BytecodeProgram& p, int pReg[ParamCount], int iReg[InputCount]) const
+        {
+            p.initialize();
+
+            pReg[0] = p.setVar('a', 0.1);
+            pReg[1] = p.setVar('b', 0.1);
+            pReg[2] = p.setVar('c', 14.0);
+            pReg[3] = p.setVar('d', 0.0);
+
+            iReg[0] = p.setVar('x', x0);
+            iReg[1] = p.setVar('y', y0);
+            iReg[2] = p.setVar('z', z0);
+
+            p.setExclusiveVars("abcdxyz");
         }
 
         void resetProgram()
         {
-            prog.initialize();
-
-            paramRegister[0] = prog.setVar('a', 0.1);
-            paramRegister[1] = prog.setVar('b', 0.1);
-            paramRegister[2] = prog.setVar('c', 14.0);
-            paramRegister[3] = prog.setVar('d', 0.0);
-
-            inputRegister[0] = prog.setVar('x', x0);
-            inputRegister[1] = prog.setVar('y', y0);
-            inputRegister[2] = prog.setVar('z', z0);
-
-            prog.setExclusiveVars("abcdxyz");
+            // Only call this function from the thread that runs the oscillator,
+            // or when that thread is known not to be running.
+            initProgram(prog, paramRegister, inputRegister);
+            installedVarsMask = prog.lowercaseVariables();
         }
 
-        BytecodeResult compile(std::string infix)
+        static BytecodeResult CompileInto(BytecodeProgram& p, const std::string& infix)
         {
             try
             {
                 auto expr = CalcParseNumericExpression(infix);
-                prog.compile(expr);
-                prog.validate();
-                return BytecodeResult::Success(prog);
+                p.compile(expr);
+                p.validate();
+                return BytecodeResult::Success(p);
             }
             catch (const CalcError& ex)
             {
                 return BytecodeResult::Fail(ex.what());
             }
+        }
+
+        BytecodeResult compile(std::string infix)
+        {
+            // Only call this function from the thread that runs the oscillator,
+            // or when that thread is known not to be running.
+            // Otherwise, use preparePendingProgram().
+            BytecodeResult result = CompileInto(prog, infix);
+            installedVarsMask = prog.lowercaseVariables();
+            return result;
+        }
+
+        bool preparePendingProgram(const std::string infix[InputCount], std::string message[InputCount])
+        {
+            // Safe to call from any thread, for example the UI thread.
+            // Compile a complete program for vx, vy, vz into `pendingProg`
+            // without disturbing the installed program the audio thread may be running.
+            // The new program takes effect when installPendingProgram() is called.
+            std::lock_guard<std::mutex> lock(pendingMutex);
+
+            initProgram(pendingProg, pendingParamRegister, pendingInputRegister);
+            bool failure = false;
+            for (int v = 0; v < InputCount; ++v)
+            {
+                BytecodeResult result = CompileInto(pendingProg, infix[v]);
+                message[v] = result.message;
+                if (result.failure())
+                    failure = true;     // failure is sticky: keep resetting after any failure
+                if (failure)
+                    initProgram(pendingProg, pendingParamRegister, pendingInputRegister);
+            }
+
+            isPendingReady = true;
+            return !failure;
+        }
+
+        bool installPendingProgram()
+        {
+            // Call this from the audio thread before running the oscillator.
+            // It never blocks: if the UI thread is busy compiling, we try again next time.
+            // Swapping the programs exchanges internal vector pointers without allocating memory.
+            // The old program ends up in `pendingProg`, where it is freed later by another thread.
+            if (!isPendingReady.load())
+                return false;
+
+            if (!pendingMutex.try_lock())
+                return false;
+
+            std::swap(prog, pendingProg);
+            for (int i = 0; i < ParamCount; ++i)
+                paramRegister[i] = pendingParamRegister[i];
+            for (int i = 0; i < InputCount; ++i)
+                inputRegister[i] = pendingInputRegister[i];
+            installedVarsMask = prog.lowercaseVariables();
+            isPendingReady = false;
+            pendingMutex.unlock();
+            return true;
         }
 
         double paramValue(int index) const
@@ -456,7 +538,7 @@ namespace Sapphire
 
         uint32_t lowercaseVariables() const
         {
-            return prog.lowercaseVariables();
+            return installedVarsMask.load();
         }
 
         bool isBadVariable(char symbol) const

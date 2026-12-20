@@ -133,10 +133,12 @@ namespace Sapphire
             Frame s;
             s.nchannels = VcvSafeChannelCount(std::max(a.nchannels, b.nchannels));
 
-            for (int c = 0; c < a.nchannels; ++c)
+            const int na = a.safeChannelCount();
+            for (int c = 0; c < na; ++c)
                 s.sample[c] += a.sample[c];
 
-            for (int c = 0; c < b.nchannels; ++c)
+            const int nb = b.safeChannelCount();
+            for (int c = 0; c < nb; ++c)
                 s.sample[c] += b.sample[c];
 
             return s;

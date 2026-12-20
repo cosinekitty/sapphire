@@ -218,20 +218,18 @@ namespace Sapphire
 
         void updateProgram()
         {
-            circuit.resetProgram();
+            // This function can be called from the UI thread while the audio thread
+            // is running the circuit. So we compile into a separate pending program,
+            // which process() installs on the audio thread.
+            circuit.preparePendingProgram(formula, message);
+        }
 
-            bool failure = false;
-            for (int v = 0; v < 3; ++v)
-            {
-                BytecodeResult result = circuit.compile(formula[v]);
-                message[v] = result.message;
-                if (result.failure())
-                    failure = true;     // failure is sticky: keep resetting after any failure
-                if (failure)
-                    circuit.resetProgram();
-            }
+        void process(const ProcessArgs& args) override
+        {
+            if (circuit.installPendingProgram())
+                shouldClearTricorder = true;
 
-            shouldClearTricorder = true;
+            ZooModuleBase::process(args);
         }
 
         void setInfixFormula(int varIndex, std::string infix)

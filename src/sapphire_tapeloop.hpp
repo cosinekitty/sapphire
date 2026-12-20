@@ -207,14 +207,31 @@ namespace Sapphire
                 bufferLength = maxSamples;
                 buffer.resize(bufferLength);
                 clear();    // any audio in the buffer already is recorded at the wrong sample rate
+
+                // The buffer may have shrunk, so the old record/playback positions
+                // could now be out of bounds. Start over at the beginning of the buffer.
+                recordIndex = 0;
+                reversePlaybackHead = 0;
             }
 
             delayTimeSec = tapeDelayMotor.process(_delayTimeSec, _sampleRateHz);
             return true;
         }
 
+        bool isReady() const
+        {
+            // We can't record or play back audio until setDelayTime() has succeeded at least once.
+            return
+                bufferLength > 0 &&
+                static_cast<int>(buffer.size()) == bufferLength &&
+                delayTimeSec > 0;
+        }
+
         float recall(float secondsIntoPast) const
         {
+            if (!isReady())
+                return 0;
+
             const float offsetSeconds = FMOD(secondsIntoPast, delayTimeSec);
             float newer = interpolate(offsetSeconds);
             if (offsetSeconds >= TAPELOOP_CROSSOVER_SECONDS)
@@ -235,6 +252,9 @@ namespace Sapphire
 
         void updateReversePlaybackHead()
         {
+            if (!isReady())
+                return;
+
             const double incr = 2.0 / static_cast<double>(sampleRateHz);
             reversePlaybackHead = FMOD<double>(reversePlaybackHead + incr, delayTimeSec);
         }
@@ -248,6 +268,12 @@ namespace Sapphire
 
         bool write(float sample, float gain)
         {
+            // If setDelayTime() has never succeeded, the buffer has not been allocated yet.
+            // Writing to it would access invalid memory and divide by zero.
+            // This is not an overload condition, so do not report one.
+            if (!isReady())
+                return true;
+
             // Protect the tape loop from NAN/infinite/crazy voltages.
             float safe = 0;
             if (recoveryCountdown > 0)

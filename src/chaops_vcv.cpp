@@ -130,7 +130,11 @@ namespace Sapphire
                 if (isLowSensitive(MEMORY_SELECT_ATTEN))
                     attenu /= AttenuverterLowSensitivityDenom;
                 slider += attenu * cv;
-                int index = std::max(0u, static_cast<unsigned>(std::round(slider)) % MemoryCount);
+
+                // The slider can be negative when the CV is negative.
+                // Converting a negative float directly to unsigned is undefined behavior,
+                // so convert to int and then wrap into the valid memory index range.
+                int index = MOD(static_cast<int>(std::round(slider)), static_cast<int>(MemoryCount));
                 return index;
             }
 
