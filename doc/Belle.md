@@ -62,11 +62,13 @@ Belle provides 5 different voice models. Each of the models maintains independen
 
 Also, different models redefine two of the control groups: in the right column of 4 controls, the middle 2 will change depending on the model, because different timbre effects are more approriate for different models.
 
-* **sine**: A sinewave with saturation (**SAT**) and phase feedback (**FDBK**) timbre controls.
+* **sine**: A sinewave with saturation (**SAT**) and feedback (**FDBK**) timbre controls.
+    * **SAT** works differently for negative and positive inputs. When SAT is turned to a negative value, it applies a wavefolding transform, feeding the audio signal through another sine function. For positive values of SAT, the audio is fed through a hyperbolic tangent (`tanh`) compressor.
+    * **FDBK** uses the previous voltage output to influence the phase angle of the next sample. It adds character and richness to the basic sinewave sound.
 * **triangle**: A triangle wave that is a time-integral of the **square** model. Like square, provides **PWM** and **SPLIT** controls.
 * **saw**: A chorus of sawtooth waves at slightly different frequencies (controled by **DETUNE**) and stereo field positions (controlled by **SPREAD** and **PAN**). Increasing **CHORUS** fades in more and more voices, which also increases CPU overhead.
-* **square**: A bandlimited square wave oscillator with a **PWM** (pulse width modulation) control and a shape-morphing **SPLIT** control.
-* **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control.
+* **square**: A bandlimited square wave oscillator with a **PWM** (pulse width modulation) control and a shape-morphing **SPLIT** control. The easiest way to understand these controls is to watch the **oscilloscope** display while turning these two knobs.
+* **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control. Wind also includes the same saturation **SAT** control as sine, which adds harmonic depth to the sound.
 
 You can select the voice model using the **MODEL** stepper knob in the upper left corner of Belle's panel. Also, there is a CV input port to adjust which model is selected. Each increase or decrease of 1 volt causes the model to change. Models "wrap around", so no matter how high or low the voltage goes, the model will change with each additional volt.
 
