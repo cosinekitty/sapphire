@@ -362,7 +362,7 @@ namespace Sapphire
             void setBrightness(double brightness)   { brightKnob  = ParamClamp(brightness); }
             void setDetune(double detune)           { detuneKnob  = ParamClamp(detune);     }
             void setBigness(double bigness)         { bignessKnob = ParamClamp(bigness);    }
-            void setMix(double mix)                 { mixKnob     = ParamClamp(mix);        }
+            void setMix(double mixk)                { mixKnob     = ParamClamp(mixk);       }
 
             void process(float sampleRate, float inLeft, float inRight, float& outLeft, float& outRight)
             {

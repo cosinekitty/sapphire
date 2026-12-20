@@ -752,7 +752,7 @@ namespace Sapphire
 
         static NVGcolor getNeonColor();
         static void ToggleAllNeonBorders();
-        static void ToggleNeonBorder(SapphireModule* smod);
+        static void ToggleNeonBorder(const SapphireModule* smod);
 
         SvgOverlay* addEnvelopeLabel(const std::string& suffix, bool visible = false)
         {
@@ -1370,7 +1370,7 @@ namespace Sapphire
         history::ModuleAdd addAction;
 
         explicit AddExpanderAction(
-            Model* model,
+            const Model* model,
             SapphireWidget* widget,
             const std::vector<PanelState>& movedPanelList
         )

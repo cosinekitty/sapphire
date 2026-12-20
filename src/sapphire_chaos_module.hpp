@@ -443,8 +443,8 @@ namespace Sapphire
                 std::function<size_t()> getter;
                 std::function<void(size_t)> setter;
                 std::vector<std::string> labels;
-                bool alwaysConsume;
-                module_t* module;
+                bool alwaysConsume{};
+                module_t* module{};
 
                 void step() override
                 {

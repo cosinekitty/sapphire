@@ -847,7 +847,7 @@ namespace Sapphire
         int64_t moduleId = -1;
         std::vector<SensitivityState> prevStateList;
 
-        explicit ToggleAllSensitivityAction(SapphireModule* sapphireModule);
+        explicit ToggleAllSensitivityAction(const SapphireModule* smod);
         void redo() override;
         void undo() override;
     };

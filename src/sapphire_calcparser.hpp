@@ -215,24 +215,24 @@ namespace Sapphire
             throw CalcError("Syntax error: unexpected end of input");
         }
 
-        bool nextTokenIs(const char *text) const
+        bool nextTokenIs(const char *t) const
         {
             if (const CalcToken* token = peekNextToken())
-                return 0 == strcmp(text, token->text.c_str());
+                return 0 == strcmp(t, token->text.c_str());
 
             return false;
         }
 
-        void requireToken(const char *text)
+        void requireToken(const char *t)
         {
             if (auto token = getNextToken())
             {
-                if (0 == strcmp(token->text.c_str(), text))
+                if (0 == strcmp(token->text.c_str(), t))
                     return;
 
-                throw ParseError(std::string("Expected '") + text + std::string("'"), *token);
+                throw ParseError(std::string("Expected '") + t + std::string("'"), *token);
             }
-            throw CalcError(std::string("Expected '") + text + std::string("'"));
+            throw CalcError(std::string("Expected '") + t + std::string("'"));
         }
     };
 

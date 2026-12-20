@@ -122,7 +122,7 @@ namespace Sapphire
     };
 
 
-    void SapphireWidget::ToggleNeonBorder(SapphireModule *smod)
+    void SapphireWidget::ToggleNeonBorder(const SapphireModule *smod)
     {
         if (smod)
         {
@@ -611,21 +611,21 @@ namespace Sapphire
         AddExpander(modelSapphireChaops, this, ExpanderDirection::Left, false);
     }
 
-    ToggleAllSensitivityAction::ToggleAllSensitivityAction(SapphireModule* sapphireModule)
+    ToggleAllSensitivityAction::ToggleAllSensitivityAction(const SapphireModule* smod)
     {
         name = "toggle sensitivity of all attenuverters";
-        if (sapphireModule)
+        if (smod)
         {
-            moduleId = sapphireModule->id;
+            moduleId = smod->id;
 
-            const int nparams = static_cast<int>(sapphireModule->paramInfo.size());
+            const int nparams = static_cast<int>(smod->paramInfo.size());
             for (int paramId = 0; paramId < nparams; ++paramId)
             {
-                if (sapphireModule->isAttenuverter(paramId))
+                if (smod->isAttenuverter(paramId))
                 {
                     prevStateList.push_back(SensitivityState(
                         paramId,
-                        sapphireModule->isLowSensitive(paramId)
+                        smod->isLowSensitive(paramId)
                     ));
                 }
             }

@@ -261,9 +261,9 @@ namespace Sapphire
             return "";
         }
 
-        virtual bool isModeEnabled(int mode) const
+        virtual bool isModeEnabled(int m) const
         {
-            return (mode >= 0) && (mode < getModeCount());
+            return (m >= 0) && (m < getModeCount());
         }
 
         int getMode() const

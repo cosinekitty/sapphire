@@ -1289,7 +1289,7 @@ namespace Sapphire
         }
 
 
-        void GraphWidget::drawPowerFrame(NVGcontext* vg, const Frame& power, int sliceIndex, NVGcolor color, float leftLimit, float rightLimit)
+        void GraphWidget::drawPowerFrame(NVGcontext* vg, const Frame& power, int sindex, NVGcolor color, float leftLimit, float rightLimit)
         {
             // Draw a horizontal line segment for each channel at the corresponding y-coordinate.
             // Use a bicubic limiter to keep the numbers inside a desired range.
@@ -1300,8 +1300,8 @@ namespace Sapphire
                 float zs = power.sample[c] * zoom;
                 float p = BicubicLimiter<float>(zs, GraphVoltageLimit) / GraphVoltageLimit;
                 p = std::max(ThinLineFraction, p);
-                Vec left   = position(sliceIndex, c, p*leftLimit);
-                Vec right  = position(sliceIndex, c, p*rightLimit);
+                Vec left   = position(sindex, c, p*leftLimit);
+                Vec right  = position(sindex, c, p*rightLimit);
                 nvgBeginPath(vg);
                 nvgLineCap(vg, NVG_BUTT);
                 nvgStrokeWidth(vg, strokeWidthPx);
