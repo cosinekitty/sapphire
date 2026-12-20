@@ -4,12 +4,6 @@
 
 ---
 
-### Demo video
-
-*(Coming soon... Omri, can you hear me?  LOL.)*
-
----
-
 ### Introduction
 
 **Sapphire Belle** is an opinionated complex oscillator designed for polyphonic stereo operation.
