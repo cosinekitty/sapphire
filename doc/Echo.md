@@ -216,10 +216,10 @@ In **Polyphonic mode**, only the **left output** will carry the polyphonic signa
 #### Context Menu Options
 Many features can be accessed by **right-clicking** on the Echo, Echo Tap, or Echo Out modules. A few additional options are only available this way:
 
-* **DC reject cutoff**: Applies a low-pass filter to remove DC offset from the input signal.
-* **Polyphonic envelope output**: Toggles between monophonic and polyphonic modes for the envelope follower on the current tap.
-* **Toggle polyphonic/mono on all envelope followers**: Changes the envelope output mode globally across all taps.
-* **Interpolator**: Adjusts audio quality. Higher settings sound better but use more CPU.
+* **DC reject cutoff** (Echo module only): Echo passes its input audio through a high-pass filter that removes any DC offset (a constant voltage bias) before the audio enters the delay taps. This slider sets the filter's cutoff frequency, anywhere from 20&nbsp;Hz (the default) to 400&nbsp;Hz.
+* **Polyphonic envelope output** (Echo and Echo Tap): Toggles between monophonic and polyphonic modes for the envelope follower on the current tap.
+* **Toggle polyphonic/mono on all envelope followers** (Echo module only): Changes the envelope output mode globally across all taps.
+* **Interpolator** (Echo module only): Adjusts audio quality for the whole chain. Higher settings sound better but use more CPU.
 
 ---
 
