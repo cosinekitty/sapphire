@@ -234,7 +234,7 @@ SplitAddMerge saves patch screen space because it is only 2 HP wide.
 
 ## Tin
 
-An alterative input module for feeding data into Tricorder.
+An alternative input module for feeding data into Tricorder.
 
 <a href="doc/Tin.md">Sapphire Tin documentation</a>
 

@@ -68,13 +68,13 @@ When Turbo Mode is enabled, the letter T appears on top of the SPEED knob:
 **CHAOS**: This knob controls the value of the $A$ parameter in the first equation.
 The value of $A$ ranges from 3.8 to 6.7, which was experimentally determined
 to give a wide range of orbital behavior: from highly ordered to highly chaotic.
-In other words, when the CHOAS knob is set all the way down (&minus;1), the
+In other words, when the CHAOS knob is set all the way down (&minus;1), the
 value of $A$ is set to 3.8, resulting in a simple repeated loop.
-If CHOAS is all the way right (+1), the value of $A$ is set to 6.7 and the
+If CHAOS is all the way right (+1), the value of $A$ is set to 6.7 and the
 output of Frolic will be more chaotic.
 
 ### CV input
-The SPEED and CHOAS knobs have associated attenuverters and CV input ports.
+The SPEED and CHAOS knobs have associated attenuverters and CV input ports.
 Both can be operated over the full knob range using a wide enough attenuverter setting.
 
 ### Graphing with Tricorder

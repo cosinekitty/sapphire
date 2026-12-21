@@ -62,7 +62,7 @@ Any missing inputs are treated as 0&nbsp;V, so using only the polyphonic input o
 the 3 monophonic inputs causes them to be copied to the output ports.
 
 You can change the number of polyphonic channels in the output port P by right-clicking
-on the Split/Add/Merge panel and sliding the channel count slider. The current output channel count is indicated by the LED-style numeric display in the uppper part of the panel.
+on the Split/Add/Merge panel and sliding the channel count slider. The current output channel count is indicated by the LED-style numeric display in the upper part of the panel.
 
 ## Examples
 
@@ -81,7 +81,7 @@ And here is an example of merging monophonic signals into a polyphonic signal:
 
 If you provide both monophonic and polyphonic inputs, the signals get added.
 This can be a handy way to create novel chaotic signals using a pair of simple chaotic oscillators.
-The following example also demonstrates that you can place a [Tricorder](Tricoder.md)
+The following example also demonstrates that you can place a [Tricorder](Tricorder.md)
 immediately to the right of a Split/Add/Merge and it will graph the output vector.
 
 ![Adder example](images/sam_add_example.png)

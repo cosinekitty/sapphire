@@ -47,7 +47,7 @@ pressure from the far end of the tube. DECAY causes loss of energy in the reflec
 thus allowing the energy to die down. ANGLE adds a rotation in circular polarization
 of the pressure wave.
 
-This polariazation idea is where we depart from traditional physics.
+This polarization idea is where we depart from traditional physics.
 Instead of the air pressure in the system being a real number, Tube Unit
 models air pressure as a complex number. The complex value of the pressure
 leaving the tube becomes a stereo output signal. The pressure's real value

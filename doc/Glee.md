@@ -79,7 +79,7 @@ Each fruit name starts with the same letter as the Aizawa parameter being contro
 The selected parameter A, B, C, or E appears on top of the CHAOS knob.
 
 When loading patches that were made before Glee supported chaos modes,
-Glee preserves backward compatibility by using Cantalope mode.
+Glee preserves backward compatibility by using Cantaloupe mode.
 
 However, because any of the other three modes is far more interesting than
 Cantaloupe, the default for newly created instances of Glee is Apple.
@@ -91,7 +91,7 @@ You can change the chaos mode by right-clicking on the CHAOS knob and selecting 
 Both Turbo Mode and Chaos Mode are also available in the right-click menu of the Glee panel.
 
 ### CV input
-The SPEED and CHOAS knobs have associated attenuverters and CV input ports.
+The SPEED and CHAOS knobs have associated attenuverters and CV input ports.
 Both can be operated over the full knob range using a wide enough attenuverter setting.
 
 ### Graphing with Tricorder

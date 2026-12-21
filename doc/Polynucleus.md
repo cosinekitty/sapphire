@@ -30,4 +30,4 @@ It is also more convenient than the right-click option.
 
 ---
 
-[Sapphire module list](README.md)
+[Sapphire module list](../README.md)

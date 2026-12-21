@@ -16,7 +16,7 @@ each channel of the polyphonic output) follows a normal distribution
 with a mean value of 0&nbsp;V and a standard deviation of +3&nbsp;V.
 Using a normal distribution guarantees a completely unbiased vector
 in any N-dimensional space. See
-[this article I wrote on Medium](https://medium.com/towards-data-science/the-best-way-to-pick-a-unit-vector-7bd0cc54f9b)
+[this article I wrote on Medium](https://medium.com/data-science/the-best-way-to-pick-a-unit-vector-7bd0cc54f9b)
 that explains the math in detail.
 
 Each output vector is delivered by a polyphonic output port.

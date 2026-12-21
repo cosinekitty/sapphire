@@ -116,7 +116,7 @@ Chaops provides the following helpful functions for developing new Zoo presets:
 * Chaops also allows you to **reset Zoo** if the numerical simulation goes out of control.
 * As a detail, using Chaops to store a location in memory cell 0 causes that cell to be the starting location when a saved preset is later loaded.
 
-And of course, Tricoder lets you see the behavior of your custom chaotic attractor in real time.
+And of course, Tricorder lets you see the behavior of your custom chaotic attractor in real time.
 
 ### Save your attractor as a preset
 

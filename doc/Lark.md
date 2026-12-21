@@ -40,7 +40,7 @@ its velocity vector and uses it to update the particle's position vector.
 See the following paper for a more in-depth analysis of the Dequan Li attractor's dynamics:
 
 *  "[Poincar&eacute; sections for a new three-dimensional
-toroidal attractor](https://www.physics.drexel.edu/~bob/Papers/Torochaos.pdf)" by Letellier and Gilmore.
+toroidal attractor](https://web.archive.org/web/20250306114723/https://www.physics.drexel.edu/~bob/Papers/Torochaos.pdf)" by Letellier and Gilmore ([doi:10.1088/1751-8113/42/1/015101](https://doi.org/10.1088/1751-8113/42/1/015101)).
 
 ### Outputs
 
@@ -91,7 +91,7 @@ You can change the chaos mode by right-clicking on the CHAOS knob and selecting 
 Both Turbo Mode and Chaos Mode are also available in the right-click menu of the Lark panel.
 
 ### CV input
-The SPEED and CHOAS knobs have associated attenuverters and CV input ports.
+The SPEED and CHAOS knobs have associated attenuverters and CV input ports.
 Both can be operated over the full knob range using a wide enough attenuverter setting.
 
 ### Graphing with Tricorder

@@ -347,4 +347,4 @@ Or you can use bipolar gates (each -5V or +5V) to serve as an AND gate.
 
 ---
 
-[Sapphire module list](README.md)
+[Sapphire module list](../README.md)

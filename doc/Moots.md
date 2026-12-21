@@ -118,4 +118,4 @@ the top two controllers have anti-click enabled, but the bottom 3 do not.
 
 ---
 
-[Sapphire module list](README.md)
+[Sapphire module list](../README.md)

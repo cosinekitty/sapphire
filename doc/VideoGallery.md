@@ -1,6 +1,6 @@
 ## Example videos using Sapphire modules for VCV Rack
 
-Here are some videos of patches that include [Sapphire](README.md) modules,
+Here are some videos of patches that include [Sapphire](../README.md) modules,
 by [myself](https://github.com/cosinekitty) and others. In these videos there is no talking, just patches playing.
 
 ---
@@ -51,4 +51,4 @@ in each of the following documentation pages:
 
 Sapphire is available as a [free plugin for VCV Rack 2](https://library.vcvrack.com/CosineKitty-Sapphire).
 
-[Source code is openly available](https://github.com/cosinekitty/sapphire) under the terms of the GPLv3+ [license](LICENSE).
+[Source code is openly available](https://github.com/cosinekitty/sapphire) under the terms of the GPLv3+ [license](../LICENSE).

@@ -84,7 +84,7 @@ the particles in Nucleus experience
 (There is no attempt to include the weak nuclear force in this simulation.)
 
 The particles are labeled A, B, C, D, and E. Particle A is the input particle.
-Nucleus feeds three inputs labeled AX, AY, and AX. These three voltages specify
+Nucleus feeds three inputs labeled AX, AY, and AZ. These three voltages specify
 the position of Particle A at each moment in time.
 
 By controlling Particle A's position, the other particles experience varying forces
@@ -113,9 +113,9 @@ $$
 where $y$ is the effective speed, $x$ is the raw speed, and $L$ is the maximum allowed value
 of the effective speed. When $|x| \gt \frac{3}{2} L$, the value of $y$ is clamped to $\pm L$.
 
-The three inputs for Particle A's position vector are amplitude-controled by the IN level control group.
+The three inputs for Particle A's position vector are amplitude-controlled by the IN level control group.
 
-The outputs are amplitude-controled by the OUT level control group.
+The outputs are amplitude-controlled by the OUT level control group.
 They are also optionally fed through a DC-reject filter when <a href="#mode-button-audiocontrol">AUDIO mode</a> is enabled.
 
 For developers interested in more details, the
@@ -230,4 +230,4 @@ All input ports, including the CV inputs and the three vector inputs, allow poly
 
 ---
 
-[Sapphire module list](README.md)
+[Sapphire module list](../README.md)

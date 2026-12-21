@@ -31,7 +31,7 @@ By default Pop outputs triggers.
 By default, Pop does not send an initial trigger when reset.
 Instead, it waits a random amount of time to trigger.
 Enabling "Send triggers on every reset" causes an initial trigger
-every time the a trigger is receivedon the SYNC input port.
+every time a trigger is received on the SYNC input port.
 
 ## Output channel count
 

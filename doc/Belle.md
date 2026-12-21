@@ -54,13 +54,13 @@ To complete the simple "musical instrument" setup of Belle, we connect the outpu
 
 Belle provides 5 different voice models. Each of the models maintains independent control settings for the 3&times;4 grid. For example, if you set the envelope release **REL** for the sine model, then change to the triangle model, the **REL** control will snap to a different setting. If you change back to sine, the original value you set will be restored. This allows you to **configure each of the 5 voice models independently**. You can then rapidly jump back and forth during a performance just by turning the MODEL knob, and settings will remain "sticky" for each model.
 
-Also, different models redefine two of the control groups: in the right column of 4 controls, the middle 2 will change depending on the model, because different timbre effects are more approriate for different models.
+Also, different models redefine two of the control groups: in the right column of 4 controls, the middle 2 will change depending on the model, because different timbre effects are more appropriate for different models.
 
 * **sine**: A sinewave with saturation (**SAT**) and feedback (**FDBK**) timbre controls.
     * **SAT** works differently for negative and positive inputs. When SAT is turned to a negative value, it applies a wavefolding transform, feeding the audio signal through another sine function. For positive values of SAT, the audio is fed through a hyperbolic tangent (`tanh`) compressor.
     * **FDBK** uses the previous voltage output to influence the phase angle of the next sample. It adds character and richness to the basic sinewave sound.
 * **triangle**: A triangle wave that is a time-integral of the **square** model. Like square, provides **PWM** and **SPLIT** controls.
-* **saw**: A chorus of sawtooth waves at slightly different frequencies (controled by **DETUNE**) and stereo field positions (controlled by **SPREAD** and **PAN**). Increasing **CHORUS** fades in more and more voices, which also increases CPU overhead.
+* **saw**: A chorus of sawtooth waves at slightly different frequencies (controlled by **DETUNE**) and stereo field positions (controlled by **SPREAD** and **PAN**). Increasing **CHORUS** fades in more and more voices, which also increases CPU overhead.
 * **square**: A bandlimited square wave oscillator with a **PWM** (pulse width modulation) control and a shape-morphing **SPLIT** control. The easiest way to understand these controls is to watch the **oscilloscope** display while turning these two knobs.
 * **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control. Wind also includes the same saturation **SAT** control as sine, which adds harmonic depth to the sound.
 
@@ -82,7 +82,7 @@ The PITCH, FREQ, and OCT controls all have a **pitch tracking button** beneath t
 
 ![Follow pitch](images/belle_freq_follow.png)
 
-This is the simplest mode. The sum PITCH + FREQ + OCT is always the current oscillator frequency. The frequency can change continously, whether or not the GATE is active.
+This is the simplest mode. The sum PITCH + FREQ + OCT is always the current oscillator frequency. The frequency can change continuously, whether or not the GATE is active.
 
 ---
 
@@ -153,7 +153,7 @@ The panel at the bottom middle is the ADSR envelope display, and it is similar t
 * **SUS**: Sustain (0% to 100%)
 * **REL**: Release (1 ms to 10 sec)
 
-Attack, Decday, and Release are 3 time parameters that add up to the bottom horizontal span on the envelope graph. Sustain is a percentage of how high the final decay point is when a GATE is held high for a long time.
+Attack, Decay, and Release are 3 time parameters that add up to the bottom horizontal span on the envelope graph. Sustain is a percentage of how high the final decay point is when a GATE is held high for a long time.
 
 ---
 
@@ -215,7 +215,7 @@ Inside the curved corners of the CHAOS box are 4 buttons.
 On the right side of Belle's panel are some output ports and a few controls.
 
 * **ENV**: Belle provides a polyphonic envelope output. This exposes the internal ADSR envelope as a voltage for other modules to use.
-* **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you cansome other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
+* **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you can control some other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
 * **EOC** (end of cycle): Polyphonic port that outputs a trigger at the end of each envelope cycle. Thus you can send a trigger to make something happen every time a note ends on a given channel. When Belle is in LOOP mode, an end-of-cycle trigger occurs after each loop.
 * **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. To the left of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.
 * **LEVEL**: Controls the output audio level. This can be used as an additional VCA at the output layer, beyond the integrated ADSR envelope. The CV input port is polyphonic, so you can automate per-channel volume control using an external envelope if you want.
