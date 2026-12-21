@@ -134,6 +134,16 @@ When a note is held continuously, either by a high GATE signal or by having the 
 
 ---
 
+Between the GATE and PITCH ports is the small **notes per channel** button.
+
+By default the button is dark, and each polyphonic channel plays one note at a time. When a new note starts on a channel, it takes over the voice that was playing the previous note on that channel, even if that note was still fading out in its release stage.
+
+When you turn the button on (lit green), each channel can play up to 8 overlapping notes. A new note starts in a fresh voice, while earlier notes on the same channel keep sounding until their release finishes. This lets long release times ring out naturally, even when you play with a single-channel GATE cable. If a ninth note starts while 8 are still sounding on that channel, the oldest one is cut off. Overlapping notes use more CPU.
+
+The envelope display, the oscilloscope, and the ENV output always follow the newest note on each channel.
+
+---
+
 ### Panning
 
 The **PAN** control is polyphonic, and allows common or independent control of the left/right position of each note in the stereo field. By default, PAN is 0 and sends equal output to both the left and right channels. Turning PAN to &minus;1 sends all the audio output to the left channel. A value of +1 sends all audio output to the right channel. 
@@ -159,7 +169,11 @@ Attack, Decay, and Release are 3 time parameters that add up to the bottom horiz
 
 ### Detune
 
-The **DETUNE** control adjusts the relative frequency between the left and right sides. By default, there is very slight offset between both sides, creating a subtle stereo effect. If you turn DETUNE to its minimum setting &minus;1, the two sides have equal frequency (but generally have drifted apart in phase). When DETUNE is set to its maximum value +1, the frequencies are very far apart and the resulting sound is highly discordant.
+The **DETUNE** control adjusts the relative frequency between the left and right sides. The knob ranges from 0 to 1. Its default setting of 0.5 offsets the two sides very slightly, creating a subtle stereo effect. At 0, the two sides have equal frequency (but generally have drifted apart in phase). As you turn DETUNE up toward 1, the frequencies spread farther apart and the sound becomes more and more discordant. The effect is gentle in the lower half of the knob's range and grows quickly near the top.
+
+The **saw** model responds more strongly to DETUNE than the other models, because DETUNE spreads its whole chorus of sawtooth voices across a wider range of pitches.
+
+The DETUNE attenuverter and CV input (or chaotic modulation) add to the knob setting, but the final DETUNE value always stays within the range 0 to 1.
 
 ---
 
@@ -203,10 +217,10 @@ There are 3 controls groups inside the CHAOS box.
 
 Inside the curved corners of the CHAOS box are 4 buttons.
 
-* **Randomize Chaotic CV** (upper left corner): Pressing this button instantly randomizes the chaos engine across the expander chain.
+* **Randomize Chaotic CV** (upper left corner): Pressing this button instantly moves the chaos engine to a new random state, changing all the chaotic modulation signals at once. Hover the mouse over the button to see the current random seed. You can undo a randomize with Ctrl+Z (Cmd+Z on Mac).
 * **Mono/Poly** (upper right corner): Toggles all attenuverters that can support polyphonic chaos between polyphonic mode and mono mode. When set to mono, the same chaotic signal will influence all polyphonic channels. When set to poly, however, each channel will receive a different chaotic signal. This is just a shortcut for having to manually toggle the mono/poly toggle button beneath each poly/mono-capable attenuverter.
 * **Display voltages** (lower left corner): Toggles whether colored rings/sectors are shown around attenuverters that are using chaos. The shifting colors are similar to the color coding of voltages elsewhere in VCV Rack. Black = 0V, red = negative, green = positive. This has no effect on Belle's audio output, only the graphical display.
-* **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Empath's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
+* **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Belle's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
 
 ---
 
@@ -217,6 +231,8 @@ On the right side of Belle's panel are some output ports and a few controls.
 * **ENV**: Belle provides a polyphonic envelope output. This exposes the internal ADSR envelope as a voltage for other modules to use.
 * **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you can control some other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
 * **EOC** (end of cycle): Polyphonic port that outputs a trigger at the end of each envelope cycle. Thus you can send a trigger to make something happen every time a note ends on a given channel. When Belle is in LOOP mode, an end-of-cycle trigger occurs after each loop.
-* **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. To the left of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.
+* **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. There is a small knob on each side of the port:
+    * To the **right** of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.
+    * To the **left** of the port is a level knob for the CHAOS output. It ranges from silence up to +18&nbsp;dB, with a default of 0&nbsp;dB. This knob affects only the CHAOS output port. It is separate from the LEVEL control inside the CHAOS box, so you can send strong chaos out to other modules while keeping Belle's internal chaotic modulation subtle, or vice versa. The SPEED and SPREAD controls and the Running button in the CHAOS box do affect the CHAOS output. Also, when the CHAOS box LEVEL knob and its attenuverter are both set to zero, Belle pauses the chaos engine to save CPU, so the CHAOS output stops changing.
 * **LEVEL**: Controls the output audio level. This can be used as an additional VCA at the output layer, beyond the integrated ADSR envelope. The CV input port is polyphonic, so you can automate per-channel volume control using an external envelope if you want.
 * **L** and **R** output audio ports: Belle is designed to provide stereo output, but it can do so either with monophonic L and monophonic R (all the polyphonic channels unity-mixed), or with both output ports polyphonic, preserving the channels as defined by the input ports GATE and PITCH. Press the small button between the ports to toggle mono/poly.
