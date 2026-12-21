@@ -20,7 +20,10 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - `codecheck` runs cppcheck with `--enable=all`. Suppressions are listed in `util/codecheck`.
   - `cmdline/run` builds the standalone engine programs and compares their output with the files in `cmdline/correct/`.
   - `unittest/run` builds `unittest.cpp` and checks the output audio against `unittest/audio_hash.txt`.
-- These tests compile the engine headers with `-D NO_RACK_DEPENDENCY`. They do **not** cover the `src/*_vcv.cpp` module code. Check changes to module code and UI code by hand in Rack.
+- These tests compile the engine headers with `-D NO_RACK_DEPENDENCY`. They do **not** cover the `src/*_vcv.cpp` module code, or Belle's voice engine `src/sapphire_voice.hpp`. Check changes to those by hand in Rack.
+- Manual tests in Rack:
+  - Don often pastes a patch selection as JSON. Each module's `params[].id` and `cables[].inputId`/`outputId` are positions in the `ParamId`/`InputId`/`OutputId` enums of `src/<module>_vcv.cpp`. Map them before reasoning about the patch.
+  - When suggesting a test that expects "no change", also suggest a positive control that proves the signal path works (for example, the same CV with the attenuverter at +100%).
 - CI runs `.github/workflows/sapphire-tests.yml`: `cd util && ./prebuild && ./verify_clean && ./runtests`.
   - `verify_clean` fails if `prebuild` changed any tracked file. Commit regenerated outputs together with their inputs.
 - `.github/workflows/build-plugin.yml` builds the plugin for Windows, Linux and macOS with `-Werror`.
@@ -56,7 +59,32 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 
   Keep those headers free of Rack dependencies, and keep their interfaces and the `_export` symbol names stable.
 - **4ms MetaModule** (Ericxgao/metamodule-sapphire) builds a subset of the `src/*_vcv.cpp` files from an older fork, on hardware with limited CPU. Elastika has a 32 kHz option for it.
-- User documentation for each module lives in `doc/<Module>.md`. Release notes go in `CHANGELOG.md`, which is an HTML table with the newest entry first.
+
+## User documentation
+- Each module's manual is `doc/<Module>.md`, linked from its entry in `README.md`. `plugin.json` holds the one-line description and tags shown in the VCV Library; keep them in step with the docs.
+- Shared features have their own pages; link to them instead of repeating them:
+  - `doc/SapphireAttenuverters.md`: low sensitivity, unipolar mode, Configure for V/OCT (with the list of knobs that offer it).
+  - `doc/NeonBorders.md`, `doc/SapphireChaosModules.md` (including automatic overflow reset), `doc/SapphireExpanderButtons.md`, `doc/VoltageFlipping.md`.
+  - README's "Features shared by Sapphire modules" section links to these.
+- Audience: VCV Rack musicians. Most are highly skilled in STEM fields but are not programmers. Explain what a control does to the sound, its range, its default, and where to find it. Leave out code-level detail.
+- Verify every claim against the code before writing it:
+  - ranges, defaults and units: `configParam`/`configControlGroup` and the engine constants;
+  - exact menu and tooltip text: the `createMenuItem`/`createBoolMenuItem` strings;
+  - where a control is on the panel: `util/make_sapphire_svg.py`;
+  - numeric behavior (output voltage ranges, noise statistics): a scratch program that includes the engine headers with `-D NO_RACK_DEPENDENCY`. Earlier docs had wrong numbers that only a simulation caught (Hiss σ is 1 V; chaos output ranges vary with CHAOS settings and modes).
+- Style:
+  - Write `&nbsp;` between a number and its unit (`20&nbsp;Hz`), and use `&plusmn;` and `&minus;`.
+  - For a context-menu option, say which modules offer it: `**DC reject cutoff** (Echo module only)`.
+  - Echo and Empath chains look like one seamless panel. Describe their controls relative to what the user sees (for example, "the button to the left of the spectrum graph"), not by which expander module holds them.
+  - Keep explanations short; a reader who doesn't know a standard term (such as DC offset) can look it up.
+- After editing docs, check every relative link and `#anchor` (GitHub-style anchors), including links into `../README.md` and the old links in `CHANGELOG.md`. When renaming a doc, use `git mv` and update every link.
+- A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
+
+## Change log
+- `CHANGELOG.md` is an HTML table, newest entry first. It describes only the plugin itself. Never list documentation changes.
+- Write for musicians, not developers. Say what a user would have noticed and what is different now. When a fix changes how existing patches sound, say so, and explain that the old behavior was a bug.
+- Check `git tag --list 'v*'` before editing an entry. A version with a `vX.Y.Z` tag is released and its entry is frozen: add changes to a new entry and bump `plugin.json`. `rcX.Y.Z.N` tags are release candidates; they do not mean the version is unreleased.
+- The plugin version lives only in `plugin.json`. The `version` fields inside preset files (`presets/**/*.vcvm`) record the version that saved them; leave them alone.
 
 ## VCV Rack facts worth remembering
 - Rack replaces NaN and infinite cable voltages with 0 (`Engine_stepFrameCables` / `finitize`). Modules never receive non-finite values from `getVoltage` or `getVoltageSum`, so do not add NaN guards for cable inputs. Values computed internally from params, sample rate and so on can still go wrong.
@@ -72,6 +100,20 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - Polyphonic channel counts must be clamped to `PORT_MAX_CHANNELS` (16) before they are used as array indices.
 - Converting a float to an integer is undefined behavior when the value is out of range, or when it is negative and the target type is unsigned. Round to `int` first and then wrap or clamp, as `Chaops::getMemoryIndex` does.
 
+## Where shared behavior lives
+Many modules share the same user-facing features. Look here first:
+- **Control groups** (knob + attenuverter + CV) in `sapphire_vcvrack.hpp`:
+  - `cvGetControlValue` adds `atten * (cv/5) * (max - min)`; `cvGetVoltPerOctave` adds `atten * cv`. Both clamp to `[min, max]`, so the knob range is also the final range after modulation.
+  - Low sensitivity divides the attenuverter by 10.
+  - Unipolar mode is `adjustVoltage` in `sapphire_attenuverter_context.hpp`: `max(0, cv*sensitivity + adjust)`, where `adjust` is 5 V (not adjustable in the UI).
+  - "Configure for V/OCT" is `SnapVoctAttenuverterKnob` in `sapphire_widget.hpp`; find users with `grep addSnapVoct`.
+- **Built-in chaos** (Belle, Empath) feeds the same CV path as a cable, so attenuverter options apply to it too. A cable in the CV input replaces the chaos for that control.
+- **Output limiter**: `addAgcLevelQuantity` (default 4 V, range 1–10 V; Gravy and Sauce 5–50 V and off by default; Empath 6 V). The slider appears in the panel menu and in the menu of the level knob (`OutputLimiterKnob`, `addSapphire*ControlGroupWithWarningLight`).
+- **Automatic reset**: `isBadOutput` (non-finite or beyond 100 V) and `beginRecovery` (half a second of silence and a red panel flash). Chaos modules reset the attractor in `sapphire_chaos_module.hpp`, with the "Flash panel when overflow reset occurs" option.
+- **Stereo in and out**: `loadStereoInputs` and `writeStereoOutputs`. One mono cable is halved and sent to both sides. The splitter (green button) and polyphonic merge (yellow button) are on Elastika, Galaxy and Gravy.
+- **Panel context menu for every module**: `SapphireWidget::appendContextMenu` in `sapphire_vcv.cpp` (neon borders, DC reject slider, limiter, Insert Tricorder/Chaops). Modules inside an Echo or Empath chain follow the first module's neon setting.
+- **Chaos modules** (Frolic, Glee, Lark, Zoo): `sapphire_chaos_module.hpp` and `chaos.hpp`. Outputs are remapped to about ±5 V (`CHAOS_AMPLITUDE`); Zoo instead uses its own magnitude and translate sliders.
+
 ## New modules
 - Follow the checklist in the developer guide:
   - panel generator, then `src/<name>_vcv.cpp` using `createSapphireModel`;
@@ -79,9 +121,16 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - `doc/<Name>.md`, `README.md` and `CHANGELOG.md`.
 
 ## Releases
-- Bump the version in `plugin.json` and add an entry to `CHANGELOG.md`.
+- Bump the version in `plugin.json` and add an entry to `CHANGELOG.md` (see "Change log" above).
 - `util/publish` runs the pre-push checks and pushes. Then Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
 
 ## Git
 - Work on topic branches. `main` is the main branch.
-- Commit only when the author asks.
+- Commit only when the author asks. "Do not commit" means leave the changes in the working tree for review.
+- Commit summary lines describe the most interesting change, not routine parts such as a version bump.
+- Keep a code fix, its documentation, and its change log entry in separate commits unless asked otherwise.
+
+## Working with Don
+- For larger reviews (such as a documentation audit), report findings first with short IDs, then fix them one item or one small group at a time.
+- Show drafts and diffs before committing. When a fix reveals something outside the request, mention it and ask instead of changing it.
+- After a commit, say what was committed and summarize what remains.
