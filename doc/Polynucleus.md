@@ -30,4 +30,21 @@ It is also more convenient than the right-click option.
 
 ---
 
+### Output limiter
+
+Like Nucleus, Polynucleus includes an output limiter that uses automatic gain control
+to keep its output voltages within a reasonable range.
+By default, the limiter is enabled with a 4V threshold.
+You can adjust the threshold anywhere from 1V to 10V with a slider in the right-click menu,
+which you can find by right-clicking either the panel or the OUT knob.
+Moving the slider all the way to the right turns the limiter off.
+
+When the limiter is actively reducing the output level, the OUT knob glows red
+as a warning that the limiter may be adding distortion.
+You can turn this warning off with the *Limiter warning light* option in the same menus.
+
+See the [Nucleus output limiter](Nucleus.md#output-limiter) section for more details.
+
+---
+
 [Sapphire module list](../README.md)
