@@ -37,9 +37,10 @@ By adjusting a parameter's attenuverter knob, you can adjust the modulation amou
 * **SPEED**: This control adjusts the rate of the chaotic source's movement. It has a CV input port and an attenuverter knob (±5V). (Tip: the chaotic source is also internally routed to the Speed control, so you can make the speed itself vary chaotically).
 * **LEVEL**: This will control the global level of the chaotic source. It has a dedicated CV input and attenuverter (±5V). Usually you can leave LEVEL at its default setting of 0&nbsp;dB, and adjust it a little up or down to globally increase or decrease how much chaotic signals are affecting all the controls whose attenuverter is not set to zero. Setting LEVEL to zero essentially removes chaos from the entire patch.
 
-Three corners in the CHAOS box have buttons:
+Each of the four corners in the CHAOS box has a button:
 * **Randomize Chaotic CV** (upper left corner): Pressing this button instantly randomizes the chaos generator across the expander chain.
 * **Mono/Stereo** (upper right corner): Toggles between mono and stereo modes. When set to mono, the same chaotic signal will influence both the left and right channels. When set to stereo, however, the left and right channels will each get their own unique chaotic source, allowing you to add stereo movement, or process two different signals in the left and right inputs. When the input has more than 2 channels, stereo mode will apply one chaotic signal to every even channel (0, 2, ... 14), and a different signal to every odd channel (1, 3, ... 15). This generalizes stereo operation where channel 0 is left and channel 1 is right.
+* **Display voltages** (lower left corner): Toggles whether colored rings/sectors are shown around attenuverters that are using chaos. The shifting colors are similar to the color coding of voltages elsewhere in VCV Rack. Black = 0V, red = negative, green = positive. This has no effect on Empath's audio output, only the graphical display.
 * **Running** (lower right corner): This button toggles between running or stopping chaotic movement. When the chaos engine is stopped, all the chaotic signals stop changing their voltages. You can use this button as part of your performance. If you don't want to use Empath's internal chaos in a particular patch, **turning off chaos reduces CPU** usage.
 
 **Initialize Entire Chain**: This button in the bottom left corner of the panel resets all settings on Empath, Empath Filter, and Empath Out, returning the whole system to its default state. Useful for starting over or saving time when building a fresh filter setup.
@@ -62,8 +63,9 @@ You can combine both modifiers to add filter expanders that have default setting
 
 With the spectrum graph, you can visually see the effect of the filter you’re using, per expander.
 
-**Graph mode button**: You can change the channels of the graph with the button on the left between Mono, and Polyphonic. When using a stereo signal, Polyphonic mode will show you the left and right separately.
-Vertical Scale: With this control, you can change the scale of the graph lines.
+**Graph mode button**: The small button to the left of the spectrum graph switches every graph in the chain between Mono and Polyphonic. When using a stereo signal, Polyphonic mode will show you the left and right separately.
+
+**Vertical scale knob**: The small knob to the right of the spectrum graph changes the vertical scale of every graph in the chain.
 
 **FREQ**:
 This control sets the center frequency of the filter. It has a dedicated CV input and attenuverter (±5V).

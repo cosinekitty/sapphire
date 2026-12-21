@@ -28,7 +28,7 @@ $$
 \frac{\mathrm{d}z}{\mathrm{d}t} = -z + y^2
 $$
 
-The right sides of these equations are all linear functions
+The right sides of these equations are all functions
 of $x$, $y$, and $z$. The left sides are all rates of change
 of these variables with time.
 

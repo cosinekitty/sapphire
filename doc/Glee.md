@@ -28,7 +28,7 @@ $$
 \frac{\mathrm{d}z}{\mathrm{d}t} = C + A z - \frac{z^3}{3} - (x^2+y^2)(1 + E z) + F z x^3
 $$
 
-The right sides of these equations are all linear functions
+The right sides of these equations are all functions
 of $x$, $y$, and $z$. The left sides are all rates of change
 of these variables with time.
 

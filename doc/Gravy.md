@@ -46,7 +46,7 @@ or 1 polyphonic [stereo splitter cable](#stereo-splitter-option) as input.
 
 To provide mono input, connect your audio cable to the left input L **or** the right input R.
 When only one of the inputs is connected to a cable, Gravy will send half the voltage
-on that cable to both the left and right reverb inputs. The voltage is divided by 2
+on that cable to both the left and right filter inputs. The voltage is divided by 2
 to preserve the same general volume level as mono input would if fed to a single channel.
 
 To provide stereo input, connect one cable to L and one cable to R.
@@ -55,7 +55,9 @@ Polyphonic input cables are summed across channels to provide
 a monophonic input signal for the port they are plugged into.
 This is true for the two audio input ports and all 5 CV input ports.
 
-Gravy's left and right audio output ports are each monophonic.
+By default, Gravy's left and right audio output ports are each monophonic.
+To send stereo through a single cable instead, see
+[Send polyphonic stereo to L output](#send-polyphonic-stereo-to-l-output).
 
 ### Stereo splitter option
 

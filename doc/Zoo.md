@@ -102,8 +102,8 @@ A given combination of velocity formulas will produce its own range of output vo
 
 To fix this, there are 4 helpful sliders in the context menu that you can adjust:
 
-* **Output vector magnitude**: adjusts the overall scaling between the position vector and the voltages that represent them. The scaling factor can range from 0.1 to 10.0.
-* **Output vector translate (x, y, z)**: These 3 sliders add an adjustable shift to the x, y, z values to compensate for any unwanted offset.
+* **Output vector magnitude**: adjusts the overall scaling between the position vector and the voltages that represent them. The scaling factor can range from 0.02 to 5.0, with a default of 1.0.
+* **Output vector translate (x, y, z)**: These 3 sliders add an adjustable shift to the x, y, z values to compensate for any unwanted offset. Each shift can range from &minus;30 to +30, with a default of 0. The shift is added before the magnitude scaling is applied.
 
 ### Programming tips
 
