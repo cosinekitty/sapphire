@@ -1,3 +1,11 @@
+# Sapphire attenuverters
+
+Right-click on a small attenuverter knob in a Sapphire module to find these options:
+
+* [Low sensitivity](#low-sensitivity-attenuverter-knobs)
+* [Unipolar mode](#unipolar-mode)
+* [Configure for V/OCT](#configure-for-voct) (on pitch and speed controls only)
+
 ## Low sensitivity attenuverter knobs
 
 Many Sapphire modules include combinations of a large
@@ -52,3 +60,32 @@ the attenuverters to low-sensitivity mode, or all to normal mode.
 It decides by letting the existing attenuverters "vote" for their
 collective opposite: if more than half of the attenuverters are enabled,
 the menu item will disable them all. Otherwise, all will be enabled.
+
+## Unipolar mode
+
+Right-click any Sapphire attenuverter knob to find the option **Unipolar mode**.
+Normally a bipolar CV swings the control both above and below the large knob's setting.
+In unipolar mode, the attenuverter adds +5V to the incoming CV and never lets it go below 0V,
+so a &plusmn;5V signal acts like a 0V to +10V signal. The modulation then only moves the
+control in one direction from the large knob's setting: up when the attenuverter is positive,
+or down when it is negative.
+A small yellow "u" appears next to the attenuverter when unipolar mode is on.
+
+In modules with built-in chaos, such as Belle and Empath, unipolar mode applies to the
+internal chaotic modulation too.
+
+## Configure for V/OCT
+
+Some attenuverters control pitch or speed, where it is natural to have
+1 volt of CV change the control by one octave. Right-clicking these attenuverters shows
+an extra option, **Configure for V/OCT**. Choosing it sets the attenuverter to the exact
+position needed for 1V/octave tracking, and turns off low sensitivity and unipolar mode
+if they were on. A small cyan "V" appears next to the attenuverter while it is configured this way.
+
+This option is available on:
+
+* Belle: FREQ, OCT, and the CHAOS SPEED control.
+* Empath: each filter's FREQ, and the CHAOS SPEED control.
+* Frolic, Glee, Lark, and Zoo: SPEED.
+* Gravy and Sauce: FREQ.
+* Pop: SPEED.

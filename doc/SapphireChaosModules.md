@@ -22,6 +22,15 @@ If you are comfortable with algebra and vectors, you can enter in your own chaot
 
 [![Zoo](images/zoo.png)](Zoo.md)
 
+## Automatic reset
+
+Chaotic systems can occasionally run away, especially with extreme settings or with custom Zoo formulas.
+If the output vector (X, Y, Z) ever gets farther than 100&nbsp;V from the origin,
+the module restarts its attractor from its starting point and briefly flashes its panel red,
+so you know it happened.
+If you don't want the flash, uncheck **Flash panel when overflow reset occurs**
+in the module's right-click menu.
+
 ## Expanders
 
 All of the Sapphire chaos modules allow using [Chaops](Chaops.md) on the left and [Tricorder](Tricorder.md) on the right. See their documentation pages for more details.

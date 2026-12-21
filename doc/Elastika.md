@@ -95,7 +95,7 @@ whose masses are varied by the MASS slider as described below.
 The following controls have sliders for manual control, along with
 attenuverters and control voltage (CV) inputs for enabling automation.
 
-All attenuverter knobs in Elastika support a [low sensitivity option](LowSensitivityAttenuverterKnobs.md),
+All attenuverter knobs in Elastika support a [low sensitivity option](SapphireAttenuverters.md),
 which is often helpful for making CV control easier to adjust.
 
 * **FRIC**: the friction force that slows down vibration in the simulation.
@@ -265,7 +265,7 @@ This menu item selects the right ball when checked, or the left ball when unchec
 
 ### Toggle sensitivity on all attenuverters
 
-See [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+See [low-sensitivity attenuverters](SapphireAttenuverters.md).
 
 ### Model sample rate
 

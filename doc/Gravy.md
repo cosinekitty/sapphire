@@ -32,7 +32,7 @@ When you right-click on the Gravy panel, you will see the following context menu
 
 ### Toggle sensitivity on all attenuverters
 
-Gravy supports [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+Gravy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
 This option toggles the sensitivity mode on all the attenuverter knobs.
 
 ### Inputs and outputs
@@ -77,6 +77,8 @@ The purpose of this option is to support a stereo input provided by a single
 cable, which can eliminate the need for a dedicated splitter module between
 the signal and Gravy.
 
+You can also turn this option on or off by clicking the small green button between the L and R input ports.
+
 ### Send polyphonic stereo to L output
 
 When checked, this option causes stereo output to go to the L output only.
@@ -85,6 +87,8 @@ output and channel 1 as the right output.
 
 Enabling polyphonic stereo output causes the output port labels to change from "L" and "R"
 to a "2" displayed on the left output port only.
+
+You can also turn this option on or off by clicking the small yellow button between the L and R output ports.
 
 ![Stereo output label](images/poly_stereo_out.png)
 

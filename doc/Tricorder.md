@@ -38,7 +38,7 @@ to be graphed. The result is a 3D [Lissajous curve](https://en.wikipedia.org/wik
 
 ### Controls
 
-Once you have connected Tricorder to a signal source (by attaching either Frolic or Tin to its left side),
+Once you have connected Tricorder to a signal source on its left side,
 it will start graphing the signal. If you hover the mouse pointer over the display area, a group of controls
 will appear:
 
@@ -55,6 +55,13 @@ allow rotating the animation in four different directions.
 You can also click anywhere in the middle of the display, hold down the left mouse button,
 and drag to reorient the display. This stops any automatic rotation that was in progress.
 If you want to restart rotation, click one of the double-chevron buttons.
+
+### Insert Tin and Tout buttons
+
+The small arrow button in Tricorder's upper left corner inserts a [Tin](Tin.md) module on its left,
+and the one in the upper right corner inserts a [Tout](Tout.md) module on its right.
+If that module is already there, the button does nothing.
+See [expander buttons](SapphireExpanderButtons.md) for more about these buttons.
 
 ## Sample videos
 

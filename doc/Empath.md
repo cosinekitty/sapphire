@@ -80,6 +80,7 @@ This controls the stereo placement of the filter’s output. PAN has its own CV 
 
 **LEVEL**:
 Sets the volume of the individual filter. Level also has a CV input and attenuverter (±5V), making it easy to animate dynamically.
+Each filter's LEVEL knob has its own output limiter, which works like the one on the final LEVEL knob described below. It defaults to 6V. Right-click a filter's LEVEL knob to adjust its limiter anywhere from 1V to 10V, turn it off, or turn off its red warning light.
 
 **MUTE and SOLO**:
 These buttons are especially helpful when dialing in or tweaking a specific filter.
@@ -131,6 +132,8 @@ There is a built-in compressor/limiter on the output level to prevent the signal
 **OUT**:
 Stereo output of the entire Empath chain. In Polyphonic mode, only the left output will carry the polyphonic signal.
 
+
+**Add another Empath chain in series**: The arrow button in the upper right corner at the right end of the Empath chain adds a second, separate Empath chain immediately to its right. Sapphire moves any cables from the first chain's outputs to the new chain's outputs, and connects the first chain's outputs to the new chain's inputs, so the audio flows through both chains one after the other. In polyphonic mode it uses one cable; otherwise it uses a stereo pair.
 
 **Context Menu Options**:
 Interpolator: Adjusts audio quality. Higher settings sound better but use more CPU.

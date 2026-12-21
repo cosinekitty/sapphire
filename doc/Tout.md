@@ -15,5 +15,5 @@ They are also available together as a single 3-channel polyphonic (X, Y, Z) sign
 
 You can adjust the amplitude of the output vectors using the LEVEL knob, attenuverter, and CV input.
 
-The LEVEL attenuverter knob supports a [low sensitivity option](LowSensitivityAttenuverterKnobs.md),
+The LEVEL attenuverter knob supports a [low sensitivity option](SapphireAttenuverters.md),
 which is often helpful for making CV control easier to adjust.

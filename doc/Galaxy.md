@@ -26,6 +26,12 @@ and a CV input port a *control group*. Galaxy includes the following control gro
 * **SIZE**: Adjusts the reverb tank sizes. **NOTE**: You might not want to adjust SIZE during a performance, because there is a noticeable zipper noise. People usually experimentally determine a size for their performance and leave it there. (Don says: *Yes, I have tried to fix the zipper noise, and no, I haven't figured out how yet. Sigh.*)
 * **MIX**: Galaxy's outputs result from a linear mix of the reverberator's output and the original input. The MIX knob adjusts what fraction of the output is from the reverb tanks. If you set MIX to 0, the output is the same as the input (delayed by one sample). If you set MIX to 1, the output is entirely derived from the reverb tanks. Lower values work well for adding ambience to a foreground voice or percussion. Higher values work well for creating synth pads or choir effects.
 
+### CLR (clear)
+
+The CLR button empties Galaxy's reverb tanks, cutting off any reverb tail that is still ringing.
+Galaxy fades the sound out and back in over a few milliseconds so that clearing does not cause a click.
+You can also clear the reverb from your patch by sending a trigger to the CLR input port next to the button.
+
 ### Inputs and outputs
 
 Galaxy has two audio input ports at the top of the panel, L and R.
@@ -57,7 +63,7 @@ The right-click context menu for Galaxy looks like this:
 
 ### Toggle sensitivity on all attenuverters
 
-Galaxy supports [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+Galaxy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
 This option toggles the sensitivity mode on all the attenuverter knobs.
 
 ### Stereo splitter option
@@ -74,6 +80,8 @@ The purpose of this option is to support a stereo input provided by a single
 cable, which can eliminate the need for a dedicated splitter module between
 the signal and Galaxy.
 
+You can also turn this option on or off by clicking the small green button between the L and R input ports.
+
 ### Send polyphonic stereo to L output
 
 When checked, this option causes stereo output to go to the L output only.
@@ -82,5 +90,7 @@ output and channel 1 as the right output.
 
 Enabling polyphonic stereo output causes the output port labels to change from "L" and "R"
 to a "2" displayed on the left output port only.
+
+You can also turn this option on or off by clicking the small yellow button between the L and R output ports.
 
 ![Stereo output label](images/poly_stereo_out.png)

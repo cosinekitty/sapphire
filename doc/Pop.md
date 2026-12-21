@@ -6,31 +6,27 @@ Sapphire Pop is a polyphonic trigger/gate generator that can simulate the statis
 behavior of radioactive decay, or generate completely regular pulses,
 or anywhere on a spectrum between these extremes.
 
+## Panel buttons
+
+Pop has three small buttons next to its SYNC and PULSE ports:
+
+* **Sync** (green button to the right of the SYNC input): Click it to sync all output channels, just like a trigger on the [SYNC input](#sync-trigger-input). This lets you sync by hand without adding a separate button module to your patch. The same action is available as **Sync polyphonic channels** in the right-click menu.
+* **Pulse mode** (yellow button to the left of the PULSE output): Switches the [PULSE output](#pulse-output) between triggers and gates. By default Pop outputs triggers. Hover the mouse over the button to see the current mode. You can also choose the mode with **Output pulse mode** in the right-click menu.
+* **Wait for sync** (red button to the right of the PULSE output): While this button is lit, Pop stops producing pulses and waits. The next sync, from the SYNC input, the Sync button, or the context menu, turns the button off and starts all channels together from the same moment.
+
 ## Context menu
 
 When you right-click on Pop's panel, the following context menu appears:
 
 ![Pop context menu](images/pop_menu.png)
 
-It allows you to perform the following actions:
+Besides the Sync and Pulse mode actions described in [Panel buttons](#panel-buttons), it includes these options:
 
-## Sync polyphonic channels
-
-This is a manually operated counterpart to the [SYNC trigger input](#sync-trigger-input).
-Each time you select this menu action, Pop syncs the output channels the same way the trigger input does.
-This menu action is provided to save space in your patch when you want to manually sync,
-so that you don't have to add an external button module.
-
-## Output pulse mode
-
-You can select whether the [PULSE output port](#pulse-output) should produce triggers or gates.
-By default Pop outputs triggers.
-
-## Send triggers on every reset
+## Send trigger on every reset
 
 By default, Pop does not send an initial trigger when reset.
 Instead, it waits a random amount of time to trigger.
-Enabling "Send triggers on every reset" causes an initial trigger
+Enabling "Send trigger on every reset" causes an initial trigger
 every time a trigger is received on the SYNC input port.
 
 ## Output channel count
@@ -82,13 +78,13 @@ The final channel in the cable "normals forward" to all remaining pulse channels
 Therefore, the monophonic case isn't actually special: the single supplied channel
 normals forward to all 1..16 pulse engines.
 
-You can also manually sync using the [Sync polyphonic channels](#sync-polyphonic-channels)
-action in the right-click context menu.
+You can also manually sync using the [Sync button](#panel-buttons)
+or the **Sync polyphonic channels** action in the right-click context menu.
 
 ## PULSE output
 
 PULSE is a polyphonic output port. You can select from the available output modes
-in the [context menu](#context-menu):
+with the [Pulse mode button](#panel-buttons) or the [context menu](#context-menu):
 
 * **Triggers**: Most of the time, each channel voltage is zero.
 When a pulse occurs on channel, the voltage immediately jumps to 10&nbsp;V and stays

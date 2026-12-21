@@ -48,7 +48,7 @@ and a CV input port a *control group*. Nucleus includes the following control gr
 * **IN**: Adjusts the strength of the vector input A. This is a drive setting. If the IN knob is turned all the way down, the input has no effect.
 * **OUT**: Adjusts the level of the output vectors B, C, D, E. This control works in cooperation with the [output limiter](#output-limiter).
 
-All attenuverter knobs in Nucleus support a [low sensitivity option](LowSensitivityAttenuverterKnobs.md),
+All attenuverter knobs in Nucleus support a [low sensitivity option](SapphireAttenuverters.md),
 which is often helpful for making CV control easier to adjust.
 
 
@@ -201,9 +201,14 @@ will toggle whether the warning light turns on
 when the limiter is active. The warning light option
 defaults to being enabled.
 
+### Reset simulation
+
+This menu action puts the particles back in their quiet starting positions.
+It can be handy when the simulation has become unstable. It does not change any knob settings.
+
 ### Toggle sensitivity on all attenuverters
 
-See [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+See [low-sensitivity attenuverters](SapphireAttenuverters.md).
 
 ### Graphing output using Tricorder
 If you place a [Tricorder](Tricorder.md) module immediately to the right of a Nucleus module,

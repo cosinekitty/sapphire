@@ -48,7 +48,7 @@ When you right-click on the Sauce panel, you will see the following context menu
 
 ### Toggle sensitivity on all attenuverters
 
-Sauce supports [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+Sauce supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
 This option toggles the sensitivity mode on all the attenuverter knobs.
 
 ### Output limiter

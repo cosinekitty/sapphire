@@ -12,6 +12,14 @@ No talking, just patching and listening.
 
 [![Video gallery](https://img.youtube.com/vi/iNxV1i8zwNY/0.jpg)](doc/VideoGallery.md)
 
+## Features shared by Sapphire modules
+
+* **[Neon borders](doc/NeonBorders.md)**: Make any Sapphire module's border glow, so it stands out
+  when you turn down the room brightness.
+* **[Attenuverter options](doc/SapphireAttenuverters.md)**: Right-click a small attenuverter knob for
+  low sensitivity, unipolar mode, and V/OCT configuration.
+* **Expander buttons**: Many modules have [buttons for adding expanders](doc/SapphireExpanderButtons.md).
+
 ---
 
 ## Belle

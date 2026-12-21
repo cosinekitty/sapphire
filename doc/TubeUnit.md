@@ -67,7 +67,7 @@ Tube Unit's panel includes 8 *control groups*, each consisting of a large manual
 control knob, a small attenuverter knob, and a control voltage (CV) port. A pentagon
 with a colored background delimits each control group.
 
-All attenuverter knobs in Tube Unit support a [low sensitivity option](LowSensitivityAttenuverterKnobs.md),
+All attenuverter knobs in Tube Unit support a [low sensitivity option](SapphireAttenuverters.md),
 which is often helpful for making CV control easier to adjust.
 
 * **AIRFLOW**: Controls the rate at which air is forced into the spheroid chamber.
@@ -226,4 +226,4 @@ other input ports in Tube Unit.
 
 ### Low-sensitivity attenuverters
 
-Tube Unit supports [low-sensitivity attenuverters](LowSensitivityAttenuverterKnobs.md).
+Tube Unit supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
