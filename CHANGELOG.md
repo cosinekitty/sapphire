@@ -14,6 +14,7 @@
     <td align="left">
         <ul>
             <li>Added new module <a href="doc/Belle.md">Belle</a>.</li>
+            <li>Belle: the DETUNE control now stays within its range of 0 to 1 after adding attenuverter, CV, and chaotic modulation. Before this fix, modulation could push DETUNE below 0, down to &minus;1, which detuned the sound again with the left and right sides swapped.</li>
             <li>Miscellaneous CPU performance improvements across the Sapphire plugin.</li>
         </ul>
     </td>

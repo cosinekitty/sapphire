@@ -17,6 +17,11 @@ namespace Sapphire
 
         constexpr int OctaveRange = 4;            // +/- octave range around default frequency
 
+        // The DETUNE knob range is also the final clamped range after adding attenuverter*CV.
+        constexpr float DetuneMin = 0;
+        constexpr float DetuneMax = 1;
+        constexpr float DetuneDefault = 0.5;
+
         constexpr unsigned nBatchSize = PORT_MAX_CHANNELS;
         using fountain_t = ChaosFountain<nBatchSize>;
         using rand_t = fountain_t::random_t;
@@ -594,7 +599,7 @@ namespace Sapphire
                 configControlGroup("Release", RELEASE_PARAM, RELEASE_ATTEN, RELEASE_CV_INPUT, -1, +1, 0, " ms", 100, 100);
                 configControlGroup("Output level", LEVEL_PARAM, LEVEL_ATTEN, LEVEL_CV_INPUT, 0, 2, 1, " dB", -10, 20*3);
 
-                configControlGroup("", MOD_PARAM_0 + 0, MOD_ATTEN_0 + 0, MOD_CV_INPUT_0 + 0,  0, +1,  0.5);     // ADSR: detune
+                configControlGroup("", MOD_PARAM_0 + 0, MOD_ATTEN_0 + 0, MOD_CV_INPUT_0 + 0, DetuneMin, DetuneMax, DetuneDefault);     // ADSR: detune
                 configControlGroup("", MOD_PARAM_0 + 1, MOD_ATTEN_0 + 1, MOD_CV_INPUT_0 + 1, -1, +1,  0  );
                 configControlGroup("", MOD_PARAM_0 + 2, MOD_ATTEN_0 + 2, MOD_CV_INPUT_0 + 2, -1, +1,  0  );
                 configControlGroup("", MOD_PARAM_0 + 3, MOD_ATTEN_0 + 3, MOD_CV_INPUT_0 + 3, -1, +1, +1  );     // ADSR: lowpass filter cutoff freq
@@ -1208,7 +1213,7 @@ namespace Sapphire
                     context.decay   = cvGetVoltPerOctave(DECAY_PARAM,   DECAY_ATTEN,   decayVoltage,   -1, +1);
                     context.sustain = cvGetVoltPerOctave(SUSTAIN_PARAM, SUSTAIN_ATTEN, sustainVoltage,  0, +1);
                     context.release = cvGetVoltPerOctave(RELEASE_PARAM, RELEASE_ATTEN, releaseVoltage, -1, +1);
-                    context.mod[0]  = cvGetVoltPerOctave(MOD_PARAM_0, MOD_ATTEN_0, modVoltage[0], -1, +1);
+                    context.mod[0]  = cvGetVoltPerOctave(MOD_PARAM_0, MOD_ATTEN_0, modVoltage[0], DetuneMin, DetuneMax);
                     context.mod[1]  = cvGetVoltPerOctave(MOD_PARAM_1, MOD_ATTEN_1, modVoltage[1], -1, +1);
                     context.mod[2]  = cvGetVoltPerOctave(MOD_PARAM_2, MOD_ATTEN_2, modVoltage[2], -1, +1);
                     context.mod[3]  = cvGetVoltPerOctave(MOD_PARAM_3, MOD_ATTEN_3, modVoltage[3], -1, +1);

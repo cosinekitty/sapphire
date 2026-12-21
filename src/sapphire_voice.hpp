@@ -568,17 +568,15 @@ namespace Sapphire
             }
 
             // Calculate detune.
-            const float detune = context.mod[0];    // knob range = [-1, +1].
+            const float detune = context.mod[0];    // range = [0, 1]: the caller clamps knob + attenuverter*CV.
 
             std::array<MonoSideInfo, MonoVoiceCount> sideArray;
             static_assert(MonoVoiceCount >= 2);     // otherwise we can't have stereo detuning
 
             // Calculate a spectrum of detuning factors to smear out the pitch frequency.
             const float tuneShift = 0.014 * detuneWeight * FourthPower(detune);
-            float loFactor = 1 + tuneShift;
-            float hiFactor = 1 - tuneShift;
-            if (detune < 0)
-                std::swap(loFactor, hiFactor);
+            const float loFactor = 1 + tuneShift;
+            const float hiFactor = 1 - tuneShift;
 
             for (unsigned k = 0; k < MonoVoiceCount; ++k)
             {
