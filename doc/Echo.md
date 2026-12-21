@@ -24,6 +24,8 @@ In **Parallel** mode, all taps receive the signal independently and play back at
 
 You can switch between Serial and Parallel mode, but this only becomes relevant when you have **more than one tap** in your chain. Serial mode and Parallel are the same thing when there is a single tap.
 
+To switch modes, click the letter **S** (Serial) or **P** (Parallel) near the top of the Echo panel, next to the tap number. You can also use the **Signal routing** option in Echo's right-click menu. The letter appears only when at least one Echo Tap is attached to Echo. The default is Serial.
+
 ---
 
 ### Echo (Main Module)
@@ -83,13 +85,15 @@ See [Polyphonic Operation](#polyphonic-operation) for more technical details.
 This group controls the level of the audio going into Echo from the input ports. Defaults to 0&nbsp;dB, which leaves the input level unchanged. The gain can be anywhere from silence to a factor of 8 (about +18&nbsp;dB).
 
 #### Initialize Entire Chain
-This button resets all settings on Echo, Echo Tap, and Echo Out, returning the whole system to its default state. Useful for starting over or saving time when building a fresh delay patch.
+This button resets all settings on Echo, Echo Tap, and Echo Out, returning the whole system to its default state. Useful for starting over or saving time when building a fresh delay patch. The same action is available as **Initialize Echo expander chain** in Echo's right-click menu. Either way, you can undo it with Ctrl+Z (Cmd+Z on Mac).
 
 ---
 
 ### Echo Tap (Expander Module)
 Echo Tap is where you add and control individual delay taps. Each tap is identical in terms of features, and you can add as many as you want by clicking the small arrow in the upper right corner of the module.
 New taps are cloned from the one you used to add them, copying its settings for consistency. When you add a tap, any modules to the right (including Echo Out) will automatically shift over to make space.
+
+Hold **Shift** while clicking the arrow to give the new tap default settings instead of copying them. Hold **Ctrl** (Cmd on Mac) while clicking to add the new tap with its LEVEL all the way down, so it stays silent until you turn it up. You can hold both keys together to get default settings with the LEVEL all the way down.
 
 
 #### REV / FLP (Reverse and Flip)
@@ -220,6 +224,7 @@ Many features can be accessed by **right-clicking** on the Echo, Echo Tap, or Ec
 * **Polyphonic envelope output** (Echo and Echo Tap): Toggles between monophonic and polyphonic modes for the envelope follower on the current tap.
 * **Toggle polyphonic/mono on all envelope followers** (Echo module only): Changes the envelope output mode globally across all taps.
 * **Interpolator** (Echo module only): Adjusts audio quality for the whole chain. Higher settings sound better but use more CPU.
+* **Tape speed slew rate** (Echo module only): When a tap's delay time changes, Echo glides to the new time instead of jumping, like the motor of a tape machine speeding up or slowing down. The glide briefly bends the pitch of the echoes. This slider sets how fast the glide happens: lower values glide more slowly, and higher values respond more quickly. The default is the middle of the range.
 
 ---
 
