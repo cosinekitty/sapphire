@@ -5,13 +5,16 @@
 Tricorder is a 3D oscilloscope designed for displaying
 animations of a triplet of low-frequency voltages.
 
-Tricorder was designed specifically as an expander module
-for [Frolic](Frolic.md) and [Glee](Glee.md), but it also allows graphing
-any three input voltages you want, using [Tin](Tin.md)
-instead of Frolic to the left of Tricorder.
-[Nucleus](Nucleus.md) and [Polynucleus](Polynucleus.md) also
-allow the user to select any of the 4 output particles to
-be graphed by Tricorder.
+Tricorder is an expander module: place it immediately to the right of a
+module that sends 3D vectors, and it will graph them. The following Sapphire
+modules can send vectors to Tricorder:
+
+* The [chaos modules](SapphireChaosModules.md) [Frolic](Frolic.md), [Glee](Glee.md), [Lark](Lark.md), and [Zoo](Zoo.md).
+* [Nucleus](Nucleus.md) and [Polynucleus](Polynucleus.md), which let you select any of the 4 output particles to be graphed.
+* [Elastika](Elastika.md), which sends the position of its left or right output ball.
+* [Pivot](Pivot.md), [Rotini](Rotini.md), and [Split/Add/Merge](SplitAddMerge.md), which send their output vectors.
+* [Tin](Tin.md), which lets you graph any three input voltages you want.
+* [Tout](Tout.md), which passes along the vector it receives from its left.
 
 Tricorder sends any vector it receives from the left to the module on its right.
 Thus you can form chains of vector streams through multiple compatible

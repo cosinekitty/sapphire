@@ -39,8 +39,8 @@ with the context menu.
 
 ## Toggle all knobs
 
-In Elastika, Nucleus, and Polynucleus, in addition to toggling the
-attenuverter knobs one at a time, you can right-click on the module
+In Echo, Echo Tap, Elastika, Env, Galaxy, Gravy, Nucleus, Polynucleus, Sauce, and Tube Unit,
+in addition to toggling the attenuverter knobs one at a time, you can right-click on the module
 itself to find an option titled "Toggle sensitivity on all attenuverters".
 
 For example, you can see it in the context menu for Elastika:

@@ -8,6 +8,7 @@ of the voltage on the X, Y, and/or Z output ports:
 * [Lark](Lark.md)
 * [Pivot](Pivot.md)
 * [Rotini](Rotini.md)
+* [Zoo](Zoo.md)
 
 All of these modules have XYZP output ports, where the XYZ ports are monophonic
 and the P port has 3 channels.
@@ -20,6 +21,8 @@ to toggle an option labeled "Flip voltage polarity".
 When you right-click on any X, Y, Z output port and enable
 voltage flipping, the voltage coming out of that port will be inverted.
 For example, if X was sending +5.3V, it would now immediately become -5.3V.
+A small minus sign appears just to the left of each flipped port,
+so you can see at a glance which outputs are inverted.
 
 Toggled voltage values are reflected in the polyphonic output port P.
 In the example above, if P = [+5.3, -1.7, +0.2], after toggling the X polarity,

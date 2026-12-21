@@ -217,7 +217,7 @@ This means the limiter never makes the output louder
 than it would be if the limiter were disabled.
 
 By default, the limiter is enabled and is configured for a 4V threshold.
-Using Elastika's right-click context menu, you can slide
+Using Elastika's right-click context menu, or by right-clicking the LEVEL knob, you can slide
 the limiter threshold left or right anywhere from 1V to 10V.
 
 If you move the slider all the way to the right, it will
@@ -328,10 +328,13 @@ can cycle Elastika completely on and off is 200 Hz.
 
 ### Treatment of polyphonic inputs
 
-The left and right audio outputs of Elastika are each monophonic,
+Elastika is not polyphonic. By default, its left and right audio outputs are each monophonic,
 although taken together, they create a stereo signal.
 
-Elastika is not polyphonic, but all of its inputs &mdash; audio and CV &mdash;
+If you connect a cable to only one of the two audio inputs, Elastika treats it as a mono input:
+it sends half of that voltage to both the left and right inputs.
+
+Unless the stereo splitter described below is enabled, all of Elastika's inputs &mdash; audio and CV &mdash;
 add up the voltages from the channels to produce a single input voltage.
 For example, you can connect a polyphonic audio signal to the left audio input,
 and the sum of voltages will be used as the left channel input.
@@ -344,6 +347,21 @@ Even the power gate input adds voltages this way, and thus can be used as a simp
 boolean logic gate. For example, two unipolar gates (each 0V or +10V) can be combined
 in a polyphonic cable to act as an OR gate. Either gate turning on will turn on Elastika.
 Or you can use bipolar gates (each -5V or +5V) to serve as an AND gate.
+
+### Stereo through a single cable
+
+Elastika can receive and send stereo audio through one 2-channel polyphonic cable.
+You can turn each option on or off from the right-click menu, or by clicking the
+small button between the L and R ports.
+
+* **Enable input stereo splitter** (green button between the input ports):
+  when a cable with 2 or more channels is connected to either audio input, and the other
+  input is left unconnected, its first channel is used as the left input and its second channel
+  as the right input. Any remaining channels are ignored.
+  The input labels change to a single "2" on the connected port to confirm this.
+* **Send polyphonic stereo to L output** (yellow button between the output ports):
+  the L output port sends a 2-channel polyphonic signal, with the left channel first
+  and the right channel second. The output labels change to a single "2" on the L port.
 
 ---
 

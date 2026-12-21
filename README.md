@@ -161,23 +161,12 @@ The output can be used for control voltages or audio signals.
 
 ---
 
-## Sauce
-
-A polyphonic filter with CV-controllable frequency, resonance, mix, and gain.
-Provides simultaneous lowpass, bandpass, and highpass outputs.
-This is the polyphonic version of the [Gravy](doc/Gravy.md) stereo filter.
-
-<a href="doc/Sauce.md">Sapphire Sauce documentation</a>
-
-<a href="doc/Sauce.md"><img src="doc/images/sauce.png"/></a>
-
----
-
 ## Pivot
 
 Twists an input 3D vector by a CV-adjustable angle.
-Pivot is useful in combination with [Frolic](doc/Frolic.md),
-[Glee](doc/Glee.md), and [Rotini](doc/Rotini.md)
+Pivot is useful in combination with the [chaos modules](doc/SapphireChaosModules.md)
+[Frolic](doc/Frolic.md), [Glee](doc/Glee.md), [Lark](doc/Lark.md), [Zoo](doc/Zoo.md),
+and with [Rotini](doc/Rotini.md)
 to create novel chaotic control signals for modulating generative movement in your patches.
 
 <a href="doc/Pivot.md">Sapphire Pivot documentation</a>
@@ -211,12 +200,25 @@ or anywhere in between.
 
 ## Rotini
 
-A utility module for combining Frolic/Glee into more complex chaotic 3D vector signals.
+A utility module for combining the outputs of [chaos modules](doc/SapphireChaosModules.md)
+like Frolic, Glee, Lark, and Zoo into more complex chaotic 3D vector signals.
 Calculates the cross product of two input vectors.
 
 <a href="doc/Rotini.md">Sapphire Rotini documentation</a>
 
 <a href="doc/Rotini.md"><img src="doc/images/rotini.png" /></a>
+
+---
+
+## Sauce
+
+A polyphonic filter with CV-controllable frequency, resonance, mix, and gain.
+Provides simultaneous lowpass, bandpass, highpass, and notch outputs.
+This is the polyphonic version of the [Gravy](doc/Gravy.md) stereo filter.
+
+<a href="doc/Sauce.md">Sapphire Sauce documentation</a>
+
+<a href="doc/Sauce.md"><img src="doc/images/sauce.png"/></a>
 
 ---
 

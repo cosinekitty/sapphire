@@ -26,7 +26,7 @@
     {
       "slug": "Chaops",
       "name": "Chaops",
-      "description": "Left-expander to add extra controls to chaos modules Frolic, Glee, Lark.",
+      "description": "Left-expander to add extra controls to chaos modules Frolic, Glee, Lark, Zoo.",
       "manualUrl": "https://github.com/cosinekitty/sapphire/blob/main/doc/Chaops.md",
       "tags": [
         "Expander"
@@ -95,7 +95,7 @@
       "description": "Expander that adds another filter in a chain of Empath modules.",
       "manualUrl": "https://github.com/cosinekitty/sapphire/blob/main/doc/Empath.md",
       "tags": [
-        "Delay",
+        "Filter",
         "Polyphonic",
         "Expander"
       ]
@@ -107,7 +107,7 @@
       "description": "The final expander to get output from a chain of Empath filter modules.",
       "manualUrl": "https://github.com/cosinekitty/sapphire/blob/main/doc/Empath.md",
       "tags": [
-        "Delay",
+        "Filter",
         "Polyphonic",
         "Expander"
       ]
@@ -253,7 +253,7 @@
     {
       "slug": "Sauce",
       "name": "Sauce",
-      "description": "Polyphonic low/high/band-pass filter with resonance control.",
+      "description": "Polyphonic low/high/band-pass and notch filter with resonance control.",
       "manualUrl": "https://github.com/cosinekitty/sapphire/blob/main/doc/Sauce.md",
       "tags": [
         "Filter",
@@ -292,7 +292,7 @@
     {
       "slug": "Tricorder",
       "name": "Tricorder",
-      "description": "3D plotter expander module for Frolic and Tin.",
+      "description": "3D plotter expander module for chaos modules, Tin, and other vector sources.",
       "manualUrl": "https://github.com/cosinekitty/sapphire/blob/main/doc/Tricorder.md",
       "tags": [
         "Expander",

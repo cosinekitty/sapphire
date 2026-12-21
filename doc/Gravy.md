@@ -97,6 +97,7 @@ if you use high resonance settings. It can be helpful to keep the output under
 control. To meet this need, Gravy includes a built-in output limiter option.
 
 In the context menu, the output limiter appears as a horizontal slider.
+You can find it by right-clicking either the panel or the GAIN knob.
 By default, the limiter is turned OFF. If you start to pull this horizontal
 slider to the left using your mouse, the limiter turns on. You can adjust the
 output limiter to any value from 5&nbsp;V to 50&nbsp;V. You can turn the limiter
