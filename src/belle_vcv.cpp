@@ -1250,18 +1250,15 @@ namespace Sapphire
                     // If the active channel has gone quiet, search for any other
                     // channel that is still making sound.
                     // Pick the "loudest", based on the envelope.
-                    unsigned lc = -1;
-                    for (unsigned c = 0; c < result.env.nchannels; ++c)
-                        if (lc >= result.env.nchannels || result.env.poly[c] > result.env.poly[lc])
+                    unsigned lc = 0;
+                    for (unsigned c = 1; c < result.env.nchannels; ++c)
+                        if (result.env.poly[c] > result.env.poly[lc])
                             lc = c;
 
-                    if (lc < result.env.nchannels)
-                    {
-                        recentAudio.activeChannel = lc;
-                        const float freq = polyEngine.currentNoteForChannel(lc).context.getFrequency();
-                        if (std::isfinite(freq) && freq > 10 && freq < args.sampleRate/2)
-                            recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / freq);
-                    }
+                    recentAudio.activeChannel = lc;
+                    const float freq = polyEngine.currentNoteForChannel(lc).context.getFrequency();
+                    if (std::isfinite(freq) && freq > 10 && freq < args.sampleRate/2)
+                        recentAudio.wavelengthSamples = static_cast<int>(args.sampleRate / freq);
                 }
 
                 if (recentAudio.activeChannel < nPolyChannels)
