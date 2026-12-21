@@ -16,10 +16,10 @@ Gravy provides control over the following parameters:
 * **FREQ**: the filter's corner frequency. The default setting is 0, which corresponds to the note C5 = 523.251&nbsp;Hz. Each unit on the FREQ dial represents an octave. The dial spans &pm;5 octaves around the note C5. To use the FREQ CV input as a V/OCT control, set the attenuverter all the way clockwise to +100%.
 * **RES**: the filter's resonance, on a scale from 0 (the default) to 1. Higher resonance causes the filter to concentrate the passband closer in to the corner frequency. Toward the upper end of the resonance scale, you can even get sustained oscillations, also known as "ringing".
 * **MIX**: A value from 0 to 1 that controls how much of the original, unfiltered stereo signal is included in the output. The default MIX value is 1, which means that the output represents 100% filtered audio. As the value is decreased toward 0, more of the original audio is included in the output. At zero, the output is identical to the input (except for a one-sample delay inherent to all VCV Rack modules).
-* **GAIN**: Allows you to make the output louder or quieter, as a convenience. Consider it a built-in VCA.
+* **GAIN**: Allows you to make the output louder or quieter, as a convenience. Consider it a built-in VCA. The knob ranges from silence (fully counterclockwise) to +18&nbsp;dB, or 8 times louder (fully clockwise). The default center position leaves the level unchanged.
 * **MODE**: Gravy can operate in three modes, selected by clicking the MODE switch:
     * Lowpass: left switch position. Lower frequencies pass through the filter but higher frequencies are suppressed.
-    * Bandpass: middle switch position. Frequencies near the corner frequency are passed, but higher and lower frequencies are suppressed.
+    * Bandpass (the default): middle switch position. Frequencies near the corner frequency are passed, but higher and lower frequencies are suppressed.
     * Highpass: right switch position. Frequencies above the corner frequency are passed, but lower frequencies are suppressed.
 
 Each of the controls except for MODE include a CV input port, a smaller attenuverter knob, and a larger manual control knob.
@@ -85,6 +85,10 @@ Enabling polyphonic stereo output causes the output port labels to change from "
 to a "2" displayed on the left output port only.
 
 ![Stereo output label](images/poly_stereo_out.png)
+
+### Automatic reset
+
+High resonance settings can sometimes make the filter's output grow out of control. If the output ever goes beyond &plusmn;100&nbsp;V, Gravy resets its filter, silences its output for half a second, and flashes its panel red. Then it resumes filtering normally.
 
 ### Output limiter
 
