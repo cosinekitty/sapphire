@@ -9,12 +9,30 @@
 </tr>
 
 <tr valign="top">
+    <td align="center">21 Dec 2026</td>
+    <td align="center">2.6.009</td>
+    <td align="left">
+        <ul>
+            <li>Fixed a bug in Belle: modulation could push the DETUNE control outside its intended range. The DETUNE knob ranges from 0 to 1, but in version 2.6.008 the attenuverter, CV input, or chaotic modulation could push the final DETUNE value below 0, down to &minus;1. Instead of reducing the detune, negative values detuned the sound again with the left and right sides swapped. Now the final DETUNE value always stays between 0 and 1. Patches that drive DETUNE with modulation may sound different: wherever the modulated value used to go below 0, there is now no detune at all.</li>
+            <li>Fixed several rare problems that could crash VCV Rack or cause glitches in version 2.6.008 and earlier:
+                <ul>
+                    <li>Echo: changing VCV Rack's engine sample rate to a lower value while Echo was in the patch could crash VCV Rack.</li>
+                    <li>Empath: deleting an Empath Filter module could occasionally crash VCV Rack.</li>
+                    <li>Empath: at engine sample rates of 88.2&nbsp;kHz or higher, a filter in comb mode tuned to a very low frequency could crash VCV Rack.</li>
+                    <li>Zoo: editing a formula while the patch was running could occasionally crash VCV Rack or cause a brief burst of incorrect output voltages.</li>
+                    <li>Chaops: a negative voltage on the MEMORY CV input could select the wrong memory cell on some computers. Negative voltages now wrap around to the highest memory addresses, as described in the <a href="doc/Chaops.md">Chaops documentation</a>.</li>
+                </ul>
+            </li>
+        </ul>
+    </td>
+</tr>
+
+<tr valign="top">
     <td align="center">20 Dec 2026</td>
     <td align="center">2.6.008</td>
     <td align="left">
         <ul>
             <li>Added new module <a href="doc/Belle.md">Belle</a>.</li>
-            <li>Belle: the DETUNE control now stays within its range of 0 to 1 after adding attenuverter, CV, and chaotic modulation. Before this fix, modulation could push DETUNE below 0, down to &minus;1, which detuned the sound again with the left and right sides swapped.</li>
             <li>Miscellaneous CPU performance improvements across the Sapphire plugin.</li>
         </ul>
     </td>
