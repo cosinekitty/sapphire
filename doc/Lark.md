@@ -50,6 +50,8 @@ The outputs are available in two different forms, for convenience:
    These ports support [voltage flipping](VoltageFlipping.md).
 2. A polyphonic port P that represents the vector (X, Y, Z) using 3 channels.
 
+Each output wanders smoothly within about &plusmn;5&nbsp;V, a range that suits most VCV Rack inputs. The CHAOS knob and its mode change the range: it can be as narrow as about &plusmn;3.5&nbsp;V or as wide as about &plusmn;7&nbsp;V.
+
 ### Knobs
 
 **SPEED**: This knob allows varying how fast the simulation runs.
