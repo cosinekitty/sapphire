@@ -4,8 +4,19 @@
 #   Make sure everything builds and unit tests pass
 #   before pushing to the GitHub repo.
 #
+
+RunPython()
+{
+    mypy --strict $1 || exit 1
+    PYTHON_COLORS=0 python3 $* || exit 1
+    return 0
+}
+
 ./verify_clean || exit 1
 ./prebuild || exit 1
+
+# Check every relative link and #anchor in the Markdown documentation.
+RunPython checklinks.py
 
 if [[ "$1" != "skipjson" ]]; then
     RETRY_SECONDS=5
