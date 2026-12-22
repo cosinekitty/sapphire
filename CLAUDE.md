@@ -16,7 +16,8 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - `SAPPHIRE_ASAN=1` adds `-fsanitize=address` to the plugin build.
 
 ## Testing
-- Run `cd util && ./runtests` after making changes. It does three things:
+- Run `cd util && ./runtests` after making changes. It does four things:
+  - `checklinks.py` checks every relative link and `#anchor` in the Markdown files tracked by git.
   - `codecheck` runs cppcheck with `--enable=all`. Suppressions are listed in `util/codecheck`.
   - `cmdline/run` builds the standalone engine programs and compares their output with the files in `cmdline/correct/`.
   - `unittest/run` builds `unittest.cpp` and checks the output audio against `unittest/audio_hash.txt`.
@@ -26,8 +27,23 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - When suggesting a test that expects "no change", also suggest a positive control that proves the signal path works (for example, the same CV with the attenuverter at +100%).
 - CI runs `.github/workflows/sapphire-tests.yml`: `cd util && ./prebuild && ./verify_clean && ./runtests`.
   - `verify_clean` fails if `prebuild` changed any tracked file. Commit regenerated outputs together with their inputs.
+- `.github/workflows/doc-links.yml` runs `checklinks.py` on every push, because `sapphire-tests.yml` skips pushes that change only `doc/`.
 - `.github/workflows/build-plugin.yml` builds the plugin for Windows, Linux and macOS with `-Werror`.
 - For quick experiments, include the engine headers (which need no Rack) in a scratch program built with `-fsanitize=address,undefined`, or with `-fsanitize=thread` to find races.
+
+## Python scripts
+- Validate every Python script with `mypy --strict` each time, right before running it. The shell scripts in `util` do this with a `RunPython` function, copied into each script that needs it:
+  ```bash
+  RunPython()
+  {
+      mypy --strict $1 || exit 1
+      PYTHON_COLORS=0 python3 $* || exit 1
+      return 0
+  }
+  ```
+- `PYTHON_COLORS=0` turns off colored error messages. Without it, piped output such as the GitHub Actions logs fills with terminal control characters.
+- CI can't call the shell function, so a workflow runs the two commands itself: `mypy --strict x.py && python3 x.py`.
+- Exception: `util/rack-manifest-validator.py` is VCV's tool for checking `plugin.json`. It does not pass `mypy --strict`, and `publish` runs it directly.
 
 ## Code layout
 - `src/*_vcv.cpp` contains the Rack module and widget code, one file per module. The models are registered in `src/plugin.cpp` and `src/plugin.hpp`.
@@ -77,7 +93,7 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - For a context-menu option, say which modules offer it: `**DC reject cutoff** (Echo module only)`.
   - Echo and Empath chains look like one seamless panel. Describe their controls relative to what the user sees (for example, "the button to the left of the spectrum graph"), not by which expander module holds them.
   - Keep explanations short; a reader who doesn't know a standard term (such as DC offset) can look it up.
-- After editing docs, check every relative link and `#anchor` (GitHub-style anchors), including links into `../README.md` and the old links in `CHANGELOG.md`. When renaming a doc, use `git mv` and update every link.
+- After editing docs, run `cd util && ./runtests`, which checks every relative link and `#anchor`, including links into `../README.md` and the old links in `CHANGELOG.md`. When renaming a doc, use `git mv` and update every link.
 - A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
 
 ## Change log
