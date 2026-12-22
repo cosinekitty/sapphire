@@ -94,6 +94,7 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - Echo and Empath chains look like one seamless panel. Describe their controls relative to what the user sees (for example, "the button to the left of the spectrum graph"), not by which expander module holds them.
   - Keep explanations short; a reader who doesn't know a standard term (such as DC offset) can look it up.
 - After editing docs, run `cd util && ./runtests`, which checks every relative link and `#anchor`, including links into `../README.md` and the old links in `CHANGELOG.md`. When renaming a doc, use `git mv` and update every link.
+- After adding or changing external links, also run `cd util && mypy --strict checklinks.py && python3 checklinks.py --remote`. It checks every `http:`/`https:` link (about 10 seconds) and is not part of `runtests`, `publish` or CI. A "could not verify" warning means the site refused an automated request; check that link by hand.
 - A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
 
 ## Change log
