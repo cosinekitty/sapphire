@@ -41,5 +41,8 @@ make || exit 1
 cd util
 ./runtests || exit 1
 ./verify_clean || exit 1
-git push || exit 1
+# Push the current branch to a branch of the same name on GitHub.
+# This creates the remote branch the first time, and -u makes it the upstream,
+# so a new topic branch needs no separate setup. On later pushes both are no-ops.
+git push -u origin HEAD || exit 1
 exit 0
