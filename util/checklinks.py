@@ -5,9 +5,12 @@
 #
 #   Checks every relative link in the repository's Markdown files,
 #   the way GitHub resolves them:
-#     - the linked file must exist (relative to the Markdown file);
+#     - the linked file must exist (relative to the Markdown file,
+#       or to the repository root when the link starts with '/');
 #     - a #fragment must match a heading anchor or an explicit id/name
 #       in the target Markdown file (or in the same file).
+#       Like GitHub, a fragment that matches nothing is retried in
+#       lowercase, so #Themes reaches the heading "## Themes".
 #   With --remote, it also checks every http: and https: link:
 #     - the server must answer with a success status (after redirects);
 #     - an embedded image (![alt](url) or src="url") must be served as image/*.
@@ -35,8 +38,8 @@ from urllib.parse import unquote
 LINK_PATTERN = re.compile(
     r'!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)'   # markdown image ![alt](target "title")
     r'|\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)'           # markdown link [text](target "title")
-    r'|href="([^"]+)"'                                      # html href
-    r'|src="([^"]+)"'                                       # html src
+    r'|\bhref\s*=\s*"([^"]+)"'                              # html href
+    r'|\bsrc\s*=\s*"([^"]+)"'                               # html src
 )
 IMAGE_GROUPS = (1, 4)       # the LINK_PATTERN groups that embed an image
 REMOTE_PATTERN = re.compile(r'^https?://', re.IGNORECASE)
@@ -44,7 +47,7 @@ REMOTE_TIMEOUT_SECONDS = 20
 REMOTE_THREADS = 8
 USER_AGENT = 'Mozilla/5.0 (compatible; checklinks.py)'
 HEADING_PATTERN = re.compile(r'^(#{1,6})\s+(.*?)\s*#*\s*$')
-EXPLICIT_ID_PATTERN = re.compile(r'\b(?:id|name)="([^"]+)"')
+EXPLICIT_ID_PATTERN = re.compile(r'\b(?:id|name)\s*=\s*"([^"]+)"', re.IGNORECASE)
 SCHEME_PATTERN = re.compile(r'^[a-zA-Z][a-zA-Z0-9+.-]*:')
 
 
@@ -207,7 +210,13 @@ def CheckLinks(root: str, checkRemote: bool) -> int:
                     continue    # external link: checked later, if at all
                 filePart, _, fragment = target.partition('#')
                 filePart = unquote(filePart)
-                targetPath = os.path.normpath(os.path.join(folder, filePart)) if filePart else path
+                if not filePart:
+                    targetPath = path
+                elif filePart.startswith('/'):
+                    # GitHub resolves a link that starts with '/' from the repository root.
+                    targetPath = os.path.normpath(filePart.lstrip('/') or '.')
+                else:
+                    targetPath = os.path.normpath(os.path.join(folder, filePart))
                 if not os.path.exists(targetPath):
                     problems += 1
                     sys.stdout.write('{}:{}: broken link: file not found: {}\n'.format(path, lineNumber, target))
@@ -216,7 +225,8 @@ def CheckLinks(root: str, checkRemote: bool) -> int:
                     continue
                 if fragment and targetPath.endswith('.md'):
                     anchors = cache.Anchors(targetPath)
-                    if unquote(fragment) not in anchors:
+                    wanted = unquote(fragment)
+                    if wanted not in anchors and wanted.lower() not in anchors:
                         problems += 1
                         sys.stdout.write('{}:{}: broken link: no anchor #{} in {}\n'.format(path, lineNumber, fragment, targetPath))
                         sys.stdout.write(Suggestion(unquote(fragment), sorted(anchors)))
