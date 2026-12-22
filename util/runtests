@@ -13,7 +13,11 @@ Fail()
 }
 
 RunPython checklinks.py
-./codecheck || exit 1
+if [[ -z "${SAPPHIRE_SKIP_CODECHECK}" ]]; then
+    ./codecheck || exit 1
+else
+    echo "*** SKIPPED code check because SAPPHIRE_SKIP_CODECHECK is set."
+fi
 cd cmdline || Fail "cannot change to cmdline directory"
 ./run || exit 1
 cd ../unittest || Fail "cannot change directory to ../unittest"
