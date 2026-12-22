@@ -67,8 +67,6 @@ namespace Sapphire
             {
                 using namespace Gravy;
 
-                provideStereoSplitter = true;
-                provideStereoMerge = true;
                 shouldOfferFireDrill = true;
 
                 config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
