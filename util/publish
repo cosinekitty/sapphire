@@ -15,8 +15,8 @@ RunPython()
 ./verify_clean || exit 1
 ./prebuild || exit 1
 
-# Check every relative link and #anchor in the Markdown documentation.
-RunPython checklinks.py
+# Check every link in the Markdown documentation, including remote http(s) links.
+RunPython checklinks.py --remote
 
 if [[ "$1" != "skipjson" ]]; then
     RETRY_SECONDS=5
