@@ -23,6 +23,7 @@
                     <li>Chaops: a negative voltage on the MEMORY CV input could select the wrong memory cell on some computers. Negative voltages now wrap around to the highest memory addresses, as described in the <a href="doc/Chaops.md">Chaops documentation</a>.</li>
                 </ul>
             </li>
+            <li>Many corrections and additions throughout the documentation, including features that were not documented before.</li>
         </ul>
     </td>
 </tr>
