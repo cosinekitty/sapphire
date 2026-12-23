@@ -92,6 +92,8 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - **Creating a module:** Rack calls `createModule`, then `engine->addModule`, then `createModuleWidget`. The module can therefore run `process()` before its widget exists.
   - **Deleting a module:** `~ModuleWidget` deletes its child widgets before calling `engine->removeModule`. Module state must never point into widget-owned memory. Example: Empath's spectrum data lives in `FilterModule::spectrumData`, not in the widget.
   - `Engine::moduleFromJson` and `Engine::resetModule` hold the engine mutex.
+- Rack's own interface text is in `$HOME/Rack/<version>/translations/en.json` (for example `"ModuleWidget.info": "Info"` and `"Model.manual": "User manual"`). Quote Rack's menu wording from there.
+- Rack 2.6.6 has no built-in manual reader: "Info > User manual" opens the module's `manualUrl` in a web browser. VCV says a future Rack will show manuals itself.
 - Polyphonic channel counts must be clamped to `PORT_MAX_CHANNELS` (16) before they are used as array indices.
 - Converting a float to an integer is undefined behavior when the value is out of range, or when it is negative and the target type is unsigned. Round to `int` first and then wrap or clamp, as `Chaops::getMemoryIndex` does.
 
@@ -119,6 +121,10 @@ Many modules share the same user-facing features. Look here first:
 - Bump the version in `plugin.json` and add an entry to `manual/changelog.md` (see "Change log" above).
 - `util/publish` runs the pre-push checks and pushes. One of them, VCV's `rack-manifest-validator.py`, fetches every top-level URL in `plugin.json` (`manualUrl`, `changelogUrl`, ...) and fails on a 404. A Library page made from a new `manual/` file exists only after VCV builds the release that contains it, so a top-level URL can point to such a page only in a later release.
 - After `publish`, Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
+- How VCV handles the release: its scripts are public, in the VCVRack/library repository (`library.py`, `py/plugin.py`, `py/config.py`) and VCVRack/rack-plugin-toolchain. Read them to answer "will VCV accept or handle X?" instead of guessing.
+  - VCV builds each platform with our `Makefile` (`make dist`). The package holds exactly what `DISTRIBUTABLES` lists. To see what ships, run `make dist` and list `dist/CosineKitty-Sapphire/`.
+  - The Library copies the manual out of the built Linux package (`copy_manuals`), never from the repository.
+  - Its review warns about tracked files over 1&nbsp;MiB, binary file types (`.so`, `.zip`, ...) and junk names (`.DS_Store`, `.vscode`, `build`, `dist`, ...), in the repository and in the package. Sapphire already has 13 tracked files over 1&nbsp;MiB (test WAVs, `miniaudio.h`, the Echo design diagrams); VCV has accepted releases with them. VCV also runs a private AI review that isn't in the public scripts.
 - **Pending, for the release after 2.6.009:** once https://library.vcvrack.com/CosineKitty-Sapphire/changelog exists, change `changelogUrl` in `plugin.json` from GitHub's `CHANGELOG.md` (now a "this page has moved" stub) to that Library URL, then delete this item.
 
 ## Git
@@ -130,6 +136,7 @@ Many modules share the same user-facing features. Look here first:
 - When a file or commit message refers to a commit, write its full, unabbreviated hash (as `git rev-parse` prints it), so it can't become ambiguous as the history grows.
   - In Markdown docs, make it a link whose text is the short hash and whose URL has the full hash: [`4bf2ad39`](https://github.com/cosinekitty/sapphire/commit/4bf2ad39eeaddcbfcc5cd345aef8c0c4cc722b73). The link always reaches the right commit, and hovering shows the full hash.
 - Keep a code fix, its documentation, and its change log entry in separate commits unless asked otherwise.
+- When you move files and also write new files at the old paths (such as "this page has moved" stubs), commit the move first and the new files separately. In one commit, git sees each old file as edited instead of moved, and `git log --follow` loses the history. Git counts a file as moved only if it is at least 50% similar to the old one, so make big rewrites in a later commit too.
 
 ## Working with Don
 - "Tribal knowledge" is Don's name for the Claude-related Markdown files inside this repository: this `CLAUDE.md` and the `CLAUDE.md` files in subdirectories (`manual/CLAUDE.md`, `util/CLAUDE.md`). When Don asks to add something to the tribal knowledge, put it in whichever of these files fits best, and keep it in the repository, not only in Claude's private memory.
