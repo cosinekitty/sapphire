@@ -1,6 +1,6 @@
 ## Sapphire change log
 
-### 2.6.009 (21 Dec 2026)
+### 2.6.009 (23 Dec 2026)
 
 - Fixed a bug in Belle: modulation could push the DETUNE control outside its intended range. The DETUNE knob ranges from 0 to 1, but in version 2.6.008 the attenuverter, CV input, or chaotic modulation could push the final DETUNE value below 0, down to &minus;1. Instead of reducing the detune, negative values detuned the sound again with the left and right sides swapped. Now the final DETUNE value always stays between 0 and 1. Patches that drive DETUNE with modulation may sound different: wherever the modulated value used to go below 0, there is now no detune at all.
 - Fixed several rare problems that could crash VCV Rack or cause glitches in version 2.6.008 and earlier:
@@ -10,7 +10,7 @@
     - Zoo: editing a formula while the patch was running could occasionally crash VCV Rack or cause a brief burst of incorrect output voltages.
     - Chaops: a negative voltage on the MEMORY CV input could select the wrong memory cell on some computers. Negative voltages now wrap around to the highest memory addresses, as described in the [Chaops documentation](Chaops.md).
 - Empath uses less CPU. Its chaos engine now runs only the chaotic signals that are actually modulating something. A signal pauses while every attenuverter it feeds is at zero or has a cable in its CV input, and resumes as soon as it is needed again. Because the attenuverters default to zero, Empath's chaos engine uses no CPU until you turn one up.
-- The user manual now appears in the VCV Library, on the [Sapphire page](plugin.md) and on each module's page. Right-click any Sapphire module and choose Info &rarr; User manual to open it. This change log is now in the VCV Library too.
+- The user manual has moved from GitHub to the VCV Library. It now appears on the [Sapphire page](plugin.md) and below each module on its own page, and right-clicking a module and choosing Info &rarr; User manual opens it there. The manual is also included in the plugin download, so it will be ready when a future version of VCV Rack can show manuals without a web browser. This change log has moved to the VCV Library too.
 - Many corrections and additions throughout the documentation, including features that were not documented before.
 
 ### 2.6.008 (20 Dec 2026)
@@ -18,16 +18,18 @@
 - Added new module [Belle](Belle.md).
 - Miscellaneous CPU performance improvements across the Sapphire plugin.
 
-### 2.6.007 (30 Jun 2026)
+### 2.6.007 (4 Jul 2026)
 
 - Fixed an issue where Echo or Empath could sometimes create redundant expander modules.
 
 ### 2.6.006 (20 Jun 2026)
 
+*Never published in the VCV Library.*
+
 - Fixed an [issue in Echo and Empath](https://github.com/cosinekitty/sapphire/issues/193). If you created a default preset for either, they would no longer automatically create the expander modules. Now they do.
 - Buttons like "Insert Tricorder" that insert other Sapphire modules now honor your user default settings. Before now, the factory defaults were always used.
 
-### 2.6.005 (8 Jun 2026)
+### 2.6.005 (9 Jun 2026)
 
 - Added a fader button to [Echo](Echo.md) to reduce the pitch-shifting distortion after a clear or reset occurs.
 - [Empath](Empath.md) now includes a button to create another Empath filter chain in series with the current chain.
@@ -38,7 +40,7 @@
 - Also in Chaops I added a new CRUISE control group to help regulate how uniform the chaotic particle's speed is.
 - [Tube Unit](TubeUnit.md) now allows you to click on the VENT label to toggle it to SEAL mode, and vice versa. Before this change, you had to right-click and use a menu option to toggle VENT/SEAL.
 
-### 2.6.004 (30 Apr 2026)
+### 2.6.004 (31 May 2026)
 
 - In collaboration with Omri Cohen, Sapphire introduces a new module [Empath](Empath.md) that provides an expander chain of parallel complex filters.
 - The "Add tap" button in [Echo](Echo.md) now includes options for using the SHIFT and CTRL keys to modify the initial setup of the newly created tap. For details, read the tooltip when you hover the mouse over the `&gt;` button; press and release the SHIFT and/or CTRL keys and see how the tooltip changes.
@@ -53,14 +55,14 @@
 - When [Echo](Echo.md) is given a 2-channel polyphonic cable on its L input port, Echo correctly hides the L and R labels, and instead shows the numeral 2 next to the top port. **Bug fix**: occasionally for a quick "blink" the 2 would disappear and L and R would become visible. It would last for maybe a tenth of a second before going back to the correct appearance. Now the 2 remains visible without blinking.
 - Bug: if Echo's first tap REV/FLP button was active, it would stay active even after initializing it. Now initialize clears the REV/FLP button also.
 
-### 2.6.003 (3 Dec 2025)
+### 2.6.003 (7 Dec 2025)
 
 - Added a "wait for sync" button to Sapphire [Pop](Pop.md) that makes it silent until the next reset trigger/button.
 - [Galaxy](Galaxy.md) now includes a trigger input and a button to clear out the reverberation tank. This instantly silences any lingering sound remaining in the reverb.
 - Added an [Insert Tricorder](SapphireExpanderButtons.md) expander button to [Split/Add/Merge](SplitAddMerge.md).
 - Fixed minor bug in undo/redo of the stereo merge/split buttons in Galaxy, Gravy, and Elastika. There was an extraneous step "move switch" added to the history that had no effect. Now only the correct actions are listed in the history.
 
-### 2.6.002 (24 Nov 2025)
+### 2.6.002 (28 Nov 2025)
 
 - [Echo](Echo.md) now has a GAIN control group to adjust the input audio level.
 - Added buttons to the [chaos modules](SapphireChaosModules.md) insert a Chaops expander on the left. See [expander button documentation](SapphireExpanderButtons.md).
@@ -68,13 +70,13 @@
 - Added buttons in Tricorder to insert Tin on the left, Tout on the right.
 - [Moots](Moots.md): when you hover the mouse over the GATE/TRIGGER text, it now changes to a purple color to emphasize that it is a clickable toggle.
 
-### 2.6.001 (17 Aug 2025)
+### 2.6.001 (26 Aug 2025)
 
 - Added new module [Zoo](Zoo.md): a chaotic oscillator toolkit. It lets you create your own chaotic oscillator by typing in formulas. Or you can choose from several factory presets to get started.
 - Insert Tricorder on right: This is a new menu option present in all Sapphire modules that work with Tricorder, including the [chaos modules](SapphireChaosModules.md). Many other Sapphire modules also work with Tricorder, so look in the context menu if you're not sure.
 - Insert Chaops on left: The [chaos modules](SapphireChaosModules.md) now include this menu option to make it faster to insert the Chaops expander on the left side.
 
-### 2.6.000 (15 Jun 2025)
+### 2.6.000 (24 Jun 2025)
 
 - Echo used to only support panning when there were exactly 2 channels of audio. Now you can pan any even number of polyphonic channels arranged in the order (L0, R0, L1, R1, ..., L7, R7). This may require some polyphonic utilities to hammer your input into, and out of that shape, but at least you can do it now!
 - Now you can undo/redo more actions across Sapphire modules. The goal is to support undo/redo for any module state that is saved/loaded with a patch.
@@ -88,7 +90,7 @@
 - In Echo, the FRZ and REV/FLP controls now display a gate or trigger symbol to tell you which signal format you have selected for the input port. You can click on the symbol to toggle gate/trigger input mode.
 - In Moots, now you can click on the GATE/TRIGGER label to toggle gate/trigger mode.
 
-### 2.5.9 (3 Jun 2025)
+### 2.5.9 (9 Jun 2025)
 
 - Added a module: [Echo](Echo.md): a polyphonic multi-stage delay looper.
 - Chaops did not reset the FREEZE button on initialize. This has been fixed.
@@ -96,52 +98,52 @@
 - Gravy and Sauce had lowercase hover-text for their control groups, e.g. "resonance CV input". Now they follow the VCV Rack guidelines, e.g. "Resonance CV input".
 - Added "neon mode" menu options to make the Sapphire panel glow. This effect is most visible when the room brightness is dim.
 
-### 2.5.8 (11 Feb 2025)
+### 2.5.8 (3 Mar 2025)
 
 - Added new module [Env](Env.md): a polyphonic pitch detector and envelope follower.
 - [Tin](Tin.md) was sending an initial vector (0,0,0) after reset, causing a "spike" to appear from that point. The problem is that there can be a 2-sample delay before we start getting the real vector stream. Eliminated the spike by resetting Tricorder on the first 2 samples we receive.
 - Elastika now supports polyphonic stereo using 2-channel input to the L input port, or output from the L output port. These are separate options. See the new checkbox menu options "Enable input stereo splitter" and "Send polyphonic stereo to L output".
 - Module documentation is migrating to a new "doc" folder. Copies of those files will remain in the repo root folder for a while, so that older versions of Sapphire can still link to them. When enough people have upgraded, only the "doc" copies will be kept. The goal is to clean up the root directory.
 
-### 2.5.7 (5 Jan 2025)
+### 2.5.7 (12 Jan 2025)
 
 - [Elastika](Elastika.md) uses 58% of the CPU time it did in earlier versions, thanks to a complete overhaul of its physics engine.
 - Elastika now provides a context menu option to run its physics model at a different sample rate from the VCV Rack engine. This feature adds extra CPU overhead when enabled, so it is disabled by default.
 - The channel count sliders in Hiss, Pop, and Split/Add/Merge now move in a "snapped" manner instead of smoothly, to help visually emphasize their quantized nature.
 
-### 2.5.6 (21 Dec 2024)
+### 2.5.6 (31 Dec 2024)
 
 - [Chaops](Chaops.md) bug fix: when MORPH was not zero, the Frolic/Glee/Lark to the right was not using it for the monophonic outputs X, Y, Z.
 - Chaops: Added missing help text for the MORPH CV input port.
 
-### 2.5.5 (8 Dec 2024)
+### 2.5.5 (16 Dec 2024)
 
 - Added left-expander module [Chaops](Chaops.md) to provide additional functionality to the chaos modules [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md).
 - Frolic, Glee, and Lark are now 30 times as CPU efficient when Turbo Mode is enabled. The CPU usage warning label on Turbo Mode has been removed.
 - Glee and Lark now display the first letter of selected chaos mode on top of the CHAOS knob.
 - Frolic, Glee, and Lark now display the letter T on the SPEED knob when Turbo Mode is enabled.
 
-### 2.5.4 (13 Nov 2024)
+### 2.5.4 (17 Nov 2024)
 
 - Added a new chaotic oscillator: [Lark](Lark.md).
 
-### 2.5.3 (8 Nov 2024)
+### 2.5.3 (10 Nov 2024)
 
 - Fixed inaccurate frequency tuning of [Pop](Pop.md) when CHAOS=0.
 - [Pop](Pop.md), [Gravy](Gravy.md), [Sauce](Sauce.md): SPEED/FREQ control voltages operate as V/OCT when the attenuverter is set to +100%. Before this change, V/OCT behavior required the attenuverter set to a lower value.
 
-### 2.5.2 (25 Oct 2024)
+### 2.5.2 (29 Oct 2024)
 
 - Added new filter module [Sauce](Sauce.md). This uses the same filter algorithm as [Gravy](Gravy.md) but with an interface optimized for general polyphonic use.
 - [Gravy](Gravy.md) now includes an automatic gain control (AGC) limiter in the right-click menu. The limiter is OFF by default, but can be adjusted to the range 5V..50V. This can be helpful when the output gets hot due to high resonance settings.
 - Added a channel count display that shows 1..16 in [Pop](Pop.md), [Hiss](Hiss.md), and [SplitAddMerge](SplitAddMerge.md). This allows you to know the number of output channels just by looking at the panel.
 
-### 2.5.1 (11 Sep 2024)
+### 2.5.1 (19 Oct 2024)
 
 - Added new module [Gravy](Gravy.md): a stereo filter with frequency and resonance controls.
 - Galaxy and Gravy support polyphonic stereo input and output.
 
-### 2.5.0 (6 Sep 2024)
+### 2.5.0 (9 Sep 2024)
 
 - [Split/Add/Merge](SplitAddMerge.md) now allows selecting any output channel count from 1..16. Before, the channel count was always 3. The default is still 3, for backward compatibility.
 - Each Sapphire module now links to its individual documentation page instead of the Sapphire table of contents.
@@ -149,52 +151,54 @@
 - Moots also draws a "ramp" symbol on top of a button when anti-click is enabled. This allows you to see at a glance how all the buttons are configured, without clicking on anything.
 - Added a [voltage-flip option](VoltageFlipping.md) for X, Y, Z outputs on Frolic, Glee, Pivot, and Rotini.
 
-### 2.4.9 (23 Aug 2024)
+### 2.4.9 (27 Aug 2024)
 
 - New module: [Pop](Pop.md) that generates trigger pulses that match the statistical timing of radioactive decay.
 - New module: [Split/Add/Merge](SplitAddMerge.md) to make working with 2- or 3-channel signals use less real estate in a patch.
 - Panels with XYZP port groups now have a hexagon around the P port to make it easier to spot which one is 3D/polyphonic.
 
-### 2.4.8 (20 Jul 2024)
+### 2.4.8 (17 Aug 2024)
 
 - New module: [Pivot](Pivot.md) for re-orienting a 3D vector. This is another chaos toy.
 - [Rotini](Rotini.md): added missing help text for ports.
 - [Glee](Glee.md) now has 4 different chaos modes that you can select from the context menu.
 - [Glee](Glee.md) and [Frolic](Frolic.md) now have a Turbo Mode that uses more CPU but allows the oscillators to go up to 32 times faster than before (+5 added to SPEED knob).
 
-### 2.4.7 (8 Jul 2024)
+### 2.4.7 (22 Jul 2024)
 
 - New module: [Rotini](Rotini.md). It helps create more interesting chaotic 3D vector signals for fun CV.
 - Galaxy: added option for polyphonic stereo input to a single input port (L or R).
 - Galaxy: auto-reset if output becomes non-finite or goes outside 100&nbsp;V absolute value.
 - Tube Unit: [Issue #56](https://github.com/cosinekitty/sapphire/issues/56) - added support for [low-sensitivity attenuverters](SapphireAttenuverters.md).
 
-### 2.4.6 (11 Jun 2024)
+### 2.4.6 (24 Jun 2024)
 
 - Added new module: Galaxy.
 
 ### 2.4.5 (11 May 2024)
 
+*Never published in the VCV Library.*
+
 - The following Sapphire modules already supported [low-sensitivity attenuverters](SapphireAttenuverters.md): Elastika, Nucleus, Polynucleus. Now, in addition to being able to right-click and toggle each attenuverter's sensitivity one at a time, you can right-click on any of the above modules to toggle all of its attenuverters.
 
-### 2.4.4 (22 Apr 2024)
+### 2.4.4 (6 May 2024)
 
 - Nucleus and Polynucleus: added a right-click slider for adjusting the DC reject filter's corner frequency. Before this change, both modules had a fixed corner frequency of 30&nbsp;Hz. This is still the default frequency, but now the right-click menu allows you to change the corner frequency to any value from 20&nbsp;Hz to 400&nbsp;Hz.
 - Polynucleus: added a CLEAR button that resets the simulation, just like the right-click menu option does.
 - Moots: Fixed cosmetic issue [#45](https://github.com/cosinekitty/sapphire/issues/45): when the user changes from gate mode to trigger mode, the text GATE on the panel now changes to TRIGGER.
 
-### 2.4.3 (18 Mar 2024)
+### 2.4.3 (30 Mar 2024)
 
 - Moots: added right-click menu option to toggle between the control port using a gate signal (default) or a trigger-toggle signal.
 
-### 2.4.2 (3 Mar 2024)
+### 2.4.2 (5 Mar 2024)
 
 - Added a [low sensitivity](SapphireAttenuverters.md) option to attenuverter knobs. Sometimes the adjustments were so tiny to get a desired affect that it was awkward to get it right. Low sensitivity mode allows you to more easily explore those delicate parameters!
 - Tricorder's animation is much smoother now. I compensated for jitter caused by VCV Rack calling my animation update function at irregular time intervals.
 - Tricorder now allows you to manually adjust its rotation speed using the right-click context menu. You can select any rotation speed from 0.01 RPM to 100 RPM.
 - Tricorder: Fixed [Issue #40](https://github.com/cosinekitty/sapphire/issues/40): now you can right-click on the display area and the context menu will appear. Before, you had to click on the top of the panel to get the context menu to appear.
 
-### 2.4.1 (22 Feb 2024)
+### 2.4.1 (26 Feb 2024)
 
 - Added new module [Polynucleus](Polynucleus.md). This module is the same as [Nucleus](Nucleus.md), only with 3-channel polyphonic ports instead of triplets of monophonic ports.
 - Added new module [Tout](Tout.md). This module can be placed to the right of a Tricorder to provide the vector that Tricorder is graphing as voltages on output ports. Tout is the inverse of [Tin](Tin.md).
@@ -206,7 +210,7 @@
 - Tin now provides an additional polyphonic input to feed in a 3-channel (X, Y, Z) input vector.
 - Tin and Tout now have a LEVEL knob, attenuverter, and CV input. This allows them to adjust the magnitude of vectors that flow through them.
 
-### 2.4.0 (7 Feb 2024)
+### 2.4.0 (14 Feb 2024)
 
 - Added a new module: [Nucleus](Nucleus.md).
 - Fixed issues where Elastika and Tube Unit did not persist AGC level or DC reject frequency. They were being reset to their default values every time a patch was loaded.
@@ -220,7 +224,7 @@
 
 Added bonus module Glee, a chaotic oscillator similar to Frolic but with a different 3D shape.
 
-### 2.3.0 (22 Oct 2023)
+### 2.3.0 (31 Oct 2023)
 
 Added new modules:
 
@@ -240,12 +244,12 @@ Changes to Tube Unit:
 
 Initial release of Sapphire [Tube Unit](TubeUnit.md).
 
-### 2.1.3 (18 Nov 2022)
+### 2.1.3 (24 Nov 2022)
 
 - Fixed a bug in the output level knob. It was incorrectly scaling the output level far too sensitively. Now the decibel value displayed by the knob exactly matches its actual amplification.
 - Elastika now includes an adjustable output limiter. Before this was added, output levels could get VERY hot. The limiter mostly prevents the output amplitude from exceeding an adjustable level, although there can be brief transients after sudden changes. By default, the limiter is enabled and set to a threshold of 8.5V. Using Elastika's right-click context menu, you can adjust the limiter threshold anywhere from 5V to 10V. If you slide the limiter all the way to the right, it turns the limiter completely off. Disabling the limiter like this can result in extreme output voltages in some cases, but it could make sense for patches where Elastika's output is attenuated externally.
 
-### 2.1.2 (13 Nov 2022)
+### 2.1.2 (14 Nov 2022)
 
 Improvements based on community feedback.
 
@@ -259,7 +263,7 @@ Improvements based on community feedback.
 
 Initial release of Sapphire [Elastika](Elastika.md).
 
-### 2.0.1 (30 Aug 2022)
+### 2.0.1 (31 Aug 2022)
 
 Made the following fixes/improvements to Sapphire Moots:
 
