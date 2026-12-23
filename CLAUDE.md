@@ -150,6 +150,8 @@ Many modules share the same user-facing features. Look here first:
 - Everything else may be committed directly to `main`: documentation, `README.md`, `CHANGELOG.md`, `CLAUDE.md`, CI workflows, and `util/` scripts whose generated output doesn't change. These can't harm anyone's patch, so they don't need isolating, and a mistake is fixed with another push.
 - Commit only when the author asks. "Do not commit" means leave the changes in the working tree for review.
 - Commit summary lines describe the most interesting change, not routine parts such as a version bump.
+- When a file or commit message refers to a commit, write its full, unabbreviated hash (as `git rev-parse` prints it), so it can't become ambiguous as the history grows.
+  - In Markdown docs, make it a link whose text is the short hash and whose URL has the full hash: [`4bf2ad39`](https://github.com/cosinekitty/sapphire/commit/4bf2ad39eeaddcbfcc5cd345aef8c0c4cc722b73). The link always reaches the right commit, and hovering shows the full hash.
 - Keep a code fix, its documentation, and its change log entry in separate commits unless asked otherwise.
 
 ## Working with Don

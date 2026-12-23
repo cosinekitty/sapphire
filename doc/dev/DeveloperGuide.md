@@ -193,13 +193,13 @@ the models itself. As a result:
 
 - Do not put anything except `addModel` calls in `src/plugin.cpp`. For example, global
   variables live in `src/sapphire_vcv.cpp`
-  (see commits `4bf2ad39` and `581b4f86`).
+  (see commits [`4bf2ad39`](https://github.com/cosinekitty/sapphire/commit/4bf2ad39eeaddcbfcc5cd345aef8c0c4cc722b73) and [`581b4f86`](https://github.com/cosinekitty/sapphire/commit/581b4f865cb3af60538b7eecb9ad2af5d631a1a1)).
 - Global symbols must not collide with other plugins. This is why all names are in
-  `namespace Sapphire` and models are named `modelSapphire*` (see commits `441acd6b` and
-  `5232180a`). Cardinal renames `pluginInstance` to `pluginInstance__sapphire`.
+  `namespace Sapphire` and models are named `modelSapphire*` (see commits [`441acd6b`](https://github.com/cosinekitty/sapphire/commit/441acd6b29366d5244995f3f967c7eb43c3aa4a9) and
+  [`5232180a`](https://github.com/cosinekitty/sapphire/commit/5232180a0e1be52cb87dedc5c7637684cbf9bd23)). Cardinal renames `pluginInstance` to `pluginInstance__sapphire`.
 - Cardinal builds for more compilers and CPU architectures (ARM, WebAssembly). Some code
   includes small portability fixes; see the comment in `sapphire_simd.hpp` and commit
-  `0bcc1f4a`.
+  [`0bcc1f4a`](https://github.com/cosinekitty/sapphire/commit/0bcc1f4a48a7a7d59013f5f4a12574f7453a5edf).
 - A new module only appears in Cardinal after its maintainers register it there.
 
 ### Sapphire as CLAP / VST3 / AU plugins for DAWs
@@ -230,7 +230,7 @@ builds a selection of `src/*_vcv.cpp` files from a fork of this repository. The 
 Elastika, Frolic, Galaxy, Gravy, Glee, Hiss, Env, Lark, Nucleus, Pop and Tube Unit. That
 fork tracks an older Sapphire commit, so MetaModule users may be several versions behind.
 Elastika has a 32 kHz resampler option added specifically for the MetaModule's lower sample
-rate (commit `53464d2e`). The MetaModule has far less CPU and memory than a desktop computer,
+rate (commit [`53464d2e`](https://github.com/cosinekitty/sapphire/commit/53464d2e626f5203e4f666069a43950481bc2b42)). The MetaModule has far less CPU and memory than a desktop computer,
 so be careful with CPU cost and memory use in modules that are ported to it.
 
 ## Testing
