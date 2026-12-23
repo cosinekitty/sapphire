@@ -144,7 +144,9 @@ Many modules share the same user-facing features. Look here first:
 - `util/publish` runs the pre-push checks and pushes. Then Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
 
 ## Git
-- Work on topic branches. `main` is the main branch.
+- `main` is the main branch.
+- Use a topic branch for any change to what users run or load: the plugin code (`src/`), panels and other files in `res/`, `presets/`, `plugin.json`, and the build files.
+- Everything else may be committed directly to `main`: documentation, `README.md`, `CHANGELOG.md`, `CLAUDE.md`, CI workflows, and `util/` scripts whose generated output doesn't change. These can't harm anyone's patch, so they don't need isolating, and a mistake is fixed with another push.
 - Commit only when the author asks. "Do not commit" means leave the changes in the working tree for review.
 - Commit summary lines describe the most interesting change, not routine parts such as a version bump.
 - Keep a code fix, its documentation, and its change log entry in separate commits unless asked otherwise.
