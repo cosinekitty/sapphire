@@ -1,50 +1,6 @@
-## Polynucleus
+# This page has moved
 
-![Polynucleus](images/polynucleus.png)
+The Sapphire user manual is now in the VCV Library:
+[https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual](https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual)
 
-Polynucleus is an alternative version of [Nucleus](Nucleus.md),
-only with individual 3-channel polyphonic ports for input and output,
-rather than triplets of monophonic ports.
-
-Polynucleus is intended to be more convenient for workflows
-oriented toward vectors and matrices.
-
-The blank panel space in the lower left corner is reserved for
-additional controls/inputs that are not yet ready for release.
-In a future release, additional controls/inputs will be added here.
-Any changes new enhancements will default to identical
-behavior with the current version of Polynucleus, to avoid
-unintentional changes to existing patches.
-
----
-
-Polynucleus includes a CLEAR button that is absent in Nucleus.
-Pressing this button resets the simulation so that it goes
-back to its quiet initial state. This can be handy when the
-simulation has become destabilized.
-
-The CLEAR button does the same thing as the right-click menu option
-"Reset simulation", only it allows you to hold the simulation
-in its low energy state as long as you hold down the button.
-It is also more convenient than the right-click option.
-
----
-
-### Output limiter
-
-Like Nucleus, Polynucleus includes an output limiter that uses automatic gain control
-to keep its output voltages within a reasonable range.
-By default, the limiter is enabled with a 4V threshold.
-You can adjust the threshold anywhere from 1V to 10V with a slider in the right-click menu,
-which you can find by right-clicking either the panel or the OUT knob.
-Moving the slider all the way to the right turns the limiter off.
-
-When the limiter is actively reducing the output level, the OUT knob glows red
-as a warning that the limiter may be adding distortion.
-You can turn this warning off with the *Limiter warning light* option in the same menus.
-
-See the [Nucleus output limiter](Nucleus.md#output-limiter) section for more details.
-
----
-
-[Sapphire module list](../README.md)
+The source of this page is [manual/Polynucleus.md](../manual/Polynucleus.md).

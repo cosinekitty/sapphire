@@ -25,6 +25,10 @@ DISTRIBUTABLES += res
 DISTRIBUTABLES += $(wildcard LICENSE*)
 DISTRIBUTABLES += $(wildcard presets)
 
+# The user manual, which the VCV Library displays on the plugin and module pages.
+# manual/CLAUDE.md holds writing rules for Claude Code, not a manual page, so leave it out.
+DISTRIBUTABLES += $(filter-out manual/CLAUDE.md,$(wildcard manual/*))
+
 # Upgrade to C++17
 CXXFLAGS += -std=c++17
 
