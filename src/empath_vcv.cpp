@@ -411,8 +411,37 @@ namespace Sapphire
 
             virtual uint64_t getSeed() const = 0;
 
+            // Each stage enables only the chaotic oscillators whose outputs are currently used.
+            // Called by the widget's step(), not by process(), as Belle does.
+            virtual void optimizeChaosFountain() = 0;
+
             virtual void silentLevelHook()
             {
+            }
+
+            unsigned chaosOriginMask()
+            {
+                // Scan the attenuverters that opt into chaos and calculate the bitmask
+                // of chaotic oscillators that feed at least one of them.
+                // A chaos signal is used only when no cable is in the CV input
+                // and the attenuverter is not at zero.
+                // Empath reports chaos on channel 0 (left) and channel 1 (right);
+                // monophonic attenuverters report the same item on both.
+                unsigned mask = 0;
+                const int nparams = static_cast<int>(paramInfo.size());
+                for (int attenId = 0; attenId < nparams; ++attenId)
+                {
+                    const SapphireParamInfo& info = paramInfo[attenId];
+                    if (info.isAttenuverter && info.context.chaosOption != ChaoticModulation::None)
+                    {
+                        const SapphireAttenuverterContext& context = info.context;
+                        if (context.inputPortId < inputs.size())
+                            if (!inputs[context.inputPortId].isConnected())
+                                if (params[attenId].value != 0)
+                                    mask |= context.chaosArray[0].originMask | context.chaosArray[1].originMask;
+                    }
+                }
+                return mask;
             }
         };
 
@@ -518,6 +547,13 @@ namespace Sapphire
                 pullFromRightWhenNeeded();
                 updateBorderVisibility();
                 checkSplash();
+                optimizeChaosFountain();
+            }
+
+            void optimizeChaosFountain()
+            {
+                if (auto emod = dynamic_cast<EmpathModule*>(module))
+                    emod->optimizeChaosFountain();
             }
 
             void checkSplash()
@@ -973,6 +1009,11 @@ namespace Sapphire
                 uint64_t getSeed() const override
                 {
                     return fountain.getSeed();
+                }
+
+                void optimizeChaosFountain() override
+                {
+                    fountain.enabledOscillatorsMask = chaosOriginMask();
                 }
 
                 void beginSeedChangeAntiClick(uint64_t seed) override
@@ -1786,6 +1827,11 @@ namespace Sapphire
                     return fountain.getSeed();
                 }
 
+                void optimizeChaosFountain() override
+                {
+                    fountain.enabledOscillatorsMask = chaosOriginMask();
+                }
+
                 void beginSeedChangeAntiClick(uint64_t seed) override
                 {
                     seedToRestore = seed;
@@ -2367,6 +2413,11 @@ namespace Sapphire
                 uint64_t getSeed() const override
                 {
                     return fountain.getSeed();
+                }
+
+                void optimizeChaosFountain() override
+                {
+                    fountain.enabledOscillatorsMask = chaosOriginMask();
                 }
 
                 float spectrumPower()

@@ -539,7 +539,6 @@ namespace Sapphire
         {
             fountain_t fountain{rack::random::u64()};
             unsigned chaosOutputOriginMask{};
-            float speedChaos{};
             Smoother chaosSeedSmoother{0.025};
             Smoother modelChangeSmoother{0.015};
             bool requestSeedSplash = false;
@@ -702,7 +701,6 @@ namespace Sapphire
             {
                 resetFountain();
                 chaosOutputOriginMask = 0;
-                speedChaos = 0;
                 chaosSeedSmoother.initialize();
                 modelChangeSmoother.initialize();
                 params.at(OUTPUT_MODE_BUTTON_PARAM).setValue(1);    // polyphonic output by default
@@ -983,7 +981,7 @@ namespace Sapphire
                         CHAOS_SPEED_PARAM,
                         CHAOS_SPEED_ATTEN,
                         CHAOS_SPEED_CV_INPUT,
-                        speedChaos,
+                        chaosSignal(CHAOS_SPEED_ATTEN, 0),
                         -ChaosOctaveRange,
                         +ChaosOctaveRange
                     );
@@ -1153,7 +1151,6 @@ namespace Sapphire
 
                 batch_t batch;
                 const float spread = updateChaos(args.sampleRate, batch);
-                speedChaos = batch.fetch(10).signal;    // safely discard originMask; it is already included in CHAOS_SPEED_ATTEN
                 sendChaosOutput(spread, batch, 14);
 
                 const PitchMode pitchMode = getPitchMode(PITCH_MODE_BUTTON_PARAM);
