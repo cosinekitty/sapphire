@@ -3,6 +3,11 @@ on:
   push:
     paths-ignore:
       - 'doc/**'
+      - '**.md'
+  pull_request:
+    paths-ignore:
+      - 'doc/**'
+      - '**.md'
 jobs:
   SapphireTest:
     runs-on: ubuntu-24.04

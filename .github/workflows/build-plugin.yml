@@ -3,9 +3,17 @@ on:
   push:
     paths-ignore:
       - 'doc/**'
+      - '**.md'
   pull_request:
     paths-ignore:
       - 'doc/**'
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: 'Also build for Mac'
+        type: boolean
+        default: true
 
 env:
   rack-sdk-version: 2.6.6
@@ -47,8 +55,12 @@ jobs:
             ${{ env.rack-plugin-toolchain-dir }}/plugin-build/*.vcvplugin
           name: ${{ matrix.platform }}
 
+  # GitHub's Mac runners often time out waiting for capacity, so build for Mac
+  # only for release candidate (rc2.*) and release (v2.*) tags, or when asked
+  # for by hand with workflow_dispatch.
   build-mac:
     name: mac
+    if: startsWith(github.ref, 'refs/tags/rc2.') || startsWith(github.ref, 'refs/tags/v2.') || inputs.mac
     runs-on: macos-26
     strategy:
       fail-fast: false

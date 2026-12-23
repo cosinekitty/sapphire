@@ -25,10 +25,11 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - Manual tests in Rack:
   - Don often pastes a patch selection as JSON. Each module's `params[].id` and `cables[].inputId`/`outputId` are positions in the `ParamId`/`InputId`/`OutputId` enums of `src/<module>_vcv.cpp`. Map them before reasoning about the patch.
   - When suggesting a test that expects "no change", also suggest a positive control that proves the signal path works (for example, the same CV with the attenuverter at +100%).
-- CI runs `.github/workflows/sapphire-tests.yml`: `cd util && ./prebuild && ./verify_clean && ./runtests`.
+- CI runs `.github/workflows/sapphire-tests.yml` on pushes and pull requests: `cd util && ./prebuild && ./verify_clean && ./runtests`.
   - `verify_clean` fails if `prebuild` changed any tracked file. Commit regenerated outputs together with their inputs.
-- `.github/workflows/doc-links.yml` runs `checklinks.py` on every push, because `sapphire-tests.yml` skips pushes that change only `doc/`.
-- `.github/workflows/build-plugin.yml` builds the plugin for Windows, Linux and macOS with `-Werror`.
+- `.github/workflows/doc-links.yml` runs `checklinks.py` on every push and pull request, because `sapphire-tests.yml` and `build-plugin.yml` skip changes that touch only `doc/` or Markdown files.
+- `.github/workflows/build-plugin.yml` builds the plugin for Windows and Linux with `-Werror`. GitHub's Mac runners often time out waiting for capacity, so the two Mac builds run only for `rc2.*` and `v2.*` tags, or by hand: `gh workflow run build-plugin.yml --ref <branch>`. If they time out on a tag, `gh run rerun <run-id> --failed` retries them.
+- The Mac builds don't use `-Werror` on purpose (commits 6ea784de20fe716d4b6eb10a16f7a55d6c116b09 and 20b91ac2d7395576a38f781cfd242657c31b96f8): Mac SDK warnings broke VCV's library build and the GitHub Mac build. Don't turn it back on without asking.
 - For quick experiments, include the engine headers (which need no Rack) in a scratch program built with `-fsanitize=address,undefined`, or with `-fsanitize=thread` to find races.
 
 ## Python scripts
