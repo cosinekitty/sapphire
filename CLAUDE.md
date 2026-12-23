@@ -98,13 +98,15 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
 
 ## Change log
-- `CHANGELOG.md` is an HTML table, newest entry first. It describes only the plugin itself. Never list documentation changes.
+- `CHANGELOG.md` is an HTML table, newest entry first. It describes only the plugin itself. Don't list individual documentation changes. When a release includes doc work, one short line at the end of the entry summarizes it (for example, "Many corrections and additions throughout the documentation").
+- List only what a user would notice while using the plugin. Leave out internal refactors, tooling, and `plugin.json` metadata of hidden modules.
 - Write for musicians, not developers. Say what a user would have noticed and what is different now. When a fix changes how existing patches sound, say so, and explain that the old behavior was a bug.
 - Check `git tag --list 'v*'` before editing an entry. A version with a `vX.Y.Z` tag is released and its entry is frozen: add changes to a new entry and bump `plugin.json`. `rcX.Y.Z.N` tags are release candidates; they do not mean the version is unreleased.
 - The plugin version lives only in `plugin.json`. The `version` fields inside preset files (`presets/**/*.vcvm`) record the version that saved them; leave them alone.
 
 ## VCV Rack facts worth remembering
 - Rack replaces NaN and infinite cable voltages with 0 (`Engine_stepFrameCables` / `finitize`). Modules never receive non-finite values from `getVoltage` or `getVoltageSum`, so do not add NaN guards for cable inputs. Values computed internally from params, sample rate and so on can still go wrong.
+- Modules marked `"hidden": true` in `plugin.json` (EchoTap, EchoOut, EmpathFilter, EmpathOutput) do not appear in the module browser. Users get them only through the main Echo or Empath module, which creates them automatically or when the user adds a tap. Their tags and descriptions are invisible to users.
 - Sample rates can range from 44.1 kHz up to 768 kHz. Size delay lines and clamp delay lengths with this in mind.
 - Threads:
   - `Module::process()` runs on the audio thread.
