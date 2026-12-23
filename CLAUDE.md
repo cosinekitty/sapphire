@@ -37,18 +37,7 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - For quick experiments, include the engine headers (which need no Rack) in a scratch program built with `-fsanitize=address,undefined`, or with `-fsanitize=thread` to find races.
 
 ## Python scripts
-- Validate every Python script with `mypy --strict` each time, right before running it. The shell scripts in `util` do this with a `RunPython` function, copied into each script that needs it:
-  ```bash
-  RunPython()
-  {
-      mypy --strict $1 || exit 1
-      PYTHON_COLORS=0 python3 $* || exit 1
-      return 0
-  }
-  ```
-- `PYTHON_COLORS=0` turns off colored error messages. Without it, piped output such as the GitHub Actions logs fills with terminal control characters.
-- CI can't call the shell function, so a workflow runs the two commands itself: `mypy --strict x.py && python3 x.py`.
-- Exception: `util/rack-manifest-validator.py` is VCV's tool for checking `plugin.json`. It does not pass `mypy --strict`, and `publish` runs it directly.
+- Validate every Python script with `mypy --strict` right before running it. The full rules (the `RunPython` helper, `PYTHON_COLORS=0`, the one exception) are in [util/CLAUDE.md](util/CLAUDE.md); read it before writing or running Python outside `util/` too, for example in a CI workflow.
 
 ## Code layout
 - `src/*_vcv.cpp` contains the Rack module and widget code, one file per module. The models are registered in `src/plugin.cpp` and `src/plugin.hpp`.
@@ -60,13 +49,10 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - `src/nucleus_init.hpp` is produced by `util/nukesolve.cpp`.
 - Commit generated files together with their source change. CI fails if `prebuild` changes anything.
 
-## Panels: `util/make_sapphire_svg.py` is the single source of truth
-- Each `Generate<Module>Panel(cdict)` function draws the artwork into `res/<module>.svg`. It also records the center of every control in mm with `controls.add('symbol', x, y)` on `cdict['<module>']`.
-- `SaveControls` writes all of the recorded locations to `src/sapphire_panel.cpp`. This is a lookup table keyed by module code, then symbol name, giving `(x, y)`. Each module also gets a `_panel` entry with its width and height.
+## Panels
+- Panel artwork and control positions come only from `util/make_sapphire_svg.py`; its rules are in [util/CLAUDE.md](util/CLAUDE.md).
 - C++ never hard-codes positions. `SapphireWidget("<modcode>", svg)` and `addSapphireInput`/`addSapphireOutput`/`addSapphireParam`/`addSapphireControlGroup(..., "symbol")` all go through `FindComponent(modcode, symbol)`. Custom drawing code calls `FindComponent` directly.
 - `FindComponent` returns `(0, 0)` without any error when a symbol is missing. A control that appears in the panel's top-left corner means the symbol names in Python and C++ don't match.
-- To move or add a control, edit the Python, run `util/make_panels`, and use the same symbol string in C++.
-- Supporting libraries: `util/svgpanel.py` (general SVG work) and `util/sapphire.py` (Sapphire colors, fonts and control groups). Both scripts must pass `mypy --strict`.
 
 ## Downstream builds of this source (don't break them)
 - **Cardinal** (DISTRHO/Cardinal, submodule `plugins/Sapphire`):
@@ -82,25 +68,7 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - **4ms MetaModule** (Ericxgao/metamodule-sapphire) builds a subset of the `src/*_vcv.cpp` files from an older fork, on hardware with limited CPU. Elastika has a 32 kHz option for it.
 
 ## User documentation
-- Each module's manual is `doc/<Module>.md`, linked from its entry in `README.md`. `plugin.json` holds the one-line description and tags shown in the VCV Library; keep them in step with the docs.
-- Shared features have their own pages; link to them instead of repeating them:
-  - `doc/SapphireAttenuverters.md`: low sensitivity, unipolar mode, Configure for V/OCT (with the list of knobs that offer it).
-  - `doc/NeonBorders.md`, `doc/SapphireChaosModules.md` (including automatic overflow reset), `doc/SapphireExpanderButtons.md`, `doc/VoltageFlipping.md`.
-  - README's "Features shared by Sapphire modules" section links to these.
-- Audience: VCV Rack musicians. Most are highly skilled in STEM fields but are not programmers. Explain what a control does to the sound, its range, its default, and where to find it. Leave out code-level detail.
-- Verify every claim against the code before writing it:
-  - ranges, defaults and units: `configParam`/`configControlGroup` and the engine constants;
-  - exact menu and tooltip text: the `createMenuItem`/`createBoolMenuItem` strings;
-  - where a control is on the panel: `util/make_sapphire_svg.py`;
-  - numeric behavior (output voltage ranges, noise statistics): a scratch program that includes the engine headers with `-D NO_RACK_DEPENDENCY`. Earlier docs had wrong numbers that only a simulation caught (Hiss σ is 1 V; chaos output ranges vary with CHAOS settings and modes).
-- Style:
-  - Write `&nbsp;` between a number and its unit (`20&nbsp;Hz`), and use `&plusmn;` and `&minus;`.
-  - For a context-menu option, say which modules offer it: `**DC reject cutoff** (Echo module only)`.
-  - Echo and Empath chains look like one seamless panel. Describe their controls relative to what the user sees (for example, "the button to the left of the spectrum graph"), not by which expander module holds them.
-  - Keep explanations short; a reader who doesn't know a standard term (such as DC offset) can look it up.
-- After editing docs, run `cd util && ./runtests`, which checks every relative link and `#anchor`, including links into `../README.md` and the old links in `CHANGELOG.md`. When renaming a doc, use `git mv` and update every link.
-- After adding or changing external links, also run `cd util && mypy --strict checklinks.py && python3 checklinks.py --remote`. It checks every `http:`/`https:` link (about 10 seconds) and runs in `publish`, but not in `runtests` or CI. A "could not verify" warning means the site refused an automated request; check that link by hand.
-- A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
+- Rules for writing and checking user docs (audience, verifying claims, style, link checks) are in [doc/CLAUDE.md](doc/CLAUDE.md). It loads by itself when a file in `doc/` is read; read it yourself before editing `README.md` or `CHANGELOG.md`, or a doc in `doc/` that you have not read yet.
 
 ## Change log
 - `CHANGELOG.md` is an HTML table, newest entry first. It describes only the plugin itself. Don't list individual documentation changes. When a release includes doc work, one short line at the end of the entry summarizes it (for example, "Many corrections and additions throughout the documentation").
