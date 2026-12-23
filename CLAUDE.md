@@ -31,7 +31,7 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
   - When suggesting a test that expects "no change", also suggest a positive control that proves the signal path works (for example, the same CV with the attenuverter at +100%).
 - CI runs `.github/workflows/sapphire-tests.yml` on pushes and pull requests: `cd util && ./prebuild && ./verify_clean && ./runtests`.
   - `verify_clean` fails if `prebuild` changed any tracked file. Commit regenerated outputs together with their inputs.
-- `.github/workflows/doc-links.yml` runs `checklinks.py` on every push and pull request, because `sapphire-tests.yml` and `build-plugin.yml` skip changes that touch only `doc/` or Markdown files.
+- `.github/workflows/doc-links.yml` runs `checklinks.py` on every push and pull request, because `sapphire-tests.yml` and `build-plugin.yml` skip changes that touch only `doc/`, `manual/` or Markdown files.
 - `.github/workflows/build-plugin.yml` builds the plugin for Windows and Linux with `-Werror`. GitHub's Mac runners often time out waiting for capacity, so the two Mac builds run only for `rc2.*` and `v2.*` tags, or by hand: `gh workflow run build-plugin.yml --ref <branch>`. If they time out on a tag, `gh run rerun <run-id> --failed` retries them.
 - The Mac builds don't use `-Werror` on purpose (commits 6ea784de20fe716d4b6eb10a16f7a55d6c116b09 and 20b91ac2d7395576a38f781cfd242657c31b96f8): Mac SDK warnings broke VCV's library build and the GitHub Mac build. Don't turn it back on without asking.
 - For quick experiments, include the engine headers (which need no Rack) in a scratch program built with `-fsanitize=address,undefined`, or with `-fsanitize=thread` to find races.
@@ -68,10 +68,13 @@ The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/Devel
 - **4ms MetaModule** (Ericxgao/metamodule-sapphire) builds a subset of the `src/*_vcv.cpp` files from an older fork, on hardware with limited CPU. Elastika has a 32 kHz option for it.
 
 ## User documentation
-- Rules for writing and checking user docs (audience, verifying claims, style, link checks) are in [doc/CLAUDE.md](doc/CLAUDE.md). It loads by itself when a file in `doc/` is read; read it yourself before editing `README.md` or `CHANGELOG.md`, or a doc in `doc/` that you have not read yet.
+- **Prefer VCV hosting.** Any documentation the VCV Library can host and render goes in `manual/`, in the Library's Markdown, rather than staying on GitHub. This includes the change log. Pages in `manual/` ship with the plugin, so when VCV Rack can show manuals offline, they will be there. Only material that the Library can't render, or that users don't need (developer notes, design diagrams), stays elsewhere.
+- The user manual is `manual/`. The VCV Library displays it from the published plugin package, and Rack's "Info > User manual" menu opens it there. `doc/` now holds only developer notes, Echo design diagrams, and "this page has moved" stubs at the old `doc/<Name>.md` paths; don't add user docs there.
+- Rules for writing and checking user docs (audience, verifying claims, Library Markdown, style, link checks) are in [manual/CLAUDE.md](manual/CLAUDE.md). It loads by itself when a file in `manual/` is read; read it yourself before editing `README.md`, or a page in `manual/` that you have not read yet.
 
 ## Change log
-- `CHANGELOG.md` is an HTML table, newest entry first. It describes only the plugin itself. Don't list individual documentation changes. When a release includes doc work, one short line at the end of the entry summarizes it (for example, "Many corrections and additions throughout the documentation").
+- The change log is `manual/changelog.md`, displayed by the VCV Library at https://library.vcvrack.com/CosineKitty-Sapphire/changelog. It is Markdown, newest entry first: one `### <version> (<d Mon yyyy>)` heading per release, followed by a list. It follows the Library Markdown rules in `manual/CLAUDE.md` (no raw HTML). The root `CHANGELOG.md` is only a "this page has moved" stub for old links; don't add entries to it.
+- The change log describes only the plugin itself. Don't list individual documentation changes. When a release includes doc work, one short line at the end of the entry summarizes it (for example, "Many corrections and additions throughout the documentation").
 - List only what a user would notice while using the plugin. Leave out internal refactors, tooling, and `plugin.json` metadata of hidden modules.
 - Write for musicians, not developers. Say what a user would have noticed and what is different now. When a fix changes how existing patches sound, say so, and explain that the old behavior was a bug.
 - Check `git tag --list 'v*'` before editing an entry. A version with a `vX.Y.Z` tag is released and its entry is frozen: add changes to a new entry and bump `plugin.json`. `rcX.Y.Z.N` tags are release candidates; they do not mean the version is unreleased.
@@ -110,16 +113,18 @@ Many modules share the same user-facing features. Look here first:
 - Follow the checklist in the developer guide:
   - panel generator, then `src/<name>_vcv.cpp` using `createSapphireModel`;
   - registration in `plugin.hpp`, `plugin.cpp` and `plugin.json`;
-  - `doc/<Name>.md`, `README.md` and `CHANGELOG.md`.
+  - `manual/<Slug>.md` (named after the module slug), `manual/plugin.md`, `README.md` and `manual/changelog.md`.
 
 ## Releases
-- Bump the version in `plugin.json` and add an entry to `CHANGELOG.md` (see "Change log" above).
-- `util/publish` runs the pre-push checks and pushes. Then Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
+- Bump the version in `plugin.json` and add an entry to `manual/changelog.md` (see "Change log" above).
+- `util/publish` runs the pre-push checks and pushes. One of them, VCV's `rack-manifest-validator.py`, fetches every top-level URL in `plugin.json` (`manualUrl`, `changelogUrl`, ...) and fails on a 404. A Library page made from a new `manual/` file exists only after VCV builds the release that contains it, so a top-level URL can point to such a page only in a later release.
+- After `publish`, Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
+- **Pending, for the release after 2.6.009:** once https://library.vcvrack.com/CosineKitty-Sapphire/changelog exists, change `changelogUrl` in `plugin.json` from GitHub's `CHANGELOG.md` (now a "this page has moved" stub) to that Library URL, then delete this item.
 
 ## Git
 - `main` is the main branch.
 - Use a topic branch for any change to what users run or load: the plugin code (`src/`), panels and other files in `res/`, `presets/`, `plugin.json`, and the build files.
-- Everything else may be committed directly to `main`: documentation, `README.md`, `CHANGELOG.md`, `CLAUDE.md`, CI workflows, and `util/` scripts whose generated output doesn't change. These can't harm anyone's patch, so they don't need isolating, and a mistake is fixed with another push.
+- Everything else may be committed directly to `main`: documentation (including `manual/`, even though it ships in the plugin package), `README.md`, `CLAUDE.md`, CI workflows, and `util/` scripts whose generated output doesn't change. These can't harm anyone's patch, so they don't need isolating, and a mistake is fixed with another push.
 - Commit only when the author asks. "Do not commit" means leave the changes in the working tree for review.
 - Commit summary lines describe the most interesting change, not routine parts such as a version bump.
 - When a file or commit message refers to a commit, write its full, unabbreviated hash (as `git rev-parse` prints it), so it can't become ambiguous as the history grows.
@@ -127,6 +132,7 @@ Many modules share the same user-facing features. Look here first:
 - Keep a code fix, its documentation, and its change log entry in separate commits unless asked otherwise.
 
 ## Working with Don
+- "Tribal knowledge" is Don's name for the Claude-related Markdown files inside this repository: this `CLAUDE.md` and the `CLAUDE.md` files in subdirectories (`manual/CLAUDE.md`, `util/CLAUDE.md`). When Don asks to add something to the tribal knowledge, put it in whichever of these files fits best, and keep it in the repository, not only in Claude's private memory.
 - For larger reviews (such as a documentation audit), report findings first with short IDs, then fix them one item or one small group at a time.
 - Show drafts and diffs before committing. When a fix reveals something outside the request, mention it and ask instead of changing it.
 - After a commit, say what was committed and summarize what remains.

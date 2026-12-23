@@ -3,10 +3,12 @@ on:
   push:
     paths-ignore:
       - 'doc/**'
+      - 'manual/**'
       - '**.md'
   pull_request:
     paths-ignore:
       - 'doc/**'
+      - 'manual/**'
       - '**.md'
 jobs:
   SapphireTest:
