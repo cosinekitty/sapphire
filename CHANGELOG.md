@@ -23,6 +23,7 @@
                     <li>Chaops: a negative voltage on the MEMORY CV input could select the wrong memory cell on some computers. Negative voltages now wrap around to the highest memory addresses, as described in the <a href="doc/Chaops.md">Chaops documentation</a>.</li>
                 </ul>
             </li>
+            <li>Empath uses less CPU. Its chaos engine now runs only the chaotic signals that are actually modulating something. A signal pauses while every attenuverter it feeds is at zero or has a cable in its CV input, and resumes as soon as it is needed again. Because the attenuverters default to zero, Empath's chaos engine uses no CPU until you turn one up.</li>
             <li>Many corrections and additions throughout the documentation, including features that were not documented before.</li>
         </ul>
     </td>
