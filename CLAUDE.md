@@ -3,6 +3,10 @@
 Sapphire is a VCV Rack 2 plugin by Don Cross. It is written in C++17.
 The full developer guide for humans is [doc/dev/DeveloperGuide.md](doc/dev/DeveloperGuide.md). It covers the quick start, how to add a new module, downstream projects, and succession. Dave Benham is the designated backup maintainer ([VCVRack/library#733](https://github.com/VCVRack/library/issues/733#issuecomment-2227033177)).
 
+## Existing patches must behave identically (hard rule)
+- After a Sapphire upgrade, patches people have already made must sound and behave exactly as before. This applies to virtually every change.
+- When a fix needs a choice, prefer the one that keeps existing patches identical. Change how existing patches sound only when Don explicitly approves, and then follow "Change log" below.
+
 ## Coding style
 - Indent with 4 spaces. Never use tabs. Leave no trailing whitespace.
 - Put each brace on its own line, so the opening and closing braces line up vertically (Allman style).
