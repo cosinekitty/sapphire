@@ -123,7 +123,21 @@ Many modules share the same user-facing features. Look here first:
 - Bump the version in `plugin.json` and add an entry to `manual/changelog.md` (see "Change log" above).
 - **Release candidates come first.** Before a release, Don tags release candidates so that other people can test the complete plugin. Pushing a tag `rcX.Y.ZZZ.NN` makes `build-plugin.yml` build every platform (Macs included) and publish a GitHub pre-release with the downloads. `X.Y.ZZZ` is the version in `plugin.json`, whose last part `ZZZ` is three decimal digits (`2.6.009`). `NN` is two decimal digits: the first candidate for 2.6.009 is `rc2.6.009.01`, then `rc2.6.009.02`, and so on (2.6.008 reached `rc2.6.008.28`). **A candidate must provide the plugin for all four platforms** (Windows, Linux, Mac x64, Mac arm64); one that doesn't is a failed candidate. If a Mac build times out waiting for a GitHub runner, rerun it with `gh run rerun <run-id> --failed` until it succeeds, without asking. The version in `plugin.json` stays the same for every candidate. Tags are annotated, with a short message such as `Sapphire Belle pre-release 28`. The release itself, `v<version>`, is tagged on the same commit as the last candidate.
 - `util/publish` runs the pre-push checks and pushes. One of them, VCV's `rack-manifest-validator.py`, fetches every top-level URL in `plugin.json` (`manualUrl`, `changelogUrl`, ...) and fails on a 404. A Library page made from a new `manual/` file exists only after VCV builds the release that contains it, so a top-level URL can point to such a page only in a later release.
-- After `publish`, Don posts `Version: X` and `Commit: <sha>` in VCVRack/library#733.
+- **Submitting to VCV.** After the `v<version>` tag's build succeeds, Don posts a comment in VCVRack/library#733 asking VCV to publish the release. Claude only drafts it and prints it in the session; Don posts it himself. The comment is plain GitHub Markdown in this form (the 2.6.005 submission was the model):
+
+  ```
+  Version: 2.6.009
+  Source: https://github.com/cosinekitty/sapphire
+  Commit: <full 40-character hash of the commit the v tag points to>
+
+   - <one item per user-visible change, in the change log's words,
+     shortened where it helps>
+  ```
+
+  - `Commit` is the full hash from `git rev-parse v<version>^{commit}` (not the tag object's hash).
+  - The list follows that version's entry in `manual/changelog.md`; it is for VCV, so a short summary of each change is enough.
+  - Links to the manual go to the Library pages (`https://library.vcvrack.com/CosineKitty-Sapphire/...`), which exist once VCV publishes the release.
+  - VCV (Andrew Belt) replies "Published ... at <commit>" and closes the issue. Until then, Don may edit his comment to a newer version and hash, noting the edit.
 - How VCV handles the release: its scripts are public, in the VCVRack/library repository (`library.py`, `py/plugin.py`, `py/config.py`) and VCVRack/rack-plugin-toolchain. Read them to answer "will VCV accept or handle X?" instead of guessing.
   - VCV builds each platform with our `Makefile` (`make dist`). The package holds exactly what `DISTRIBUTABLES` lists. To see what ships, run `make dist` and list `dist/CosineKitty-Sapphire/`.
   - The Library copies the manual out of the built Linux package (`copy_manuals`), never from the repository.
