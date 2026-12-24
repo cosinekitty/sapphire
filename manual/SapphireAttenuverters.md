@@ -14,7 +14,7 @@ These are called *control groups*.
 For example, in Sapphire Nucleus, there are 5 control groups
 labeled SPEED, DECAY, MAGNET, IN, and OUT:
 
-![Nucleus](https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Nucleus.png)
+![Nucleus](images/nucleus.png)
 
 Many times I have found cases where a very small attenuverter
 knob tweak causes a massive change in the nature of the generated sound.

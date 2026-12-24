@@ -10,9 +10,9 @@ The Sapphire plugin offers the following collection of modules that allow you to
 
 The modules [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md) each implement a specific chaotic attractor. See their respective documentation pages for details.
 
-[![Frolic](https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Frolic.png)](Frolic.md)
-[![Glee](https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Glee.png)](Glee.md)
-[![Lark](https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Lark.png)](Lark.md)
+[![Frolic](images/frolic.png)](Frolic.md)
+[![Glee](images/glee.png)](Glee.md)
+[![Lark](images/lark.png)](Lark.md)
 
 ## General purpose module Zoo (advanced)
 
@@ -20,7 +20,7 @@ The modules [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md) each imple
 
 If you are comfortable with algebra and vectors, you can enter in your own chaotic oscillator formulas and create an unlimited variety of shapes and patterns.
 
-[![Zoo](https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Zoo.png)](Zoo.md)
+[![Zoo](images/zoo.png)](Zoo.md)
 
 ## Automatic reset
 

@@ -35,7 +35,7 @@ An opinionated complex oscillator designed for polyphonic stereo operation. Incl
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Belle#manual">Sapphire Belle documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Belle#manual"><img src="manual/images/belle.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Belle#manual"><img src="manual/images/belle.png" height="646" /></a>
 
 ---
 
@@ -45,7 +45,7 @@ A left-expander module that provides additional functionality for Sapphire [chao
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Chaops#manual">Sapphire Chaops documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Chaops#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Chaops.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Chaops#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Chaops.png" height="646" /></a>
 
 ---
 
@@ -55,7 +55,7 @@ A customizable multi-tap delay that lets you build your own unique delay setup, 
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Echo#manual">Sapphire Echo documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Echo#manual"><img src="manual/images/echo.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Echo#manual"><img src="manual/images/echo.png" height="646" /></a>
 
 ---
 
@@ -66,7 +66,7 @@ hexagonal mesh of balls and springs.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Elastika#manual">Sapphire Elastika documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Elastika#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Elastika.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Elastika#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Elastika.png" height="646" /></a>
 
 ---
 
@@ -77,7 +77,7 @@ Features internal chaotic modulation options.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Empath#manual">Sapphire Empath documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Empath#manual"><img src="manual/images/empath.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Empath#manual"><img src="manual/images/empath.png" height="646" /></a>
 
 ---
 
@@ -87,7 +87,7 @@ A polyphonic envelope follower and pitch detector.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Env#manual">Sapphire Env documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Env#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Env.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Env#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Env.png" height="646" /></a>
 
 ---
 
@@ -97,7 +97,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Frolic#manual">Sapphire Frolic documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Frolic#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Frolic.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Frolic#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Frolic.png" height="646" /></a>
 
 ---
 
@@ -109,7 +109,7 @@ by [Chris Johnson](https://github.com/airwindows/airwindows).
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Galaxy#manual">Sapphire Galaxy documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Galaxy#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Galaxy.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Galaxy#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Galaxy.png" height="646" /></a>
 
 ---
 
@@ -119,7 +119,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Glee#manual">Sapphire Glee documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Glee#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Glee.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Glee#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Glee.png" height="646" /></a>
 
 ---
 
@@ -130,7 +130,7 @@ Operates in lowpass, bandpass, or highpass mode.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual">Sapphire Gravy documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Gravy.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Gravy.png" height="646" /></a>
 
 ---
 
@@ -140,7 +140,7 @@ A random vector generator whose outputs point in all directions of an N-dimensio
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Hiss#manual">Sapphire Hiss documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Hiss#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Hiss.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Hiss#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Hiss.png" height="646" /></a>
 
 ---
 
@@ -150,7 +150,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Lark#manual">Sapphire Lark documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Lark#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Lark.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Lark#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Lark.png" height="646" /></a>
 
 ---
 
@@ -161,7 +161,7 @@ which is sometimes different from setting their voltages to 0.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Moots#manual">Sapphire Moots documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Moots#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Moots.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Moots#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Moots.png" height="646" /></a>
 
 ---
 
@@ -172,7 +172,7 @@ The output can be used for control voltages or audio signals.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Nucleus#manual">Sapphire Nucleus documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Nucleus#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Nucleus.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Nucleus#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Nucleus.png" height="646" /></a>
 
 ---
 
@@ -186,7 +186,7 @@ to create novel chaotic control signals for modulating generative movement in yo
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pivot#manual">Sapphire Pivot documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pivot#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Pivot.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pivot#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Pivot.png" height="646" /></a>
 
 ---
 
@@ -197,7 +197,7 @@ for each particle instead of 3 monophonic ports.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual">Sapphire Polynucleus documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Polynucleus.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Polynucleus.png" height="646" /></a>
 
 ---
 
@@ -209,7 +209,7 @@ or anywhere in between.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pop#manual">Sapphire Pop documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pop#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Pop.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pop#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Pop.png" height="646" /></a>
 
 ---
 
@@ -221,7 +221,7 @@ Calculates the cross product of two input vectors.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual">Sapphire Rotini documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Rotini.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Rotini.png" height="646" /></a>
 
 ---
 
@@ -233,7 +233,7 @@ This is the polyphonic version of the [Gravy](https://library.vcvrack.com/Cosine
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Sauce#manual">Sapphire Sauce documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Sauce#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Sauce.png"/></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Sauce#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Sauce.png" height="646" /></a>
 
 ---
 
@@ -245,7 +245,7 @@ SplitAddMerge saves patch screen space because it is only 2 HP wide.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/SplitAddMerge#manual">Split/Add/Merge documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/SplitAddMerge#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/SplitAddMerge.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/SplitAddMerge#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/SplitAddMerge.png" height="646" /></a>
 
 ---
 
@@ -255,7 +255,7 @@ An alternative input module for feeding data into Tricorder.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tin#manual">Sapphire Tin documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tin#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tin.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tin#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tin.png" height="646" /></a>
 
 ---
 
@@ -265,7 +265,7 @@ A utility for extracting vector data from Tricorder as output ports.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tout#manual">Sapphire Tout documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tout#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tout.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tout#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tout.png" height="646" /></a>
 
 ---
 
@@ -275,7 +275,7 @@ A 3D oscilloscope designed for Frolic, Glee, and other 3D signals.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tricorder#manual">Sapphire Tricorder documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tricorder#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tricorder.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Tricorder#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Tricorder.png" height="646" /></a>
 
 ---
 
@@ -285,7 +285,7 @@ A complex tubular waveguide synthesizer.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/TubeUnit#manual">Sapphire Tube Unit documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/TubeUnit#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/TubeUnit.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/TubeUnit#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/TubeUnit.png" height="646" /></a>
 
 ---
 
@@ -295,4 +295,4 @@ A user-programmable [chaotic oscillator](https://library.vcvrack.com/CosineKitty
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Zoo#manual">Sapphire Zoo documentation</a>
 
-<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Zoo#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Zoo.png" /></a>
+<a href="https://library.vcvrack.com/CosineKitty-Sapphire/Zoo#manual"><img src="https://library.vcvrack.com/screenshots/400/CosineKitty-Sapphire/Zoo.png" height="646" /></a>
