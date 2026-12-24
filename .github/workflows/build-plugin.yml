@@ -90,7 +90,7 @@ jobs:
           export RACK_DIR=$HOME/sdk-x64/Rack-SDK
           export CROSS_COMPILE=x86_64-apple-darwin
           make dep
-          make dist
+          make -j"$(sysctl -n hw.logicalcpu)" dist
           mkdir -p $RUNNER_TEMP/mac-x64
           mv dist/*.vcvplugin $RUNNER_TEMP/mac-x64/
       - name: Build plugin for mac-arm64
@@ -101,7 +101,7 @@ jobs:
           # dist/, dep/), so no x64 object file gets into the arm64 plugin.
           make clean cleandep
           make dep
-          make dist
+          make -j"$(sysctl -n hw.logicalcpu)" dist
           mkdir -p $RUNNER_TEMP/mac-arm64
           mv dist/*.vcvplugin $RUNNER_TEMP/mac-arm64/
       # The artifact names are the same as when each Mac build had its own job;
