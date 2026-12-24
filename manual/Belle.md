@@ -6,7 +6,7 @@
 
 Belle is much more than a VCO. It includes:
 * An ADSR envelope
-* Five voice models with lots of timbre parameters
+* Five voice models with lots of timbre parameters, plus a silence model for when you need only Belle's envelope and pitch outputs
 * An integrated chaos engine to facilitate generative movement in your patches
 * Real-time graphical display of envelope and waveform to help you "pilot" your patch
 
@@ -48,7 +48,7 @@ To complete the simple "musical instrument" setup of Belle, we connect the outpu
 
 ### Model selection
 
-Belle provides 5 different voice models. Each of the models maintains independent control settings for the 3&times;4 grid. For example, if you set the envelope release **REL** for the sine model, then change to the triangle model, the **REL** control will snap to a different setting. If you change back to sine, the original value you set will be restored. This allows you to **configure each of the 5 voice models independently**. You can then rapidly jump back and forth during a performance just by turning the MODEL knob, and settings will remain "sticky" for each model.
+Belle provides 6 models: 5 voice models and a silence model. Each of the models maintains independent control settings for the 3&times;4 grid. For example, if you set the envelope release **REL** for the sine model, then change to the triangle model, the **REL** control will snap to a different setting. If you change back to sine, the original value you set will be restored. This allows you to **configure each of the 6 models independently**. You can then rapidly jump back and forth during a performance just by turning the MODEL knob, and settings will remain "sticky" for each model.
 
 Also, different models redefine two of the control groups: in the right column of 4 controls, the middle 2 will change depending on the model, because different timbre effects are more appropriate for different models.
 
@@ -59,8 +59,13 @@ Also, different models redefine two of the control groups: in the right column o
 * **saw**: A chorus of sawtooth waves at slightly different frequencies (controlled by **DETUNE**) and stereo field positions (controlled by **SPREAD** and **PAN**). Increasing **CHORUS** fades in more and more voices, which also increases CPU overhead.
 * **square**: A bandlimited square wave oscillator with a **PWM** (pulse width modulation) control and a shape-morphing **SPLIT** control. The easiest way to understand these controls is to watch the **oscilloscope** display while turning these two knobs.
 * **wind**: A noise source fed through a resonant filter to provide whisper-like to flute-like sounds, depending on the **RES** (resonance) control. Wind also includes the same saturation **SAT** control as sine, which adds harmonic depth to the sound.
+* **silence**: Makes no audio, and uses very little CPU. Choose it when you use Belle only to control another module through the [ENV, PITCH, and EOC outputs](#Output-ports-and-controls), for example to play another VCO. The pitch, glide, envelope, and gate controls work as usual, and so does the chaos engine, including the CHAOS output. The L and R outputs stay at 0&nbsp;V. In the 3&times;4 grid, **PAN** and the 4 controls in the right column have no effect. While silence is selected, their knobs and attenuverters are shaded gray and can't be turned, and their labels disappear.
 
 You can select the voice model using the **MODEL** stepper knob in the upper left corner of Belle's panel. Also, there is a CV input port to adjust which model is selected. Each increase or decrease of 1 volt causes the model to change. Models "wrap around", so no matter how high or low the voltage goes, the model will change with each additional volt.
+
+The picture below shows a typical use of the silence model. A keyboard module sends pitch and gate signals to Belle's PITCH and GATE inputs. Belle is set to silence, so it makes no sound of its own. Instead, Belle's PITCH output sets the pitch of a VCV VCO, and Belle's ENV output controls a VCA that shapes the VCO's volume. This way, Belle's pitch controls (FREQ, OCT, GLIDE) and its envelope (ATT, DEC, SUS, REL) play a different oscillator.
+
+![Belle in silence mode, playing a VCV VCO](images/belle_silence_example.png)
 
 ---
 
@@ -225,7 +230,7 @@ Inside the curved corners of the CHAOS box are 4 buttons.
 On the right side of Belle's panel are some output ports and a few controls.
 
 * **ENV**: Belle provides a polyphonic envelope output. This exposes the internal ADSR envelope as a voltage for other modules to use.
-* **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you can control some other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module.
+* **PITCH**: There is also a polyphonic V/OCT pitch output port. This is **not the same** as the PITCH input port; it includes the final instantaneous combination of the PITCH input port, the FREQ control, and the OCT control, with all the pitch tracking options considered. Using both ENV and PITCH output ports, you can control some other VCO's pitch and envelope. In other words, you can use Belle as a pitch and envelope processor to control some other audio module. If you don't need Belle's own audio, select the **silence** [model](#Model-selection) to save CPU.
 * **EOC** (end of cycle): Polyphonic port that outputs a trigger at the end of each envelope cycle. Thus you can send a trigger to make something happen every time a note ends on a given channel. When Belle is in LOOP mode, an end-of-cycle trigger occurs after each loop.
 * **CHAOS**: The internal chaos engine is available for use by other modules, thanks to this port. There is a small knob on each side of the port:
     * To the **right** of the port is a stepped knob that controls how many channels exist in the output. Setting the knob to 0 (the default) causes the output channel count to match the input's channel count, as displayed on the channel count indicator. Setting the knob to a value 1..16 causes the chaotic signal output to have that number of channels. Every channel receives a different chaotic signal.

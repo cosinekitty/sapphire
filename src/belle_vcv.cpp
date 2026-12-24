@@ -551,6 +551,7 @@ namespace Sapphire
             AdsrVoiceEngine<SawEngine, 4> polySaw{"saw", "Detune", "Chorus", "Spread", "Lowpass cutoff", 8.0};
             AdsrVoiceEngine<SquareEngine> polySquare{"square", "Detune", "PWM", "Split", "Lowpass cutoff"};
             AdsrVoiceEngine<WindEngine> polyWind{"wind", "Detune", "Saturation", "Resonance", "Lowpass cutoff"};
+            AdsrVoiceEngine<SilenceEngine> polySilence{"silence", "Unused", "Unused", "Unused", "Unused"};
             std::vector<EngineInfo> polyEngineList;
             unsigned currentEngineIndex{};
             float mildSensitivityLevel = 0.2;
@@ -565,6 +566,7 @@ namespace Sapphire
                 polyEngineList.push_back(EngineInfo(&polySaw));
                 polyEngineList.push_back(EngineInfo(&polySquare));
                 polyEngineList.push_back(EngineInfo(&polyWind));
+                polyEngineList.push_back(EngineInfo(&polySilence));     // keep new models after existing ones, so saved MODEL knob values keep their meaning
 
                 config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
 
@@ -769,6 +771,11 @@ namespace Sapphire
             PolyStereoVoice& getCurrentEngine() const
             {
                 return *polyEngineList[currentEngineIndex].engine;
+            }
+
+            bool isSilentEngineSelected() const
+            {
+                return getCurrentEngine().isSilent();
             }
 
             void onReset(const ResetEvent& e) override
@@ -1515,10 +1522,36 @@ namespace Sapphire
         };
 
 
+        struct UnusedParamVeil : OpaqueWidget
+        {
+            // Covers a knob or button that has no effect in the selected model.
+            // It absorbs left clicks and hovering, so the control can't be moved
+            // and shows no tooltip. Right-clicks still open the module's menu.
+
+            explicit UnusedParamVeil(const Widget* control)
+            {
+                const float margin = mm2px(0.4);
+                box = control->box.grow(Vec(margin, margin));
+                hide();
+            }
+
+            void draw(const DrawArgs& args) override
+            {
+                const float radius = std::min(box.size.x, box.size.y) / 2;
+                nvgBeginPath(args.vg);
+                nvgRoundedRect(args.vg, 0, 0, box.size.x, box.size.y, radius);
+                nvgFillColor(args.vg, nvgRGBA(0x30, 0x40, 0x58, 0x88));    // dark gray with a blue tint, so unused controls fade into the panel
+                nvgFill(args.vg);
+            }
+        };
+
+
         struct BelleWidget : SapphireWidget
         {
             BelleModule* belleModule{};
             std::vector<BelleOverlayInfo> labelOverlayList;
+            std::vector<Widget*> silenceVeilList;      // covers controls that do nothing in the silence model
+            SvgOverlay* panLabel{};                     // hidden in the silence model
 
             explicit BelleWidget(BelleModule* module)
                 : SapphireWidget("belle", asset::plugin(pluginInstance, "res/belle.svg"))
@@ -1564,6 +1597,47 @@ namespace Sapphire
                 addOverlappingNoteButton();
                 addSapphireChannelDisplay("channel_display");
                 addOverlays();
+                addPanLabel();
+                addSilenceVeils();
+            }
+
+            void addPanLabel()
+            {
+                // Visible even without a module, so the module browser shows the PAN label.
+                panLabel = SvgOverlay::Load("res/belle_label_pan.svg");
+                addChild(panLabel);
+            }
+
+            void addParamVeil(int paramId)
+            {
+                if (ParamWidget* control = getParam(paramId))
+                {
+                    auto veil = new UnusedParamVeil(control);
+                    addChild(veil);
+                    silenceVeilList.push_back(veil);
+                }
+            }
+
+            void addControlGroupVeils(int paramId, int attenId)
+            {
+                // Veil only the knob and its attenuverter. The mono/poly chaos button stays usable,
+                // so the button that toggles all of them works the same way in every model.
+                addParamVeil(paramId);
+                addParamVeil(attenId);
+            }
+
+            void addSilenceVeils()
+            {
+                // Veils appear only inside the 3x4 grid of control groups, because that grid
+                // is the only part of the panel that changes when the user changes models.
+                // Controls outside it, such as LEVEL and the output format button, are
+                // universal across all models: a silent signal can still be amplified or attenuated.
+                // Ports get no veil: cables can be connected and removed as usual, and an unused
+                // CV input is no different from one whose attenuverter is at zero.
+                for (int m = 0; m < static_cast<int>(NUM_DYNAMIC_PARAMS); ++m)
+                    addControlGroupVeils(MOD_PARAM_0 + m, MOD_ATTEN_0 + m);
+
+                addControlGroupVeils(PAN_PARAM, PAN_ATTEN);
             }
 
             void addOutputModeButton()
@@ -1670,6 +1744,12 @@ namespace Sapphire
                     const std::string& currentEngineName = belleModule->getCurrentEngine().name;
                     for (const BelleOverlayInfo& info : labelOverlayList)
                         info.layer->setVisible(info.engineName == currentEngineName);
+
+                    const bool silent = belleModule->isSilentEngineSelected();
+                    for (Widget* veil : silenceVeilList)
+                        veil->setVisible(silent);
+
+                    panLabel->setVisible(!silent);
 
                     belleModule->updateControls();
                     if (belleModule->requestSeedSplash)

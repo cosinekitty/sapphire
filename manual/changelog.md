@@ -1,5 +1,10 @@
 ## Sapphire change log
 
+### 2.6.010 (24 Dec 2026)
+
+- [Belle](Belle.md#Model-selection) has a new **silence** model, for when you use Belle only to control another module through its ENV, PITCH, and EOC outputs. It makes no audio and uses very little CPU. While silence is selected, the knobs in the 3&times;4 grid that have no effect in this model are shaded gray and can't be turned.
+- The silence model comes after wind, so existing patches keep the model they had selected. However, if a patch changes the model with a voltage at the MODEL CV input, the models now wrap around every 6&nbsp;V instead of every 5&nbsp;V, so the same voltage may select a different model than before.
+
 ### 2.6.009 (23 Dec 2026)
 
 - Fixed a bug in Belle: modulation could push the DETUNE control outside its intended range. The DETUNE knob ranges from 0 to 1, but in version 2.6.008 the attenuverter, CV input, or chaotic modulation could push the final DETUNE value below 0, down to &minus;1. Instead of reducing the detune, negative values detuned the sound again with the left and right sides swapped. Now the final DETUNE value always stays between 0 and 1. Patches that drive DETUNE with modulation may sound different: wherever the modulated value used to go below 0, there is now no detune at all.

@@ -2,6 +2,7 @@
 #include <array>
 #include <algorithm>
 #include <cmath>
+#include <type_traits>
 #include <utility>
 #include "rack.hpp"
 #include "sapphire_vcvrack.hpp"
@@ -367,6 +368,25 @@ namespace Sapphire
     };
 
 
+    struct SilenceEngine : MonoVoiceEngine
+    {
+        // The silence model makes no audio. Belle still runs the envelope and
+        // pitch trackers, so it can provide the ENV, PITCH and EOC outputs to
+        // drive another VCO, while using almost no CPU time.
+
+        void initialize() override {}
+
+        float update(float, const VoiceContext&, const MonoSideInfo&, VoiceOutput&) override
+        {
+            return 0;   // never called: StereoSource::process returns before rendering audio
+        }
+    };
+
+
+    template <typename mono_engine_t>
+    constexpr bool IsSilentEngine = std::is_same_v<mono_engine_t, SilenceEngine>;
+
+
     struct PolyStereoFrame
     {
         unsigned nchannels{};
@@ -475,6 +495,8 @@ namespace Sapphire
 
         virtual PolyResult process(float sampleRateHz, unsigned nchannels) = 0;
 
+        virtual bool isSilent() const = 0;
+
         NoteInfo& currentNoteForChannel(unsigned c)
         {
             return noteRingForChannel[c].currentNote();
@@ -553,6 +575,12 @@ namespace Sapphire
         StereoFrame process(float sampleRateHz, const VoiceContext& context, VoiceOutput& vox, const VoiceOptions& options)
         {
             float env = envelope.process(sampleRateHz, context, vox, options);
+
+            if constexpr (IsSilentEngine<mono_engine_t>)
+            {
+                // Only the envelope matters. Don't spend any time rendering audio.
+                return StereoFrame(0, 0, 0);
+            }
 
             // In addition to the ADSR envelope, we have a frequency attenuation envelope.
             // Always track the center frequency pitch.
@@ -687,6 +715,11 @@ namespace Sapphire
         {
             PolyStereoVoice::initialize();
             AdsrVoiceEngine_initialize();
+        }
+
+        bool isSilent() const override
+        {
+            return IsSilentEngine<mono_engine_t>;
         }
 
         void eraseNote(unsigned c, unsigned r) override

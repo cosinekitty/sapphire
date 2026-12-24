@@ -2986,7 +2986,7 @@ def GenerateBellePanel(cdict: ControlDict) -> int:
         addControlGroup(1, 0, 'freq',    'FREQ' )
         addControlGroup(1, 1, 'oct',     'OCT'  )
         addControlGroup(1, 2, 'glide',   'GLIDE')
-        addControlGroup(1, 3, 'pan',     'PAN'  )
+        addControlGroup(1, 3, 'pan',     ''     )     # label is in a separate SVG, hidden by models that make no audio
         addControlGroup(2, 0, 'attack',  'ATT'  )
         addControlGroup(2, 1, 'decay',   'DEC'  )
         addControlGroup(2, 2, 'sustain', 'SUS'  )
@@ -3009,10 +3009,20 @@ def GenerateBelleOverlay(engineName:str, m0:str, m1:str, m2:str, m3:str) -> int:
     panel.append(pl)
     with Font(SAPPHIRE_FONT_FILENAME) as font:
         xCenter = xBelle(3)
-        pl.append(CenteredControlTextPath(font, m0, xCenter, yBelleControlLabel(0)))
-        pl.append(CenteredControlTextPath(font, m1, xCenter, yBelleControlLabel(1)))
-        pl.append(CenteredControlTextPath(font, m2, xCenter, yBelleControlLabel(2)))
-        pl.append(CenteredControlTextPath(font, m3, xCenter, yBelleControlLabel(3)))
+        for row, label in enumerate([m0, m1, m2, m3]):
+            if label:   # an empty label means the model does not use that control
+                pl.append(CenteredControlTextPath(font, label, xCenter, yBelleControlLabel(row)))
+    return Save(panel, svgFileName)
+
+
+def GenerateBelleLabel(name:str, text:str, col:int, row:int) -> int:
+    # A label that the C++ code can hide when the selected model doesn't use its control.
+    svgFileName = '../res/belle_label_{}.svg'.format(name)
+    panel = Panel(BELLE_PANEL_WIDTH)
+    pl = Element('g', 'PanelLayer')
+    panel.append(pl)
+    with Font(SAPPHIRE_FONT_FILENAME) as font:
+        pl.append(CenteredControlTextPath(font, text, xBelle(col), yBelleControlLabel(row)))
     return Save(panel, svgFileName)
 
 
@@ -3023,7 +3033,8 @@ def GenerateBelleEngineOverlays() -> int:
         GenerateBelleOverlay('triangle' , 'DETUNE'  ,  'PWM'    ,  'SPLIT' ,  'LP' ) or
         GenerateBelleOverlay('saw'      , 'DETUNE'  ,  'CHORUS' ,  'SPREAD',  'LP' ) or
         GenerateBelleOverlay('square'   , 'DETUNE'  ,  'PWM'    ,  'SPLIT' ,  'LP' ) or
-        GenerateBelleOverlay('wind'     , 'DETUNE'  ,  'SAT'    ,  'RES'   ,  'LP' )
+        GenerateBelleOverlay('wind'     , 'DETUNE'  ,  'SAT'    ,  'RES'   ,  'LP' ) or
+        GenerateBelleOverlay('silence'  , ''        ,  ''       ,  ''      ,  ''   )
     )
 
 #--------------------------------------------------------------------------------------------------
@@ -3033,6 +3044,7 @@ if __name__ == '__main__':
     sys.exit(
         GenerateBellePanel(cdict) or
         GenerateBelleEngineOverlays() or
+        GenerateBelleLabel('pan', 'PAN', 1, 3) or
         GenerateTinyButtonImages() or
         GenerateMultiTapPanels(cdict) or
         GenerateEmpathPanels(cdict) or
