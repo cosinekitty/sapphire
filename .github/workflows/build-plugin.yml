@@ -60,14 +60,14 @@ jobs:
   # GitHub's Mac runners often time out waiting for capacity, so build for Mac
   # only for release candidate (rc2.*) and release (v2.*) tags, or when asked
   # for by hand with workflow_dispatch.
+  #
+  # Both Mac builds run one after the other in this one job, so each run needs
+  # only one scarce Mac runner instead of two (issue #202). macos-26 is an
+  # Apple Silicon machine; the x64 build is cross-compiled for Intel Macs.
   build-mac:
     name: mac
     if: startsWith(github.ref, 'refs/tags/rc2.') || startsWith(github.ref, 'refs/tags/v2.') || inputs.mac
     runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [x64, arm64]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -79,22 +79,43 @@ jobs:
           key: ${{ github.sha }}-${{ github.run_id }}
       - name: Get Rack-SDK
         run: |
-          pushd $HOME
-          wget -O Rack-SDK.zip https://vcvrack.com/downloads/Rack-SDK-${{ env.rack-sdk-version }}-mac-${{ matrix.platform }}.zip
-          unzip Rack-SDK.zip
-      - name: Build plugin
+          # Each zip holds a top-level Rack-SDK folder, so unzip them into
+          # separate folders to keep the two SDKs apart.
+          for platform in x64 arm64; do
+            wget -O $RUNNER_TEMP/Rack-SDK-$platform.zip https://vcvrack.com/downloads/Rack-SDK-${{ env.rack-sdk-version }}-mac-$platform.zip
+            unzip -q $RUNNER_TEMP/Rack-SDK-$platform.zip -d $HOME/sdk-$platform
+          done
+      - name: Build plugin for mac-x64
         run: |
-          CROSS_COMPILE_TARGET_x64=x86_64-apple-darwin
-          CROSS_COMPILE_TARGET_arm64=arm64-apple-darwin
-          export RACK_DIR=$HOME/Rack-SDK
-          export CROSS_COMPILE=$CROSS_COMPILE_TARGET_${{ matrix.platform }}
+          export RACK_DIR=$HOME/sdk-x64/Rack-SDK
+          export CROSS_COMPILE=x86_64-apple-darwin
           make dep
           make dist
-      - name: Upload artifact
+          mkdir -p $RUNNER_TEMP/mac-x64
+          mv dist/*.vcvplugin $RUNNER_TEMP/mac-x64/
+      - name: Build plugin for mac-arm64
+        run: |
+          export RACK_DIR=$HOME/sdk-arm64/Rack-SDK
+          export CROSS_COMPILE=arm64-apple-darwin
+          # Remove everything the x64 build left behind (build/, plugin.dylib,
+          # dist/, dep/), so no x64 object file gets into the arm64 plugin.
+          make clean cleandep
+          make dep
+          make dist
+          mkdir -p $RUNNER_TEMP/mac-arm64
+          mv dist/*.vcvplugin $RUNNER_TEMP/mac-arm64/
+      # The artifact names are the same as when each Mac build had its own job;
+      # the Publish jobs below download every artifact.
+      - name: Upload artifact mac-x64
         uses: actions/upload-artifact@v7
         with:
-          path: dist/*.vcvplugin
-          name: mac-${{ matrix.platform }}
+          path: ${{ runner.temp }}/mac-x64/*.vcvplugin
+          name: mac-x64
+      - name: Upload artifact mac-arm64
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/mac-arm64/*.vcvplugin
+          name: mac-arm64
 
   publish-release-build:
     name: Publish Release
