@@ -1558,6 +1558,7 @@ namespace Sapphire
                 , belleModule(module)
             {
                 setModule(module);
+                addChaosBoxOverlays("belle");       // must come first, to draw underneath the controls
                 addKnob(MODEL_SELECT_PARAM, "model_select");
                 addKnob<Trimpot>(CHAOS_OUTPUT_CHANNELS_PARAM, "chaos_channels_knob");
                 addKnob<Trimpot>(CHAOS_OUTPUT_LEVEL_PARAM, "chaos_output_level");
@@ -1750,6 +1751,8 @@ namespace Sapphire
                         veil->setVisible(silent);
 
                     panLabel->setVisible(!silent);
+
+                    updateChaosBoxOverlays(!belleModule->isButtonEnabled(CHAOS_FREEZE_BUTTON_PARAM));
 
                     belleModule->updateControls();
                     if (belleModule->requestSeedSplash)

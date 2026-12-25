@@ -2547,8 +2547,8 @@ class ChaosBox:
         self.xChaosDisplayButton   = self.xChaosBoxLeft   + self.buttonInset
         self.yChaosDisplayButton   = self.yChaosBoxBottom - self.buttonInset
 
-    def _lineArtPath(self, path:str, id:str) -> Path:
-        lineStyle = 'stroke:' + SAPPHIRE_CHAOS_BOX_COLOR + ';stroke-width:0.25;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none'
+    def _lineArtPath(self, path:str, id:str, color:str) -> Path:
+        lineStyle = 'stroke:' + color + ';stroke-width:0.25;stroke-linecap:round;stroke-linejoin:bevel;stroke-dasharray:none'
         return Path(path, lineStyle, id, 'none')
 
     def _upperLeftArc(self) -> str:
@@ -2563,7 +2563,7 @@ class ChaosBox:
     def _lowerRightArc(self) -> str:
         return 'A {0:g} {0:g} 0 0 0 {1:g} {2:g} '.format(self.arcRadius, self.xChaosBoxRight, self.yChaosBoxBottom - self.arcRadius)
 
-    def artworkPath(self) -> Path:
+    def artworkPath(self, color:str) -> Path:
         path = ''
         path += Move(self.xChaosBoxTextLeft, self.yChaosBoxTop)
         path += Line(self.xChaosBoxLeft + self.arcRadius, self.yChaosBoxTop)
@@ -2575,11 +2575,28 @@ class ChaosBox:
         path += Line(self.xChaosBoxRight, self.yChaosBoxTop + self.arcRadius)
         path += self._upperRightArc()
         path += Line(self.xChaosBoxTextRight, self.yChaosBoxTop)
-        return self._lineArtPath(path, 'chaos_box_art')
+        return self._lineArtPath(path, 'chaos_box_art', color)
+
+    def _saveOverlay(self, moduleName:str, hpWidth:int, state:str, color:str) -> int:
+        svgFileName = '../res/{}_chaos_{}.svg'.format(moduleName, state)
+        panel = Panel(hpWidth)
+        pl = Element('g', 'PanelLayer')
+        panel.append(pl)
+        labelStyle = 'fill:' + color + ';stroke:' + color + ';stroke-width:0.25;stroke-linecap:round;stroke-linejoin:bevel'
+        with Font(SAPPHIRE_FONT_FILENAME) as font:
+            pl.append(self.artworkPath(color))
+            pl.append(CenteredControlTextPath(font, 'CHAOS', self.xmid, self.yChaosBoxTop, style=labelStyle))
+        return Save(panel, svgFileName)
+
+    def saveOverlays(self, moduleName:str, hpWidth:int) -> int:
+        # The border and the CHAOS label are not part of the panel.
+        # The C++ code shows one of these overlays, to indicate whether the chaos engine is running.
+        return (
+            self._saveOverlay(moduleName, hpWidth, 'running', SAPPHIRE_CHAOS_BOX_COLOR) or
+            self._saveOverlay(moduleName, hpWidth, 'stopped', SAPPHIRE_CHAOS_BOX_STOPPED_COLOR)
+        )
 
     def generate(self, pl:Element, controls:ControlLayer, font:Font) -> None:
-        pl.append(self.artworkPath())
-        pl.append(CenteredControlTextPath(font, 'CHAOS', self.xmid, self.yChaosBoxTop, style=CHAOS_BOX_LABEL_STYLE))
         AddFlatControlGroup(pl, controls, self.xmid, self.yChaosSpeed, 'cspeed')
         pl.append(CenteredControlTextPath(font, 'SPEED', self.xmid, self.yChaosSpeed - MULTITAP_DY_CONTROL_LOOP_LABEL))
         AddFlatControlGroup(pl, controls, self.xmid, self.yChaosLevel, 'clevel')
@@ -2592,6 +2609,10 @@ class ChaosBox:
         controls.add('chaos_random_button', self.xChaosRandomizeButton, self.yChaosRandomizeButton)
         controls.add('chaos_freeze_button', self.xChaosFreezeButton, self.yChaosFreezeButton)
         controls.add('chaos_display_button', self.xChaosDisplayButton, self.yChaosDisplayButton)
+
+
+def EmpathChaosBox() -> ChaosBox:
+    return ChaosBox(EMPATH_INPUT_HP_WIDTH * HP_WIDTH_MM / 2.0, 46.0, polyphonic=False)
 
 
 def GenerateEmpathInputPanel(cdict: ControlDict) -> int:
@@ -2625,7 +2646,7 @@ def GenerateEmpathInputPanel(cdict: ControlDict) -> int:
         AddVerticalStereoLabels(controls, 'input', xInputLabels, EMPATH_AUDIO_PORTS_Y1)
         AddVerticalStereoPorts(font, pl, controls, xInputPorts,  EMPATH_AUDIO_PORTS_Y1, 'audio_left_input', 'audio_right_input', 'IN')
         AddControlGroup(pl, controls, font, 'cascade', 'CASCADE', xmid, yCascade)
-        ChaosBox(xmid, 46.0, polyphonic=False).generate(pl, controls, font)
+        EmpathChaosBox().generate(pl, controls, font)
         controls.add('init_chain_button', 5.0, EMPATH_INIT_BUTTON_Y)
         controls.add('toggle_spectrum_button', xSpectrumButton, ySpectrumButton)
     return Save(panel, svgFileName)
@@ -2792,6 +2813,7 @@ def GenerateEmpathPanels(cdict: ControlDict) -> int:
     yCenter = EmpathFencePost().value(1) - MULTITAP_DY_CONTROL_LOOP_LABEL
     return (
         GenerateEmpathInputPanel(cdict) or
+        EmpathChaosBox().saveOverlays('empath', EMPATH_INPUT_HP_WIDTH) or
         GenerateEmpathFilterPanel(cdict) or
         GenerateEmpathOutputPanel(cdict) or
         GenerateEmpathLabelSvg(xCenter, yCenter, 'RES', 'res') or
@@ -2851,6 +2873,10 @@ def BelleEngineArtwork(defs:Element, pl:Element) -> int:
     return 0
 
 
+def BelleChaosBox() -> ChaosBox:
+    return ChaosBox(xBelle(0), yBelle(1.25), polyphonic=True)
+
+
 def GenerateBellePanel(cdict: ControlDict) -> int:
     name = 'belle'
     target = Target.VcvRack
@@ -2886,7 +2912,6 @@ def GenerateBellePanel(cdict: ControlDict) -> int:
     y1_wav = y1_env
     y2_wav = y2_env
 
-    xmidChaosBox = xBelle(0)
     dyPortModeButton = 6.5
 
     with Font(SAPPHIRE_FONT_FILENAME) as font:
@@ -2998,7 +3023,7 @@ def GenerateBellePanel(cdict: ControlDict) -> int:
         AddControlGroup(pl, controls, font, 'level', 'LEVEL', xBelle(4), yBelle(rowLevel))
         addHangingButton(4, rowLevel, 'level_poly_button', DX_CONTROL_GROUP, DY_CONTROL_GROUP)
 
-        ChaosBox(xmidChaosBox, yBelle(1.25), polyphonic=True).generate(pl, controls, font)
+        BelleChaosBox().generate(pl, controls, font)
     return Save(panel, svgFileName)
 
 
@@ -3045,6 +3070,7 @@ if __name__ == '__main__':
         GenerateBellePanel(cdict) or
         GenerateBelleEngineOverlays() or
         GenerateBelleLabel('pan', 'PAN', 1, 3) or
+        BelleChaosBox().saveOverlays('belle', BELLE_PANEL_WIDTH) or
         GenerateTinyButtonImages() or
         GenerateMultiTapPanels(cdict) or
         GenerateEmpathPanels(cdict) or

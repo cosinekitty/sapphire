@@ -694,6 +694,9 @@ namespace Sapphire
         SapphireTooltip* envDuckTooltip{};
         Vec envDuckLabelPos{};
 
+        SvgOverlay* chaosRunningOverlay{};      // CHAOS box border and label while the chaos engine is running
+        SvgOverlay* chaosStoppedOverlay{};      // the same artwork in a duller color, while it is stopped
+
         float xMuteLeft = 0;
 
         const std::string portLabelFontPath = asset::system("res/fonts/DejaVuSans.ttf");
@@ -1091,6 +1094,22 @@ namespace Sapphire
             overlay->setVisible(visible);
             addChild(overlay);
             return overlay;
+        }
+
+        void addChaosBoxOverlays(const std::string& moduleName)
+        {
+            // Show the running state by default, so the module browser matches a newly added module.
+            chaosRunningOverlay = addLabelOverlay("res/" + moduleName + "_chaos_running.svg", true);
+            chaosStoppedOverlay = addLabelOverlay("res/" + moduleName + "_chaos_stopped.svg", false);
+        }
+
+        void updateChaosBoxOverlays(bool running)
+        {
+            if (chaosRunningOverlay)
+                chaosRunningOverlay->setVisible(running);
+
+            if (chaosStoppedOverlay)
+                chaosStoppedOverlay->setVisible(!running);
         }
 
         void loadOutputStereoLabels()

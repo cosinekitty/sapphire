@@ -1105,6 +1105,7 @@ namespace Sapphire
                     , inputModule(module)
                 {
                     setModule(module);
+                    addChaosBoxOverlays("empath");       // must come first, to draw underneath the controls
                     addExpanderInsertButton(INSERT_BUTTON_PARAM);
                     addStereoInputPorts(AUDIO_LEFT_INPUT, AUDIO_RIGHT_INPUT, "audio");
                     addOutputChannelModeButton();
@@ -1236,6 +1237,8 @@ namespace Sapphire
                                 }
                             }
                         }
+
+                        updateChaosBoxOverlays(!inputModule->isButtonEnabled(CHAOS_FREEZE_BUTTON_PARAM));
 
                         // Keep the button's hovertext in sync with its actual state.
                         inputModule->updateToggleButtonTooltip(OUTPUT_CHANNEL_MODE_BUTTON_PARAM, "Stereo mode", "Polyphonic mode");
