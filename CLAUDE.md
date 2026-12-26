@@ -142,7 +142,6 @@ Many modules share the same user-facing features. Look here first:
   - VCV builds each platform with our `Makefile` (`make dist`). The package holds exactly what `DISTRIBUTABLES` lists. To see what ships, run `make dist` and list `dist/CosineKitty-Sapphire/`.
   - The Library copies the manual out of the built Linux package (`copy_manuals`), never from the repository.
   - Its review warns about tracked files over 1&nbsp;MiB, binary file types (`.so`, `.zip`, ...) and junk names (`.DS_Store`, `.vscode`, `build`, `dist`, ...), in the repository and in the package. Sapphire already has 13 tracked files over 1&nbsp;MiB (test WAVs, `miniaudio.h`, the Echo design diagrams); VCV has accepted releases with them. VCV also runs a private AI review that isn't in the public scripts.
-- **Pending, for the release after 2.6.009:** once https://library.vcvrack.com/CosineKitty-Sapphire/changelog exists, change `changelogUrl` in `plugin.json` from GitHub's `CHANGELOG.md` (now a "this page has moved" stub) to that Library URL, then delete this item.
 
 ## Git
 - `main` is the main branch.
