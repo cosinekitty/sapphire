@@ -275,7 +275,9 @@ namespace Sapphire
     };
 
 
-    using blep_t = rack::dsp::MinBlepGenerator<16, 16, float>;
+    constexpr unsigned BlepZeroCrossings = 16;
+    constexpr unsigned BlepLengthSamples = 2 * BlepZeroCrossings;
+    using blep_t = rack::dsp::MinBlepGenerator<BlepZeroCrossings, 16, float>;
 
 
     struct MonoSideInfo         // any parameters that differ from left/right sides
@@ -307,10 +309,14 @@ namespace Sapphire
     {
         float delta{};
         float area{};
+        float duty{};
+        float splitFactor{};    // SPLIT pulses reduce the average height of the high and low portions by this factor
 
-        explicit BlepSquareResult(float _delta, float _area)
+        explicit BlepSquareResult(float _delta, float _area, float _duty, float _splitFactor)
             : delta(_delta)
             , area(_area)
+            , duty(_duty)
+            , splitFactor(_splitFactor)
             {}
     };
 
@@ -351,7 +357,9 @@ namespace Sapphire
     struct TriangleEngine : MonoVoiceEngine
     {
         float triangle = 0;    // integral of BLEP-ed square
+        bool isStarting = true;
 
+        static float settledStart(const BlepSquareResult& br);
         void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };

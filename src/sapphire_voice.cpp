@@ -191,6 +191,7 @@ namespace Sapphire
 
         // Calculate the net positive DC signal of the square wave integrated over a full period.
         float area = 2*duty - 1;
+        float splitFactor = 1;
 
         static constexpr float loFadeSplitDelta = 0.03;
         static constexpr float hiFadeSplitDelta = 0.04;
@@ -221,6 +222,7 @@ namespace Sapphire
             // The high split-pulse subtracts from the area.
             // The low split-pulse adds to the area.
             // Include both adjustments, after careful algebra to simplify and reduce...
+            splitFactor = 1 - w*h;
             area -= w*h*area;
 
             const float a1 = duty*(1-w)/2;
@@ -250,7 +252,7 @@ namespace Sapphire
 
         square += blep.process();
 
-        return BlepSquareResult(delta, area);
+        return BlepSquareResult(delta, area, duty, splitFactor);
     }
 
     float MonoVoiceEngine::process(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox)
@@ -320,16 +322,60 @@ namespace Sapphire
         phase = 0;
         square = triangle = 0;
         prevState = false;
+        isStarting = true;
+    }
+
+
+    // The DC blocker keeps this fraction of the triangle's value on every sample.
+    static constexpr double TriangleLeak = 0.998;
+
+
+    float TriangleEngine::settledStart(const BlepSquareResult& br)
+    {
+        // Calculate where a triangle that has been running for a long time would be at phase=0.
+        // That is near the bottom of the wave. Starting there prevents a loud DC offset
+        // at the beginning of a note, which would otherwise take many cycles to die away.
+
+        // Over one cycle, we integrate a high portion for the fraction `duty`, then a low portion.
+        // Find the value that comes back to itself after a full cycle, including the DC blocker's decay.
+        const double duty = br.duty;
+        const double k = -std::log(TriangleLeak) / br.delta;    // DC blocker's decay exponent per cycle
+        const double cycle = std::exp(-k);
+        const double low = std::exp(-k*(1-duty));
+        const double bottom = (8*br.splitFactor/k) * ((1-duty)*(low-cycle) - duty*(1-low)) / (1-cycle);
+
+        // The BLEP delays each step of the square wave by this many samples (measured).
+        // So the triangle is still on its way down to the bottom.
+        static constexpr double blepDelaySamples = 2.1066;
+        const double remaining = std::min(blepDelaySamples * br.delta, (1-duty)/2);
+        return bottom + 4*(1+br.area)*remaining;
     }
 
 
     float TriangleEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
+        if (isStarting)
+        {
+            // Remove any unfinished steps left over from an earlier note.
+            for (unsigned i = 0; i < BlepLengthSamples; ++i)
+                blep.process();
+
+            // The square wave steps up at phase=0, just before the first sample.
+            blep.insertDiscontinuity(0, +2);
+            blep.process();
+        }
+
         // Update the underlying square wave, which we integrate.
         const BlepSquareResult br = blepSquare(sampleRateHz, context, side);
 
+        if (isStarting)
+        {
+            isStarting = false;
+            triangle = settledStart(br);
+        }
+
         // Apply a super-simple DC blocker to suppress DC drift in the output.
-        triangle *= 0.998;
+        triangle *= TriangleLeak;
 
         // Integrate blepped square wave, minus DC correction, to obtain the AC triangle signal.
         triangle += 4 * br.delta * (square - br.area);
