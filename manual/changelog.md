@@ -7,6 +7,7 @@
 - Belle and Empath: the border and label of the CHAOS box now turn gray when you stop the chaos engine with the Running button, so it is easier to see that chaos is turned off.
 - Fixed a bug in Belle: a patch that uses chaos played differently each time it was opened. Now it plays the same way every time. Existing patches will sound different from the last time you opened them, as they already did, but from now on they stay the same.
 - Fixed a memory leak in all Sapphire modules: each time a patch was saved, VCV Rack lost a small amount of memory for every Sapphire module in the patch, until you closed Rack. Saved patches were not harmed.
+- Fixed a rare problem in Belle that could crash VCV Rack when you changed the engine sample rate.
 
 ### 2.6.009 (23 Dec 2026)
 

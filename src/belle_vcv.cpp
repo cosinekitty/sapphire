@@ -1,6 +1,7 @@
 // Sapphire Belle for VCV Rack, by Don Cross <cosinekitty@gmail.com>
 // https://github.com/cosinekitty/sapphire
 
+#include <atomic>
 #include <cassert>
 #include <cstring>
 #include "sapphire_vcvrack.hpp"
@@ -396,16 +397,27 @@ namespace Sapphire
 
 
         constexpr float RecentAudioBufferTimeSeconds = 0.1;     // enough to capture 2 wavelengths at 20 Hz
+        constexpr unsigned RecentAudioBufferCapacity = 76800;   // enough frames for VCV Rack's highest sample rate, 768 kHz
+
+        // The audio thread writes the recent audio while the UI thread reads it to draw the waveform.
+        // Lock-free atomics make that safe without ever blocking the audio thread.
+        static_assert(std::atomic<float>::is_always_lock_free && std::atomic<unsigned>::is_always_lock_free);
 
 
         struct RecentAudioSample
         {
-            float signal{};
-            float phase{};
+            std::atomic<float> signal{};
+            std::atomic<float> phase{};
+
+            void store(float _signal, float _phase)
+            {
+                signal.store(_signal, std::memory_order_relaxed);
+                phase.store(_phase, std::memory_order_relaxed);
+            }
 
             void clear()
             {
-                signal = phase = 0;
+                store(0, 0);
             }
         };
 
@@ -425,14 +437,17 @@ namespace Sapphire
 
         struct RecentAudioBuffer
         {
-            std::vector<RecentAudioFrame> frames;
-            unsigned activeChannel{};
-            unsigned nextAudioOffset{};
-            unsigned wavelengthSamples{};
+            // Never resize `frames`: that would free memory the UI thread might be reading.
+            // Only the first `frameCount` frames are in use at the current sample rate.
+            std::vector<RecentAudioFrame> frames = std::vector<RecentAudioFrame>(RecentAudioBufferCapacity);
+            std::atomic<unsigned> frameCount{};
+            std::atomic<unsigned> activeChannel{};
+            std::atomic<unsigned> nextAudioOffset{};
+            std::atomic<unsigned> wavelengthSamples{};
 
             void initialize()
             {
-                frames.clear();
+                frameCount = 0;     // causes process() to clear the frames
                 activeChannel = 0;
                 nextAudioOffset = 0;
                 wavelengthSamples = 0;
@@ -443,26 +458,25 @@ namespace Sapphire
                 const int bufferSizeNeeded = std::ceil(RecentAudioBufferTimeSeconds * sampleRateHz);
                 if (bufferSizeNeeded > 0)
                 {
-                    const unsigned size = static_cast<unsigned>(bufferSizeNeeded);
-                    if (size != frames.size())
+                    const unsigned size = std::min(static_cast<unsigned>(bufferSizeNeeded), RecentAudioBufferCapacity);
+                    if (size != frameCount.load(std::memory_order_relaxed))
                     {
                         nextAudioOffset = 0;
-                        frames.resize(size);
-                        for (RecentAudioFrame& f : frames)
-                            f.clear();
+                        for (unsigned i = 0; i < size; ++i)
+                            frames[i].clear();
+                        frameCount = size;
                     }
 
-                    RecentAudioFrame& rec = frames[nextAudioOffset];
+                    const unsigned offset = nextAudioOffset.load(std::memory_order_relaxed);
+                    const unsigned channel = activeChannel.load(std::memory_order_relaxed);
+                    const auto& signal = result.graph.poly[channel];
+                    const auto& phase = result.phase.poly[channel];
 
-                    const auto& signal = result.graph.poly[activeChannel];
-                    rec.left.signal  = signal.sample[0];
-                    rec.right.signal = signal.sample[1];
+                    RecentAudioFrame& rec = frames[offset];
+                    rec.left.store(signal.sample[0], phase.sample[0]);
+                    rec.right.store(signal.sample[1], phase.sample[1]);
 
-                    const auto& phase = result.phase.poly[activeChannel];
-                    rec.left.phase   = phase.sample[0];
-                    rec.right.phase  = phase.sample[1];
-
-                    nextAudioOffset = (nextAudioOffset + 1) % size;
+                    nextAudioOffset.store((offset + 1) % size, std::memory_order_relaxed);
                 }
             }
         };
@@ -1342,29 +1356,19 @@ namespace Sapphire
                 s.channel = recentAudio.activeChannel;
                 s.requestedSamples = 2 * recentAudio.wavelengthSamples;
 
-                const unsigned n = recentAudio.frames.size();
+                // The audio thread can change these at any time, so read each one only once.
+                // Every index below is less than n, which never exceeds the fixed buffer capacity.
+                const unsigned n = recentAudio.frameCount;
+                const unsigned offset = recentAudio.nextAudioOffset;
                 s.resize(n);
 
                 // Return the samples in chronological order.
-                if (side)
+                for (unsigned i = 0; i < n; ++i)
                 {
-                    for (unsigned i = 0; i < n; ++i)
-                    {
-                        unsigned k = (i + recentAudio.nextAudioOffset) % n;
-                        const RecentAudioFrame& ra = recentAudio.frames[k];
-                        s.signal[i] = ra.right.signal;
-                        s.phase[i]  = ra.right.phase;
-                    }
-                }
-                else
-                {
-                    for (unsigned i = 0; i < n; ++i)
-                    {
-                        unsigned k = (i + recentAudio.nextAudioOffset) % n;
-                        const RecentAudioFrame& ra = recentAudio.frames[k];
-                        s.signal[i] = ra.left.signal;
-                        s.phase[i]  = ra.left.phase;
-                    }
+                    const RecentAudioFrame& ra = recentAudio.frames[(i + offset) % n];
+                    const RecentAudioSample& sample = side ? ra.right : ra.left;
+                    s.signal[i] = sample.signal.load(std::memory_order_relaxed);
+                    s.phase[i]  = sample.phase.load(std::memory_order_relaxed);
                 }
 
                 return s;
