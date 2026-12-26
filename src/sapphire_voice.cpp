@@ -57,8 +57,17 @@ namespace Sapphire
             {
                 if (gate)
                 {
-                    decaySeconds += 1/sampleRateHz;
                     double rampTime = RampTimeSeconds(context.decay);
+                    if (rampTime != decayRampTime)
+                    {
+                        // The DECAY control sets only how fast we approach the sustain level.
+                        // Rescale the elapsed time so we stay at the same point in the decay.
+                        // This way, changing DECAY never makes the envelope jump, and it has
+                        // no effect after the envelope reaches the sustain level.
+                        decaySeconds *= rampTime / decayRampTime;
+                        decayRampTime = rampTime;
+                    }
+                    decaySeconds += 1/sampleRateHz;
                     if (decaySeconds >= rampTime)
                     {
                         fraction = context.sustain;

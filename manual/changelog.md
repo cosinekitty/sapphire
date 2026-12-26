@@ -11,6 +11,7 @@
 - Fixed two bugs in Belle that happened with 8 notes per channel. Patches that use this setting may sound different; patches with 1 note per channel sound the same as before.
     - A note that was still fading out could jump to the pitch of the next note. Now it keeps its own pitch from the moment its gate goes low, in every pitch tracking mode.
     - In Glide mode, a new note could start gliding from the wrong pitch. Now it glides from the pitch of the previous note.
+- Belle's DEC (decay) control now works as it does in other ADSR envelopes: it sets only how fast a note falls to its sustain level. Before, changing DEC during a held note, by hand or with modulation, could make the envelope jump, even after the note had reached its sustain level. Patches that change DEC while notes are held may sound different.
 
 ### 2.6.009 (23 Dec 2026)
 

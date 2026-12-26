@@ -261,12 +261,14 @@ namespace Sapphire
         AdsrState state{};
         double fraction{};          // 0 = silence, 1 = full power envelope; linear scale
         double decaySeconds{};      // time offset into DECAY phase, otherwise 0.
+        double decayRampTime{1};    // the total decay time that `decaySeconds` is relative to
 
         void initialize()
         {
             state = AdsrState::Quiet;
             fraction = 0;
             decaySeconds = 0;
+            decayRampTime = 1;
         }
 
         double process(double sampleRateHz, const VoiceContext &context, VoiceOutput& vox, const VoiceOptions& options);
