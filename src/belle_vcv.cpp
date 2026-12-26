@@ -701,7 +701,7 @@ namespace Sapphire
 
             void initialize()
             {
-                resetFountain();
+                resetFountain(fountain.getSeed());
                 chaosOutputOriginMask = 0;
                 chaosSeedSmoother.initialize();
                 modelChangeSmoother.initialize();
@@ -721,7 +721,9 @@ namespace Sapphire
                         info.engine->initialize();
             }
 
-            void resetFountain()
+            // Everything random about Belle's chaos must come from this one seed,
+            // so that a saved patch behaves the same way every time it is loaded.
+            void resetFountain(uint64_t seed)
             {
                 auto callback = [this](rand_t& gen) -> void
                 {
@@ -733,7 +735,7 @@ namespace Sapphire
                     resetTransform(gen, rbs, chaosOutputTransform);
                 };
 
-                fountain.reset(callback);
+                fountain.reset(seed, callback);
             }
 
             void resetTransform(rand_t& gen, randbits_t& rbs, ChaosTransform& xform)
@@ -796,7 +798,7 @@ namespace Sapphire
             {
                 SapphireModule::dataFromJson(root);
                 if (uint64_t seed = jsonLoadOrGenerateSeed(root, "chaosFountainSeed"))
-                    fountain.reset(seed);
+                    resetFountain(seed);
                 jsonLoadPerEngineSettings(root);
             }
 
@@ -1016,7 +1018,7 @@ namespace Sapphire
                 chaosSeedSmoother.process(sampleRateHz);
                 if (chaosSeedSmoother.isDelayedActionReady() && seedToRestore)
                 {
-                    fountain.reset(seedToRestore);
+                    resetFountain(seedToRestore);
                     seedToRestore = 0;
                 }
 

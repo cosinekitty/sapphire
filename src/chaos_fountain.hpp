@@ -131,8 +131,10 @@ namespace Sapphire
             reset(gen);
         }
 
-        void reset(std::function<void(rand_t& gen)> callback)
+        // Lets the caller derive its own random choices from the same seed as the fountain's.
+        void reset(uint64_t newSeed, std::function<void(rand_t& gen)> callback)
         {
+            seed = FilterSeed(newSeed);
             rand_t gen(seed);
             reset(gen);
             callback(gen);
