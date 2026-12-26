@@ -1326,27 +1326,27 @@ namespace Sapphire
             json_t* aList = json_array();
             for (int attenId = 0; attenId < nparams; ++attenId)
                 if (isLowSensitive(attenId))
-                    json_array_append(aList, json_integer(attenId));
+                    json_array_append_new(aList, json_integer(attenId));
             json_object_set_new(root, "lowSensitivityAttenuverters", aList);
 
             // List attenuverters with unipolar clamping enabled.
             json_t* uList = json_array();
             for (int attenId = 0; attenId < nparams; ++attenId)
                 if (isUnipolar(attenId))
-                    json_array_append(uList, json_integer(attenId));
+                    json_array_append_new(uList, json_integer(attenId));
             json_object_set_new(root, "unipolarAttenuverters", uList);
 
             // List all attenuverter offsets.
             json_t* adjustList = json_array();
             for (int attenId = 0; attenId < nparams; ++attenId)
-                json_array_append(adjustList, json_real(paramInfo.at(attenId).context.persist.adjust));
+                json_array_append_new(adjustList, json_real(paramInfo.at(attenId).context.persist.adjust));
             json_object_set_new(root, "unipolarOffsetVolts", adjustList);
 
             json_t* oList = json_array();
             const int nOutputPorts = static_cast<int>(outputPortInfo.size());
             for (int outputId = 0; outputId < nOutputPorts; ++outputId)
                 if (getVoltageFlipEnabled(outputId))
-                    json_array_append(oList, json_integer(outputId));
+                    json_array_append_new(oList, json_integer(outputId));
             json_object_set_new(root, "voltageFlippedOutputPorts", oList);
 
             if (provideStereoSplitter)

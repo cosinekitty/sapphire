@@ -129,7 +129,7 @@ namespace Sapphire
                 json_object_set_new(root, "triggerOnReset", json_boolean(sendTriggerOnReset));
                 json_t* seedList = json_array();
                 for (unsigned c = 0; c < PORT_MAX_CHANNELS; ++c)
-                    json_array_append(seedList, jsonSeedValue(engine[c].getRandomSeed()));
+                    json_array_append_new(seedList, jsonSeedValue(engine[c].getRandomSeed()));
                 json_object_set_new(root, "seedList", seedList);
 
                 return root;

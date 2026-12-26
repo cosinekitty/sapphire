@@ -136,7 +136,7 @@ namespace Sapphire
                 json_object_set_new(jmap, "spread", json_real(circuit.knobMap[m].spread));
                 if (std::isfinite(circuit.knobMap[m].fallback))
                     json_object_set_new(jmap, "fallback", json_real(circuit.knobMap[m].fallback));
-                json_array_append(jparams, jmap);
+                json_array_append_new(jparams, jmap);
             }
             json_object_set_new(root, "params", jparams);
 
