@@ -192,12 +192,32 @@ namespace Sapphire
             trackerOct.initialize();
         }
 
-        void updateGatePitch(float gateVoltage, float pitch, float freq, float oct, float glideOctavesPerSample, bool eocTrigger)
+        // Start from the pitch where another note left off, so that Glide moves from that note to this one.
+        void continuePitchFrom(const VoiceContext& other)
+        {
+            trackerPitch.pitch = other.trackerPitch.pitch;
+            trackerFreq.pitch  = other.trackerFreq.pitch;
+            trackerOct.pitch   = other.trackerOct.pitch;
+        }
+
+        void updateGatePitch(float gateVoltage, float pitch, float freq, float oct, float glideOctavesPerSample, const VoiceOutput& vox, bool notesCanOverlap)
         {
             gateTriggerReceiver.update(gateVoltage);
-            trackerPitch.update(gateTriggerReceiver, pitch, glideOctavesPerSample, eocTrigger);
-            trackerFreq.update(gateTriggerReceiver, freq, glideOctavesPerSample, eocTrigger);
-            trackerOct.update(gateTriggerReceiver, oct, glideOctavesPerSample, eocTrigger);
+
+            // When notes can overlap, a note keeps its pitch from when its gate goes low until it is silent.
+            // If a new gate arrives before then, it is about to start a different note, and the new pitch belongs to that note.
+            const bool isRinging = notesCanOverlap && (
+                gateTriggerReceiver.isGateActive()
+                    ? (vox.envelopeState == AdsrState::Release)
+                    : (vox.envelopeState != AdsrState::Quiet)
+            );
+
+            if (!isRinging)
+            {
+                trackerPitch.update(gateTriggerReceiver, pitch, glideOctavesPerSample, vox.eocTrigger);
+                trackerFreq.update(gateTriggerReceiver, freq, glideOctavesPerSample, vox.eocTrigger);
+                trackerOct.update(gateTriggerReceiver, oct, glideOctavesPerSample, vox.eocTrigger);
+            }
         }
 
         float getPitchVoct() const
@@ -770,7 +790,9 @@ namespace Sapphire
 
                         // We are taking over a (note, source) pair that might still be
                         // playing audio. Force source into the quiet state before updating.
-                        noteRing.noteArray[noteRing.currentIndex].initialize();
+                        NoteInfo& nextNote = noteRing.noteArray[noteRing.currentIndex];
+                        nextNote.initialize();
+                        nextNote.context.continuePitchFrom(currentNote.context);
                         voiceRing.sourceArray[noteRing.currentIndex].initialize();
                     }
                 }

@@ -139,7 +139,7 @@ Between the GATE and PITCH ports is the small **notes per channel** button.
 
 By default the button is dark, and each polyphonic channel plays one note at a time. When a new note starts on a channel, it takes over the voice that was playing the previous note on that channel, even if that note was still fading out in its release stage.
 
-When you turn the button on (lit green), each channel can play up to 8 overlapping notes. A new note starts in a fresh voice, while earlier notes on the same channel keep sounding until their release finishes. This lets long release times ring out naturally, even when you play with a single-channel GATE cable. If a ninth note starts while 8 are still sounding on that channel, the oldest one is cut off. Overlapping notes use more CPU.
+When you turn the button on (lit green), each channel can play up to 8 overlapping notes. A new note starts in a fresh voice, while earlier notes on the same channel keep sounding until their release finishes. This lets long release times ring out naturally, even when you play with a single-channel GATE cable. Once a note's gate goes low, the note keeps its pitch while it fades out, in every pitch tracking mode. (In loop mode, notes don't overlap, and pitch tracking works as it does with 1 note per channel.) If a ninth note starts while 8 are still sounding on that channel, the oldest one is cut off. Overlapping notes use more CPU.
 
 The envelope display, the oscilloscope, and the ENV output always follow the newest note on each channel.
 

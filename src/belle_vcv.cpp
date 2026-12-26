@@ -1183,6 +1183,7 @@ namespace Sapphire
                 const bool drone = isButtonEnabled(DRONE_BUTTON_PARAM);
                 polyEngine.enableNoteStacking(isButtonEnabled(NOTE_OVERLAP_BUTTON_PARAM));
                 polyEngine.options.isLoopModeEnabled = isButtonEnabled(LOOP_BUTTON_PARAM);
+                const bool notesCanOverlap = polyEngine.options.isNoteStackingEnabled && !polyEngine.options.isLoopModeEnabled;
 
                 float levelVoltage = 0;
                 float gateVoltage = 0;
@@ -1228,7 +1229,7 @@ namespace Sapphire
                     context.pan = cvGetVoltPerOctave(PAN_PARAM, PAN_ATTEN, panVoltage, -1, +1);
                     const float glideKnob = cvGetVoltPerOctave(GLIDE_PARAM, GLIDE_ATTEN, glideVoltage, -2, +1);
                     const float glideSamples = TenToPower<float>(glideKnob) * args.sampleRate;
-                    context.updateGatePitch(drone ? 10.f : gateVoltage, pitchVoltage, freq, oct, 1/glideSamples, note.vox.eocTrigger);
+                    context.updateGatePitch(drone ? 10.f : gateVoltage, pitchVoltage, freq, oct, 1/glideSamples, note.vox, notesCanOverlap);
                     context.attack  = cvGetVoltPerOctave(ATTACK_PARAM,  ATTACK_ATTEN,  attackVoltage,  -1, +1);
                     context.decay   = cvGetVoltPerOctave(DECAY_PARAM,   DECAY_ATTEN,   decayVoltage,   -1, +1);
                     context.sustain = cvGetVoltPerOctave(SUSTAIN_PARAM, SUSTAIN_ATTEN, sustainVoltage,  0, +1);

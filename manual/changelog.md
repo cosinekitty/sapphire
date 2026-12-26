@@ -8,6 +8,9 @@
 - Fixed a bug in Belle: a patch that uses chaos played differently each time it was opened. Now it plays the same way every time. Existing patches will sound different from the last time you opened them, as they already did, but from now on they stay the same.
 - Fixed a memory leak in all Sapphire modules: each time a patch was saved, VCV Rack lost a small amount of memory for every Sapphire module in the patch, until you closed Rack. Saved patches were not harmed.
 - Fixed a rare problem in Belle that could crash VCV Rack when you changed the engine sample rate.
+- Fixed two bugs in Belle that happened with 8 notes per channel. Patches that use this setting may sound different; patches with 1 note per channel sound the same as before.
+    - A note that was still fading out could jump to the pitch of the next note. Now it keeps its own pitch from the moment its gate goes low, in every pitch tracking mode.
+    - In Glide mode, a new note could start gliding from the wrong pitch. Now it glides from the pitch of the previous note.
 
 ### 2.6.009 (23 Dec 2026)
 
