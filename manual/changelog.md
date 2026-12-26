@@ -5,6 +5,7 @@
 - [Belle](Belle.md#Model-selection) has a new **silence** model, for when you use Belle only to control another module through its ENV, PITCH, and EOC outputs. It makes no audio and uses very little CPU. While silence is selected, the knobs in the 3&times;4 grid that have no effect in this model are shaded gray and can't be turned.
 - The silence model comes after wind, so existing patches keep the model they had selected. However, if a patch changes the model with a voltage at the MODEL CV input, the models now wrap around every 6&nbsp;V instead of every 5&nbsp;V, so the same voltage may select a different model than before.
 - Belle and Empath: the border and label of the CHAOS box now turn gray when you stop the chaos engine with the Running button, so it is easier to see that chaos is turned off.
+- Fixed a bug in Belle: a patch that uses chaos played differently each time it was opened. Now it plays the same way every time. Existing patches will sound different from the last time you opened them, as they already did, but from now on they stay the same.
 
 ### 2.6.009 (23 Dec 2026)
 
