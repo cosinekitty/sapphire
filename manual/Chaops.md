@@ -52,8 +52,8 @@ Note that the FREEZE control does not hinder the MORPH control. Changes to the m
 
 ### Attenuverter options
 
-Right-click any of Chaops's small attenuverter knobs to turn on [low sensitivity](SapphireAttenuverters.md).
-The MORPH and CRUISE attenuverters also support [unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
+Right-click any of Chaops's small attenuverter knobs for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
 
 ### Toggle neon borders
 
