@@ -389,16 +389,14 @@ namespace Sapphire
 
     struct WindEngine : MonoVoiceEngine
     {
-        CascadeStateVariableFilter<float,3> filter;
+        static constexpr unsigned NSTAGES = 3;
+        std::array<StateVariableFilter<float>, NSTAGES> filterStage;    // bandpass filters in series
         std::normal_distribution<float> dist {0.0f, 1.0f};
-        float resknob = -1;
 
         explicit WindEngine()
         {
             supportsSaturation = true;
-            filter.initialize();
-            filter.mask = NEED_BP;
-            filter.setCascade(3);
+            WindEngine::initialize();
         }
 
         void initialize() override;

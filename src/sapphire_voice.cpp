@@ -421,29 +421,30 @@ namespace Sapphire
 
     void WindEngine::initialize()
     {
-        filter.initialize();
-        resknob = -1;
+        for (auto& filter : filterStage)
+            filter.initialize();
     }
 
 
     float WindEngine::update(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side, VoiceOutput& vox)
     {
-        static constexpr float threshold = 0.1;
-        const float movement = std::abs(resknob - context.mod[2]);
-        resknob = context.mod[2];
-
-        // When `ringRotateTrigger` is set, the gate that just arrived belongs to the next note.
-        // This note keeps ringing, so resetting its filter would cause a click.
-        const bool isStarting = context.gateTriggerReceiver.isTriggerActive() && !vox.ringRotateTrigger;
-        if (isStarting || (movement > threshold))
-            filter.initialize();
-
+        const float resknob = context.mod[2];
         const float resonance = MapKnob(resknob, 0.3, 0.7);
         const float frequency = InstantFrequency(context, side);
-        const float x = dist(vox.rand);
-        const float y = filter.process(sampleRateHz, frequency, resonance, x).bandpass;
-        const float gain = std::min<float>(8, TenToPower<float>(1.4*(1-resknob) - 1.75));
-        return y * gain;
+
+        // Higher resonance makes the filter much louder, so the gain must be much lower.
+        // Give each stage's input an equal share of the total gain (the cube root for 3 stages).
+        // Then the signal stored inside every stage stays near its normal level, and a sudden
+        // change in resonance causes neither a spike nor a click.
+        // Applying all of the gain before or after the filter would cause huge spikes.
+        static constexpr float maxGain = 2;     // per stage: a total of 2^3 = 8
+        const float gain = std::min<float>(maxGain, TenToPower<float>((1.4*(1-resknob) - 1.75) / NSTAGES));
+
+        float audio = dist(vox.rand);
+        for (auto& filter : filterStage)
+            audio = filter.process(sampleRateHz, frequency, resonance, gain*audio).bandpass;
+
+        return audio;
     }
 
     //--------------------------------------------------------------------------------------------------

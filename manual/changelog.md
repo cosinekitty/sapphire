@@ -10,10 +10,12 @@
 - Fixed two bugs in Belle that happened with 8 notes per channel. Patches that use this setting may sound different; patches with 1 note per channel sound the same as before.
     - A note that was still fading out could jump to the pitch of the next note. Now it keeps its own pitch from the moment its gate goes low, in every pitch tracking mode.
     - In Glide mode, a new note could start gliding from the wrong pitch. Now it glides from the pitch of the previous note.
-- Fixed three clicks in Belle that happened with 8 notes per channel. Patches that use this setting may sound slightly different; patches with 1 note per channel sound the same as before.
+- Fixed two clicks in Belle that happened with 8 notes per channel. Patches that use this setting may sound slightly different; patches with 1 note per channel sound the same as before.
     - Switching from 8 notes per channel to 1 instantly cut off the notes that were still fading out. Now they fade out smoothly in a tenth of a second.
     - When a ninth note started while 8 were still sounding, the oldest note was cut off instantly. Now it quickly fades out.
-    - In the **wind** model, each new note caused a click in the previous note if that note was still fading out.
+- Fixed two clicks in Belle's **wind** model. Patches that use wind may sound slightly different.
+    - When a new note started while the previous one was still fading out, the sound was cut off for a moment. This happened with 1 or 8 notes per channel. Now the notes flow together smoothly.
+    - A sudden change in the RES control, such as from a sequencer, also cut off the sound for a moment. Fast modulation of RES could cause very loud bursts. Now the sound changes smoothly, without clicks or bursts.
 - Belle's DEC (decay) control now works as it does in other ADSR envelopes: it sets only how fast a note falls to its sustain level. Before, changing DEC during a held note, by hand or with modulation, could make the envelope jump, even after the note had reached its sustain level. Patches that change DEC while notes are held may sound different.
 - Fixed a bug in Belle's **triangle** model: some notes started almost twice as loud as they should, for a small fraction of a second. This happened to the first note after opening a patch or changing the model, and to overlapping notes with 8 notes per channel. Those notes now start at their normal volume.
 - Fixed a bug in Belle's **saw** model: the output had a DC offset that grew with pitch, from a fraction of a volt on middle notes to several volts on very high notes. The saw sounds the same by itself, but patches that send high saw notes through distortion, or anything else that reacts to a DC offset, may sound different.
