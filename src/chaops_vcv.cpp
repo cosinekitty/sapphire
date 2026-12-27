@@ -129,7 +129,7 @@ namespace Sapphire
                 float attenu = 2 * params.at(MEMORY_SELECT_ATTEN).getValue();
                 if (isLowSensitive(MEMORY_SELECT_ATTEN))
                     attenu /= AttenuverterLowSensitivityDenom;
-                slider += attenu * cv;
+                slider += attenu * paramInfo.at(MEMORY_SELECT_ATTEN).context.adjustVoltage(cv);     // supports unipolar mode
 
                 // The slider can be negative when the CV is negative.
                 // Converting a negative float directly to unsigned is undefined behavior,
