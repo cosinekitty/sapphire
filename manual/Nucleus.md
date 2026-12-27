@@ -44,8 +44,8 @@ and a CV input port a *control group*. Nucleus includes the following control gr
 * **IN**: Adjusts the strength of the vector input A. This is a drive setting. If the IN knob is turned all the way down, the input has no effect.
 * **OUT**: Adjusts the level of the output vectors B, C, D, E. This control works in cooperation with the [output limiter](#Output-limiter).
 
-All attenuverter knobs in Nucleus support a [low sensitivity option](SapphireAttenuverters.md),
-which is often helpful for making CV control easier to adjust.
+All attenuverter knobs in Nucleus support [low sensitivity and unipolar mode](SapphireAttenuverters.md),
+which are often helpful for making CV control easier to adjust.
 
 
 ### Mode button (AUDIO/CONTROL)

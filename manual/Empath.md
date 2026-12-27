@@ -136,4 +136,6 @@ Stereo output of the entire Empath chain. In Polyphonic mode, only the left outp
 **Context Menu Options**:
 Interpolator: Adjusts audio quality. Higher settings sound better but use more CPU.
 
+Attenuverter options: Right-click any small attenuverter knob for [options](SapphireAttenuverters.md) such as low sensitivity and unipolar mode. The attenuverters for each filter's FREQ and for SPEED in the CHAOS box also have the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT), so that each volt of CV changes the frequency or speed by exactly one octave.
+
 Toggle neon borders: Makes the panel borders of the whole Empath chain glow. See [neon borders](NeonBorders.md).

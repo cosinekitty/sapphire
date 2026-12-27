@@ -50,6 +50,11 @@ But when in trigger mode, a trigger received on the input port toggles the curre
 
 Note that the FREEZE control does not hinder the MORPH control. Changes to the morph mix still take effect even when the chaos module is frozen. This is because FREEZE only stops the flow of simulated time, but does not block the mix ratio between position and velocity.
 
+### Attenuverter options
+
+Right-click any of Chaops's small attenuverter knobs to turn on [low sensitivity](SapphireAttenuverters.md).
+The MORPH and CRUISE attenuverters also support [unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
+
 ### Toggle neon borders
 
 Right-click on Chaops to find options that make its panel border glow.

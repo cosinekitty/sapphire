@@ -25,6 +25,8 @@ There is a continuum of other orientations for angles between these values.
 
 The twist angle is controlled by the `TWIST` control group consisting of a large manual knob,
 a small attenuverter knob, and a CV input port.
+Right-click the attenuverter knob for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
 
 The twist angle is expressed in one unit per 120&deg;, so that each unit represents
 another exact cycling of the input's coordinates. The default twist is 0, which leaves

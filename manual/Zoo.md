@@ -122,6 +122,13 @@ When you have done all the work to create a new chaotic attractor, it's a good i
 
 Your collection of presets will appear in the "User presets" section of the Preset menu.
 
+### Attenuverter options
+
+Right-click any of Zoo's small attenuverter knobs for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
+The SPEED attenuverter also has the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT),
+so that each volt of CV changes the speed by exactly one octave.
+
 ### Toggle neon borders
 
 Right-click on Zoo to find options that make its panel border glow.

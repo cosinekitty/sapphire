@@ -26,8 +26,8 @@ where `sum(X)` represents the sum of all the channel voltages of the cable conne
 
 The CLEAR input is a trigger that tells any connected Tricorder to clear the screen. After clearing the screen Tricorder starts accumulating and graphing data again as soon as it's available.
 
-The LEVEL attenuverter knob supports a [low sensitivity option](SapphireAttenuverters.md),
-which is often helpful for making CV control easier to adjust.
+The LEVEL attenuverter knob supports [low sensitivity and unipolar mode](SapphireAttenuverters.md),
+which are often helpful for making CV control easier to adjust.
 
 Right-click on Tin to find options that make its panel border glow.
 See [neon borders](NeonBorders.md).

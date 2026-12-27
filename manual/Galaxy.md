@@ -65,6 +65,8 @@ See [neon borders](NeonBorders.md).
 
 Galaxy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
 This option toggles the sensitivity mode on all the attenuverter knobs.
+To change just one knob, right-click it. That menu also has the option
+[Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
 
 ### Stereo splitter option
 

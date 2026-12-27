@@ -51,7 +51,7 @@ knob all the way to +7. This results in a mean pulse rate of 256&nbsp;Hz.
 If you turn SPEED all the way down to &minus;7, the effective frequency is $2^{-6}=\frac{1}{64}$ Hz,
 resulting in less than one pulse per minute on average.
 
-To use the SPEED CV input as a V/OCT control, set the attenuverter all the way clockwise to +100%.
+To use the SPEED CV input as a V/OCT control, right-click its attenuverter knob and choose [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT). This sets the attenuverter to exactly +100%.
 
 ## CHAOS control group
 
@@ -91,6 +91,11 @@ When a pulse occurs on channel, the voltage immediately jumps to 10&nbsp;V and s
 there for one millisecond. Then the voltage goes back to 0&nbsp;V for another millisecond. After that, a pulse can occur again at any time. This results in a maximum possible
 instantaneous pulse rate of 500&nbsp;Hz, even though the mean pulse rate is clamped to 256&nbsp;Hz.
 * **Gates**: In gate mode, the output starts at zero volts. Every time a pulse occurs, the output is toggled between 0&nbsp;V and +10&nbsp;V. This results in a series of gates that occur between every alternating pair of pulses. The maximum mean square wave frequency is thus half the maximum mean pulse rate, i.e., 128&nbsp;Hz.
+
+## Attenuverter options
+
+Right-click any of Pop's small attenuverter knobs for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
 
 ## Polyphonic CV
 

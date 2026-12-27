@@ -240,6 +240,15 @@ On the right side of Belle's panel are some output ports and a few controls.
 
 ---
 
+### Attenuverter options
+
+Right-click any of Belle's small attenuverter knobs for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
+The attenuverters for FREQ, OCT, and the SPEED control in the CHAOS box also have the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT),
+so that each volt of CV changes the pitch or speed by exactly one octave.
+
+---
+
 ### Toggle neon borders
 
 Right-click on Belle to find options that make its panel border glow.

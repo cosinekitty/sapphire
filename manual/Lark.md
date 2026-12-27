@@ -92,6 +92,11 @@ Both Turbo Mode and Chaos Mode are also available in the right-click menu of the
 The SPEED and CHAOS knobs have associated attenuverters and CV input ports.
 Both can be operated over the full knob range using a wide enough attenuverter setting.
 
+Right-click any of Lark's small attenuverter knobs for [options](SapphireAttenuverters.md)
+such as low sensitivity and unipolar mode.
+The SPEED attenuverter also has the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT),
+so that each volt of CV changes the speed by exactly one octave.
+
 ### Graphing with Tricorder
 
 [Tricorder](Tricorder.md) is a 3D oscilloscope designed for compatibility with Lark.

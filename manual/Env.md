@@ -93,7 +93,7 @@ If no pitch has yet been detected, this port will output &minus;10&nbsp;V as a p
 
 ### Attenuverters
 
-Env supports [low-sensitivity mode](SapphireAttenuverters.md) for all of its attenuverter knobs.
+Env supports [low sensitivity and unipolar mode](SapphireAttenuverters.md) for all of its attenuverter knobs.
 
 ### Toggle neon borders
 
