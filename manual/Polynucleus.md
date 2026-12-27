@@ -26,6 +26,19 @@ It is also more convenient than the right-click option.
 
 ---
 
+### Mode button (AUDIO/CONTROL)
+
+Click this button to switch the outputs between AUDIO mode (the default, with the button lit) and CONTROL mode.
+In AUDIO mode, a DC reject filter removes any constant voltage from the outputs.
+In CONTROL mode, the outputs skip that filter, which is better for slowly changing control voltages.
+See the [Nucleus mode button](Nucleus.md#Mode-button-AUDIO-CONTROL) section for more details.
+
+### DC reject cutoff
+
+The "DC reject cutoff" slider in the right-click menu sets the cutoff frequency of the DC reject filter,
+anywhere from 20&nbsp;Hz to 400&nbsp;Hz. The default is 30&nbsp;Hz.
+Higher values can reduce excessive bass rumble. The slider has no effect in CONTROL mode.
+
 ### Output limiter
 
 Like Nucleus, Polynucleus includes an output limiter that uses automatic gain control
@@ -53,6 +66,8 @@ Like the red glow, the pink glow appears only when *Limiter warning light* is en
 
 Right-click any of Polynucleus's small attenuverter knobs for [options](SapphireAttenuverters.md)
 such as low sensitivity and unipolar mode.
+To switch the sensitivity of all of them at once, right-click the panel
+and choose [Toggle sensitivity on all attenuverters](SapphireAttenuverters.md#Toggle-all-knobs).
 
 ### Graphing output using Tricorder
 

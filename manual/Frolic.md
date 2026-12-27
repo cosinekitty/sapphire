@@ -71,6 +71,8 @@ value of $A$ is set to 3.8, resulting in a simple repeated loop.
 If CHAOS is all the way right (+1), the value of $A$ is set to 6.7 and the
 output of Frolic will be more chaotic.
 
+Turbo Mode is also available in the right-click menu of the Frolic panel.
+
 ### CV input
 The SPEED and CHAOS knobs have associated attenuverters and CV input ports.
 Both can be operated over the full knob range using a wide enough attenuverter setting.

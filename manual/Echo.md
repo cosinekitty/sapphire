@@ -218,6 +218,7 @@ In **Polyphonic mode**, only the **left output** will carry the polyphonic signa
 Many features can be accessed by **right-clicking** on the Echo, Echo Tap, or Echo Out modules. A few additional options are only available this way:
 
 * **Attenuverter options**: Right-click any small attenuverter knob for [options](SapphireAttenuverters.md) such as low sensitivity and unipolar mode.
+* **Toggle sensitivity on all attenuverters** (Echo and Echo Tap): [Switches all of that module's attenuverters](SapphireAttenuverters.md#Toggle-all-knobs) between normal and low sensitivity.
 * **Toggle neon borders**: Makes the panel borders of the whole Echo chain glow. See [neon borders](NeonBorders.md).
 * **DC reject cutoff** (Echo module only): Echo passes its input audio through a high-pass filter that removes any DC offset (a constant voltage bias) before the audio enters the delay taps. This slider sets the filter's cutoff frequency, anywhere from 20&nbsp;Hz (the default) to 400&nbsp;Hz.
 * **Polyphonic envelope output** (Echo and Echo Tap): Toggles between monophonic and polyphonic modes for the envelope follower on the current tap.

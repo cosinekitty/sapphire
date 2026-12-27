@@ -101,6 +101,18 @@ To fix this, there are 4 helpful sliders in the context menu that you can adjust
 * **Output vector magnitude**: adjusts the overall scaling between the position vector and the voltages that represent them. The scaling factor can range from 0.02 to 5.0, with a default of 1.0.
 * **Output vector translate (x, y, z)**: These 3 sliders add an adjustable shift to the x, y, z values to compensate for any unwanted offset. Each shift can range from &minus;30 to +30, with a default of 0. The shift is added before the magnitude scaling is applied.
 
+### SPEED knob and Turbo mode
+
+The SPEED knob makes the particle move faster or slower. It ranges from &minus;7 to +7,
+and each unit is a factor of 2.
+To go even faster, right-click the SPEED knob or the panel and enable *Turbo mode*, which adds 5 to the SPEED value.
+That makes Zoo run 32 times faster. The letter T appears on the SPEED knob while Turbo mode is on.
+
+### Flipping output voltages
+
+The X, Y, and Z output ports support [voltage flipping](VoltageFlipping.md):
+right-click a port to reverse the polarity of its voltage.
+
 ### Automatic reset
 
 Some formulas and settings make the particle fly off toward infinity.

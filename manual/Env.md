@@ -78,7 +78,8 @@ When you right-click on the GATE port, you will see the following context menu:
 
 ![ENV port context menu](images/env_output_modes.png)
 
-The option "GATE port output mode" provides the following two options:
+The option "GATE port output mode", which is also in the right-click menu of the Env panel,
+provides the following two options:
 
 * **Gate when pitch detected**: Send a high gate of +10&nbsp;V when a pitch is being detected. Otherwise it sends 0&nbsp;V. THRESH controls the minimum input audio level at which we send a high gate.
 
@@ -94,6 +95,8 @@ If no pitch has yet been detected, this port will output &minus;10&nbsp;V as a p
 ### Attenuverters
 
 Env supports [low sensitivity and unipolar mode](SapphireAttenuverters.md) for all of its attenuverter knobs.
+To switch the sensitivity of all of them at once, right-click the panel
+and choose [Toggle sensitivity on all attenuverters](SapphireAttenuverters.md#Toggle-all-knobs).
 
 ### Toggle neon borders
 

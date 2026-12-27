@@ -230,6 +230,7 @@ high, Tube Unit starts making sound.
 The VENT/SEAL input is polyphonic just like all the
 other input ports in Tube Unit.
 
-### Low-sensitivity attenuverters
+### Toggle sensitivity on all attenuverters
 
 Tube Unit supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
+This context menu option toggles the sensitivity mode on all the attenuverter knobs.
