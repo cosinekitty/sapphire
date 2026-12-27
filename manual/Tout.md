@@ -5,6 +5,9 @@ You can place Tout immediately to the right of a Tricorder to receive a copy of 
 
 ![Tricorder and Tout](images/tricorder_tout.png)
 
+If you start with Tout, click the [small arrow button](SapphireExpanderButtons.md) in its lower left corner
+to add a Tricorder on its left.
+
 Outputs are provided individually as monophonic X, Y, and Z ports.
 
 They are also available together as a single 3-channel polyphonic (X, Y, Z) signal on the P port.

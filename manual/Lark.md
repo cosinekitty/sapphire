@@ -105,6 +105,17 @@ will start to feed data into Tricorder, which will plot a 3D graph:
 
 ![Lark and Tricorder](images/lark_tricorder.png)
 
+To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner,
+or right-click the panel and choose **Insert Tricorder on right**.
+
+### Extra controls with Chaops
+
+Place [Chaops](Chaops.md) immediately to the left of Lark to store and recall
+Lark's state, freeze it, and get other extra controls.
+
+To add a Chaops quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower left corner,
+or right-click the panel and choose **Insert Chaops on left**.
+
 ### Toggle neon borders
 
 Right-click on Lark to find options that make its panel border glow.

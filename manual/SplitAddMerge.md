@@ -84,7 +84,7 @@ immediately to the right of a Split/Add/Merge and it will graph the output vecto
 
 ## Insert Tricorder button
 
-Split/Add/Merge has a [button to insert a Tricorder](SapphireExpanderButtons.md) graphing module to the right. This will graph whatever vector value is sent to the output.
+Split/Add/Merge has a [button to insert a Tricorder](SapphireExpanderButtons.md) graphing module to the right. This will graph whatever vector value is sent to the output. The right-click menu option **Insert Tricorder on right** does the same thing.
 
 ## Toggle neon borders
 

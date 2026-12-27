@@ -27,6 +27,8 @@ The entire cross product as a 3D vector comes out of Rotini's P port. This is al
 The vector output P can be sent to [Tin](Tin.md) for graphing by [Tricorder](Tricorder.md).
 Alternatively, Tricorder can directly serve as an extender module to the right of Rotini,
 as seen in the screen shot above.
+To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner,
+or right-click the panel and choose **Insert Tricorder on right**.
 
 Both monophonic X, Y, Z and polyphonic P are provided to eliminate the need for external split/merge modules.
 

@@ -55,6 +55,9 @@ The output of Pivot is a 3D vector, provided two ways:
 You can place a [Tricorder](Tricorder.md) immediately to the right of a Pivot to graph
 its output. Having a 3D oscilloscope helps you better understand the signal.
 
+To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner,
+or right-click the panel and choose **Insert Tricorder on right**.
+
 ![Pivot graphed by Tricorder](images/pivot_tricorder.png)
 
 ## Toggle neon borders

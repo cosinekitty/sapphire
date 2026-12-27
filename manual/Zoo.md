@@ -114,6 +114,9 @@ Chaops provides the following helpful functions for developing new Zoo presets:
 
 And of course, Tricorder lets you see the behavior of your custom chaotic attractor in real time.
 
+To add either one quickly, click the [small arrow buttons](SapphireExpanderButtons.md) in the lower corners of Zoo's panel,
+or right-click the panel and choose **Insert Chaops on left** or **Insert Tricorder on right**.
+
 ### Save your attractor as a preset
 
 When you have done all the work to create a new chaotic attractor, it's a good idea to save it as a preset so you can use it again. Right-click on the Zoo panel and select `Preset` / `Save as`:

@@ -8,6 +8,9 @@ the signal path for you:
 
 ![Tin and Tricorder](images/tin_tricorder.png)
 
+To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner,
+or right-click the panel and choose **Insert Tricorder on right**.
+
 The X, Y, and Z ports convert sum signals on any polyphonic cables into a single voltage.
 
 You can also provide a polyphonic input to the P port. Ideally, the input cable will have 3 channels for X, Y, and Z:

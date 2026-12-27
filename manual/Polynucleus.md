@@ -46,6 +46,13 @@ See the [Nucleus output limiter](Nucleus.md#Output-limiter) section for more det
 Right-click any of Polynucleus's small attenuverter knobs for [options](SapphireAttenuverters.md)
 such as low sensitivity and unipolar mode.
 
+### Graphing output using Tricorder
+
+Place a [Tricorder](Tricorder.md) immediately to the right of Polynucleus to graph one of its output vectors.
+You can choose which one, just like in [Nucleus](Nucleus.md#Graphing-output-using-Tricorder).
+
+To add a Tricorder quickly, right-click the panel and choose **Insert Tricorder on right**.
+
 ### Toggle neon borders
 
 Right-click on Polynucleus to find options that make its panel border glow.

@@ -216,6 +216,8 @@ By default, Tricorder graphs output B:
 
 ![Nucleus and Tricorder](images/nucleus_tricorder.png)
 
+To add a Tricorder quickly, right-click the panel and choose **Insert Tricorder on right**.
+
 You can change which particle's position vector is graphed by hovering the mouse over
 the area to the right of the Z output port for the desired row:
 
