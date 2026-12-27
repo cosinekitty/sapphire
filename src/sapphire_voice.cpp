@@ -125,14 +125,10 @@ namespace Sapphire
         if (options.isNoteStackingEnabled != enable)
         {
             options.isNoteStackingEnabled = enable;
-            if (enable)
-            {
-                // Erase any lingering garbage from a previous session of stacked notes.
-                for (unsigned c = 0; c < NPOLY; ++c)
-                    for (unsigned r = 0; r < NSIMUL; ++r)
-                        if (r != noteRingForChannel[c].currentIndex)
-                            eraseNote(c, r);
-            }
+
+            // When note stacking is turned off, `process` fades out the notes that are still ringing and then erases them.
+            // Therefore, there is never lingering garbage from a previous session when it is turned on again.
+            isFadingRingingNotes = !enable;
         }
     }
 
@@ -435,7 +431,11 @@ namespace Sapphire
         static constexpr float threshold = 0.1;
         const float movement = std::abs(resknob - context.mod[2]);
         resknob = context.mod[2];
-        if (context.gateTriggerReceiver.isTriggerActive() || (movement > threshold))
+
+        // When `ringRotateTrigger` is set, the gate that just arrived belongs to the next note.
+        // This note keeps ringing, so resetting its filter would cause a click.
+        const bool isStarting = context.gateTriggerReceiver.isTriggerActive() && !vox.ringRotateTrigger;
+        if (isStarting || (movement > threshold))
             filter.initialize();
 
         const float resonance = MapKnob(resknob, 0.3, 0.7);

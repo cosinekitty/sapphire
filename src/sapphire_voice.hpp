@@ -15,6 +15,7 @@ namespace Sapphire
     constexpr float VOICE_OCTAVE_SPAN = 4.5;       // +/- this many octaves from C4 center (match VCV VCO range)
     constexpr float VOICE_OCTAVE_FADE = 0.5;       // what portion of the upper VOICE_OCTAVE_SPAN fades amplitude to zero
     constexpr float PEAK_VOLTS = 5;
+    constexpr double OVERLAP_FADE_SECONDS = 0.1;    // how long a ringing note takes to fade out when it has to stop early
 
     constexpr float MapKnob(float x, float y1, float y2)
     {
@@ -459,9 +460,11 @@ namespace Sapphire
     {
         VoiceContext    context;
         VoiceOutput     vox;
+        double          fadeGain = 1;       // less than 1 only for a ringing note that had to stop early (see mixRingingNotes)
 
         void initialize()
         {
+            fadeGain = 1;
             context.initialize();
             vox.initialize();
         }
@@ -470,10 +473,17 @@ namespace Sapphire
 
     constexpr unsigned NSIMUL = 8;      // maximum simultaneous notes per channel (1 current + NSIMUL-1 in envelope-release)
 
+    // Extra ring positions where the oldest notes fade out after newer notes replace them.
+    // The fade speed doubles at each position, so a note finishes fading before its position
+    // is reused if notes start at least OVERLAP_FADE_SECONDS / (2^NSPARE - 1) apart.
+    // For NSPARE = 4, that is 6.7 ms, or 150 notes per second on one channel.
+    constexpr unsigned NSPARE = 4;
+    constexpr unsigned NRING = NSIMUL + NSPARE;
+
 
     struct NoteRing
     {
-        std::array<NoteInfo, NSIMUL> noteArray;
+        std::array<NoteInfo, NRING> noteArray;
         unsigned currentIndex{};
 
         NoteRing()
@@ -502,6 +512,7 @@ namespace Sapphire
 
         std::array<NoteRing, NPOLY> noteRingForChannel;
         VoiceOptions options;
+        bool isFadingRingingNotes = false;      // true after note stacking is turned off, until all ringing notes are silent
         string name;
         string mod0;
         string mod1;
@@ -521,6 +532,7 @@ namespace Sapphire
         void PolyStereoVoice_initialize()
         {
             options.initialize();
+            isFadingRingingNotes = false;
             for (NoteRing& ring : noteRingForChannel)
                 ring.initialize();
         }
@@ -716,7 +728,7 @@ namespace Sapphire
 
         struct VoiceRing
         {
-            std::array<stereo_source_t, NSIMUL> sourceArray;        // current source index is shared with NoteRing::currentIndex
+            std::array<stereo_source_t, NRING> sourceArray;        // current source index is shared with NoteRing::currentIndex
 
             void initialize()
             {
@@ -765,8 +777,63 @@ namespace Sapphire
             voiceRingForChannel[c].sourceArray[r].initialize();
         }
 
+        // Mix the notes that are still ringing on channel `c`, other than its current note.
+        // Returns true if any of them are still ringing afterward.
+        bool mixRingingNotes(StereoFrame& audio, float sampleRateHz, unsigned c)
+        {
+            NoteRing& noteRing = noteRingForChannel[c];
+            const double change = 1/(OVERLAP_FADE_SECONDS * sampleRateHz);
+            bool ringing = false;
+            for (unsigned age = 1; age < NRING; ++age)      // age = how many notes have started since this one
+            {
+                const unsigned r = (noteRing.currentIndex + NRING - age) % NRING;
+                stereo_source_t& source = voiceRingForChannel[c].sourceArray[r];
+                if (source.envelope.state == AdsrState::Quiet)
+                    continue;
+
+                // Anti-click: a ringing note that has to stop early fades out instead of stopping instantly.
+                // Each note has its own gain, because a note that was current until now must stay at full volume.
+                NoteInfo& note = noteRing.noteArray[r];
+                double gainStep;
+                if (age >= NSIMUL)
+                    gainStep = -change * (1 << (age - NSIMUL));     // too many notes: fade faster as we get closer to reusing this ring position
+                else if (options.isNoteStackingEnabled)
+                    gainStep = +change;     // usually already 1, unless note stacking was turned off and quickly back on
+                else
+                    gainStep = -change;     // note stacking was turned off
+                note.fadeGain = std::clamp<double>(note.fadeGain + gainStep, 0, 1);
+                if (note.fadeGain == 0)
+                {
+                    eraseNote(c, r);
+                    continue;
+                }
+
+                note.context.gateTriggerReceiver.initialize();   // force gate low, in case it was high when we left it
+                const StereoFrame frame = source.process(sampleRateHz, note.context, note.vox, options);
+                const float gain = static_cast<float>(note.fadeGain);
+                audio.sample[0] += gain * frame.sample[0];
+                audio.sample[1] += gain * frame.sample[1];
+                ringing = true;
+            }
+            return ringing;
+        }
+
+        // Silence the ringing notes on channels that are not in use, so they can't come back later.
+        void eraseRingingNotes(unsigned firstChannel)
+        {
+            for (unsigned c = firstChannel; c < NPOLY; ++c)
+                for (unsigned r = 0; r < NRING; ++r)
+                    if (r != noteRingForChannel[c].currentIndex && voiceRingForChannel[c].sourceArray[r].envelope.state != AdsrState::Quiet)
+                        eraseNote(c, r);
+        }
+
         PolyResult process(float sampleRateHz, unsigned nchannels) override
         {
+            const bool mixRinging = options.isNoteStackingEnabled || isFadingRingingNotes;
+            bool ringing = false;
+            if (isFadingRingingNotes)
+                eraseRingingNotes(nchannels);
+
             PolyResult result;
             result.setChannelCount(nchannels);
             for (unsigned c = 0; c < nchannels; ++c)
@@ -782,31 +849,18 @@ namespace Sapphire
                 result.phase.poly[c].sample[1] = currentSource.chorus[1].phase;
                 result.env.poly[c] = currentSource.envelope.fraction;
 
+                if (mixRinging && mixRingingNotes(result.audio.poly[c], sampleRateHz, c))
+                    ringing = true;
+
                 if (options.isNoteStackingEnabled)
                 {
-                    for (unsigned r = 0; r < NSIMUL; ++r)
-                    {
-                        if (r != noteRing.currentIndex)     // skip the current source because we already processed it
-                        {
-                            stereo_source_t& otherSource = voiceRing.sourceArray[r];
-                            if (otherSource.envelope.state != AdsrState::Quiet)
-                            {
-                                NoteInfo& otherNote = noteRing.noteArray[r];
-                                otherNote.context.gateTriggerReceiver.initialize();   // force gate low, in case it was high when we left it
-                                StereoFrame frame = otherSource.process(sampleRateHz, otherNote.context, otherNote.vox, options);
-                                result.audio.poly[c].sample[0] += frame.sample[0];
-                                result.audio.poly[c].sample[1] += frame.sample[1];
-                            }
-                        }
-                    }
-
                     if (currentNote.vox.ringRotateTrigger)
                     {
                         // Cycle to the next (note, source) pair in the parallel rings.
-                        noteRing.currentIndex = (noteRing.currentIndex + 1) % NSIMUL;
+                        noteRing.currentIndex = (noteRing.currentIndex + 1) % NRING;
 
-                        // We are taking over a (note, source) pair that might still be
-                        // playing audio. Force source into the quiet state before updating.
+                        // We are taking over a (note, source) pair that has normally finished fading out.
+                        // It can still be playing if notes start extremely fast, so force it into the quiet state.
                         NoteInfo& nextNote = noteRing.noteArray[noteRing.currentIndex];
                         nextNote.initialize();
                         nextNote.context.continuePitchFrom(currentNote.context);
@@ -814,6 +868,10 @@ namespace Sapphire
                     }
                 }
             }
+
+            if (!ringing)
+                isFadingRingingNotes = false;
+
             return result;
         }
     };
