@@ -146,6 +146,43 @@ namespace Sapphire
                 modelInQueue.initialize();
                 modelOutQueue.initialize();
                 signalOutQueue.initialize();
+                flush(inResamp);
+                flush(outResamp);
+            }
+
+            template <int channelCount>
+            static void flush(dsp::SampleRateConverter<channelCount>& resamp)
+            {
+                // Erase old audio from the resampler's filter by pushing silence all the way through it.
+                // This is safe on the audio thread because it does not allocate memory,
+                // unlike `resamp.refreshState()`.
+                // Do not use `speex_resampler_reset_mem` here: it has a bug
+                // that leaves old audio in every channel after the first.
+
+                if (resamp.st == nullptr)
+                    return;     // no resampling, so there is no filter
+
+                const Frame<channelCount> silence[maxQueueFrames];
+                Frame<channelCount> discard[maxQueueFrames];
+
+                // The input latency is half the filter length.
+                int remaining = 2 * speex_resampler_get_input_latency(resamp.st);
+                while (remaining > 0)
+                {
+                    int inFrameCount = std::min(remaining, static_cast<int>(maxQueueFrames));
+                    int outFrameCount = static_cast<int>(maxQueueFrames);
+                    resamp.process(
+                        silence[0].sample,
+                        channelCount,
+                        &inFrameCount,
+                        discard[0].sample,
+                        channelCount,
+                        &outFrameCount
+                    );
+                    if (inFrameCount <= 0 && outFrameCount <= 0)
+                        return;     // should never happen, but never hang the audio thread
+                    remaining -= inFrameCount;
+                }
             }
 
             void process(

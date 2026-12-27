@@ -298,10 +298,13 @@ namespace Sapphire
                     // If this is the first sample since Elastika was turned off,
                     // force the mesh to go back to its starting state:
                     // all balls back where they were, and cease all movement.
+                    // Also erase any audio still inside the resampler,
+                    // so it doesn't come out when the power is turned back on.
                     if (!isQuiet)
                     {
                         isQuiet = true;
                         engine.quiet();
+                        hamburger.initialize();
                     }
                     return;
                 }
