@@ -182,6 +182,10 @@ Elastika's context menu looks like this:
 
 ![Elastika context menu](images/elastika_menu.png)
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### DC rejection cutoff frequency
 
 Elastika includes an internal DC rejection filter on both audio outputs.
@@ -191,7 +195,7 @@ equalization tool. When Elastika is tuned to output deep bass audio,
 increasing the DC rejection frequency can help reduce a "muddy" tone.
 
 To adjust the cutoff frequency, right-click on Elastika to
-open its context menu. At the bottom of the menu is a "DC reject cutoff"
+open its context menu. The menu includes a "DC reject cutoff"
 slider that you can move left or right to set the cutoff frequency
 anywhere from 20 Hz to 400 Hz.
 
@@ -252,6 +256,12 @@ for this in the right-click context menu labeled
 will toggle whether the warning light turns on
 when the limiter is active. The warning light option
 defaults to being enabled.
+
+### Insert Tricorder on right
+
+This menu item adds a [Tricorder](Tricorder.md) immediately to the right of Elastika,
+so you can watch the movement of one of the output balls in 3D.
+The menu item is hidden when a Tricorder is already there.
 
 ### Send right output as vector to Tricorder
 
