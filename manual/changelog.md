@@ -15,6 +15,7 @@
 - Fixed a bug in Belle's **triangle** model: some notes started almost twice as loud as they should, for a small fraction of a second. This happened to the first note after opening a patch or changing the model, and to overlapping notes with 8 notes per channel. Those notes now start at their normal volume.
 - Fixed a bug in Belle's **saw** model: the output had a DC offset that grew with pitch, from a fraction of a volt on middle notes to several volts on very high notes. The saw sounds the same by itself, but patches that send high saw notes through distortion, or anything else that reacts to a DC offset, may sound different.
 - Fixed a cosmetic problem in Echo's signal graph with polyphonic cables: silent or very quiet channels could have different colors or brightness, even though they should look identical. It was most noticeable with 15 or 16 channels, and it changed with the zoom level. Now these channels all look nearly the same.
+- Fixed a bug in [Chaops](Chaops.md): the **Unipolar mode** option on the MEMORY attenuverter had no effect. Now it works as it does on every other Sapphire attenuverter. Patches that have this option turned on may select different memory cells than before. All other patches behave the same.
 
 ### 2.6.009 (23 Dec 2026)
 
