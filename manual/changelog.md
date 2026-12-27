@@ -3,9 +3,8 @@
 ### 2.6.010 (27 Dec 2026)
 
 - [Belle](Belle.md#Model-selection) has a new **silence** model, for when you use Belle only to control another module through its ENV, PITCH, and EOC outputs. It makes no audio and uses very little CPU. While silence is selected, the knobs in the 3&times;4 grid that have no effect in this model are shaded gray and can't be turned.
-- The silence model comes after wind, so existing patches keep the model they had selected. However, if a patch changes the model with a voltage at the MODEL CV input, the models now wrap around every 6&nbsp;V instead of every 5&nbsp;V, so the same voltage may select a different model than before.
 - Belle and Empath: the border and label of the CHAOS box now turn gray when you stop the chaos engine with the Running button, so it is easier to see that chaos is turned off.
-- Fixed a bug in Belle: a patch that uses chaos played differently each time it was opened. Now it plays the same way every time. Existing patches will sound different from the last time you opened them, as they already did, but from now on they stay the same.
+- Fixed a bug in Belle: a patch that uses chaos played differently each time it was opened. Now it plays the same way every time, based on the random seed saved in the patch.
 - Fixed a memory leak in all Sapphire modules: each time a patch was saved, VCV Rack lost a small amount of memory for every Sapphire module in the patch, until you closed Rack. Saved patches were not harmed.
 - Fixed a rare problem in Belle that could crash VCV Rack when you changed the engine sample rate.
 - Fixed two bugs in Belle that happened with 8 notes per channel. Patches that use this setting may sound different; patches with 1 note per channel sound the same as before.
@@ -15,7 +14,8 @@
 - Fixed a bug in Belle's **triangle** model: some notes started almost twice as loud as they should, for a small fraction of a second. This happened to the first note after opening a patch or changing the model, and to overlapping notes with 8 notes per channel. Those notes now start at their normal volume.
 - Fixed a bug in Belle's **saw** model: the output had a DC offset that grew with pitch, from a fraction of a volt on middle notes to several volts on very high notes. The saw sounds the same by itself, but patches that send high saw notes through distortion, or anything else that reacts to a DC offset, may sound different.
 - Fixed a cosmetic problem in Echo's signal graph with polyphonic cables: silent or very quiet channels could have different colors or brightness, even though they should look identical. It was most noticeable with 15 or 16 channels, and it changed with the zoom level. Now these channels all look nearly the same.
-- Fixed a bug in [Chaops](Chaops.md): the **Unipolar mode** option on the MEMORY attenuverter had no effect. Now it works as it does on every other Sapphire attenuverter. Patches that have this option turned on may select different memory cells than before. All other patches behave the same.
+- Fixed a bug in [Chaops](Chaops.md): the **Unipolar mode** option on the MEMORY attenuverter had no effect. Now it works as it does on every other Sapphire attenuverter. 
+- Updated screenshots and manuals.
 
 ### 2.6.009 (23 Dec 2026)
 
