@@ -245,6 +245,12 @@ The input ports for FRZ (freeze) and CLR (clear) are **not** polyphonic. They su
 
 **CPU usage** increases with the number of **channels**, and with the number of **taps**. Use VCV Rack's [F3 key](https://vcvrack.com/manual/KeyCommands) to watch CPU usage. Each Echo, Echo Tap, and Echo Out module in the chain is a separate module with independent CPU statistics. To understand the overall CPU burden of the chain, you can add all the percentages together.
 
+#### Overload protection
+
+If the signal going into a tap's delay ever goes beyond &plusmn;100&nbsp;V, Echo erases that delay and records silence into it for one second. The tap's panel turns red while this happens. Then the tap starts recording normally again. Only the overloaded channels are affected; for example, the left side can keep playing while the right side is silent.
+
+If it keeps happening, turn down GAIN or FDBK, or check the levels of any effects connected to the tap's SEND and RTRN ports.
+
 #### Exclusive-OR (XOR) logic on toggle buttons
 
 When controlling the FRZ or REV controls using **gate mode** input voltages, you can click the associated push-button to toggle whether the gate must be high or low in order for the control to be active, that is, for the button to glow and the control to freeze or reverse audio. This is known as "exclusive-OR" or "XOR" boolean logic. This feature is handy to provide more flexibility in how you use your gate inputs.
