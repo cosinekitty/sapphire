@@ -24,7 +24,10 @@ If you are comfortable with algebra and vectors, you can enter in your own chaot
 
 ## Automatic reset
 
-Chaotic systems can occasionally run away, especially with extreme settings or with custom Zoo formulas.
+Custom formulas in [Zoo](Zoo.md) can make the output run away toward infinity.
+Frolic, Glee, and Lark have the same safety feature, but their attractors are stable,
+so you should never see it happen there.
+
 If the output vector (X, Y, Z) ever gets farther than 100&nbsp;V from the origin,
 the module restarts its attractor from its starting point and briefly flashes its panel red,
 so you know it happened.

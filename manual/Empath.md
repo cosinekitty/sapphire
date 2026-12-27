@@ -101,6 +101,9 @@ This is useful for classic ducking effects—automatically lowering the volume o
 **Initialize this filter only**:
 Clicking this button at the bottom of a filter resets just that filter to its default settings, leaving the others untouched.
 
+**Automatic reset**:
+If something goes wrong and a filter's signal grows without limit (beyond 1,000,000&nbsp;V), that filter resets itself, goes silent for half a second, and flashes its panel red. Then it resumes filtering normally. Lower voltages that are still too loud are handled by the output limiters instead.
+
 **Remove filter**
 In the lower-left corner of each filter is a button with a red `<` symbol on it. Click this button to remove the filter. Empath modules to the right will shift left automatically to close the gap.
 

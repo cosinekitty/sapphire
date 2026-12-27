@@ -53,6 +53,12 @@ This option toggles the sensitivity mode on all the attenuverter knobs.
 To change just one knob, right-click it. That menu also has the option
 [Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
 
+### Automatic reset
+
+High resonance settings can sometimes make the filter's output grow out of control.
+If any output ever goes beyond &plusmn;100&nbsp;V, Sauce resets its filters on all channels,
+silences its outputs for half a second, and flashes its panel red. Then it resumes filtering normally.
+
 ### Output limiter
 
 Sometimes an output voltage from Sauce can be excessively large, especially

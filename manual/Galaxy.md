@@ -96,3 +96,9 @@ to a "2" displayed on the left output port only.
 You can also turn this option on or off by clicking the small yellow button between the L and R output ports.
 
 ![Stereo output label](images/poly_stereo_out.png)
+
+### Automatic reset
+
+If Galaxy's output ever goes beyond &plusmn;100&nbsp;V, for example because of an extremely loud input,
+Galaxy empties its reverb tanks, silences its output for half a second, and flashes its panel red.
+Then it resumes normally.
