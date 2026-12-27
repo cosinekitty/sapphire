@@ -22,7 +22,7 @@ This video shows Elastika producing sounds on its own without any audio input. I
 
 https://www.youtube.com/watch?v=PUflyPmi26o
 
-Here is another example of a generated sound texture. Using Instruo ochd to slighly permute the settings, Elastika exhibits indefinite reverberation while subtly changing texture throughout.
+Here is another example of a generated sound texture. Using Instruo ochd to slightly permute the settings, Elastika exhibits indefinite reverberation while subtly changing texture throughout.
 
 https://www.youtube.com/watch?v=2eVCLu9jH-4
 
@@ -81,7 +81,7 @@ The anchors that are used for left and right inputs are labeled L/in and R/in.
 The input anchors are forced to move in response to applied input voltages.
 
 The balls labeled L/out and R/out are the stereo audio outputs.
-The movement of these balls is determines the voltages for the stereo audio output channels.
+The movement of these balls determines the voltages for the stereo audio output channels.
 
 The balls marked Lm and Rm are *mass impurity* balls
 whose masses are varied by the MASS slider as described below.
@@ -169,7 +169,7 @@ a sound it will produce, so there needs to be a way to reduce its
 output when too loud, or to amplify it when too quiet.
 
 The IN knob also has some effect on the output level, but it mainly
-controls how much the shape of the mesh is distored by the input.
+controls how much the shape of the mesh is distorted by the input.
 Rather than simply getting louder or quieter, adjusting IN can
 also affect the quality of the sound.
 
@@ -213,7 +213,7 @@ This means the limiter never makes the output louder
 than it would be if the limiter were disabled.
 
 By default, the limiter is enabled and is configured for a 4V threshold.
-Using Elastika's right-click context menu, or by right-clicking the LEVEL knob, you can slide
+Using Elastika's right-click context menu, or by right-clicking the OUT knob, you can slide
 the limiter threshold left or right anywhere from 1V to 10V.
 
 If you move the slider all the way to the right, it will
