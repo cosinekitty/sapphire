@@ -41,6 +41,14 @@ You can turn this warning off with the *Limiter warning light* option in the sam
 
 See the [Nucleus output limiter](Nucleus.md#Output-limiter) section for more details.
 
+### Automatic reset
+
+Polynucleus allows so many combinations of settings and inputs that its physics simulation could become unstable in rare cases.
+If it ever breaks down completely, Polynucleus resets the simulation,
+and the OUT knob glows bright pink for about one second. You don't need to do anything,
+but if it keeps happening, try less extreme settings or a quieter input.
+Like the red glow, the pink glow appears only when *Limiter warning light* is enabled.
+
 ### Attenuverter options
 
 Right-click any of Polynucleus's small attenuverter knobs for [options](SapphireAttenuverters.md)

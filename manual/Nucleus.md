@@ -200,6 +200,14 @@ will toggle whether the warning light turns on
 when the limiter is active. The warning light option
 defaults to being enabled.
 
+### Automatic reset
+
+Nucleus allows so many combinations of settings and inputs that its physics simulation could become unstable in rare cases.
+If it ever breaks down completely, Nucleus resets the simulation,
+and the OUT knob glows bright pink for about one second. You don't need to do anything,
+but if it keeps happening, try less extreme settings or a quieter input.
+Like the red glow, the pink glow appears only when *Limiter warning light* is enabled.
+
 ### Reset simulation
 
 This menu action puts the particles back in their quiet starting positions.

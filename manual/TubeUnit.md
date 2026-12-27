@@ -158,7 +158,7 @@ This means the limiter never makes the output louder
 than it would be if the limiter were disabled.
 
 By default, the limiter is enabled and is configured for a 4V threshold.
-Using Tube Unit's right-click context menu, or by right-clicking the LEVEL knob, you can slide
+Using Tube Unit's right-click context menu, or by right-clicking the OUT knob, you can slide
 the limiter threshold left or right anywhere from 1V to 10V.
 
 If you move the slider all the way to the right, it will
@@ -197,6 +197,14 @@ for this in the right-click context menu labeled
 will toggle whether the warning light turns on
 when the limiter is active. The warning light option
 defaults to being enabled.
+
+### Automatic reset
+
+Tube Unit allows so many combinations of settings and inputs that its physics simulation could become unstable in rare cases.
+If it ever breaks down completely, Tube Unit resets the affected polyphonic channel,
+and the OUT knob glows bright pink for about one second. You don't need to do anything,
+but if it keeps happening, try less extreme settings or a quieter input.
+Like the red glow, the pink glow appears only when *Limiter warning light* is enabled.
 
 ### Toggling between VENT mode and SEAL mode
 

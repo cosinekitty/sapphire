@@ -257,6 +257,14 @@ will toggle whether the warning light turns on
 when the limiter is active. The warning light option
 defaults to being enabled.
 
+### Automatic reset
+
+Elastika allows so many combinations of settings and inputs that its physics simulation could become unstable in rare cases.
+If it ever breaks down completely, Elastika resets the simulation,
+and the OUT knob glows bright pink for about one second. You don't need to do anything,
+but if it keeps happening, try less extreme settings or a quieter input.
+Like the red glow, the pink glow appears only when *Limiter warning light* is enabled.
+
 ### Insert Tricorder on right
 
 This menu item adds a [Tricorder](Tricorder.md) immediately to the right of Elastika,
