@@ -35,3 +35,8 @@ Both monophonic X, Y, Z and polyphonic P are provided to eliminate the need for 
 One Rotini's P output can be chained to another Rotini's A or B input. There are endless combinations of chained trees of Frolic, Glee, and Rotini, each set to different speed and chaos settings.
 Therefore, there is no limit to the number of distinct chaotic paths you can create!
 This was the real motivation to create and release Rotini: it greatly expands the number of chaotic curves we can create using a few simple modules.
+
+## Toggle neon borders
+
+Right-click on Rotini to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

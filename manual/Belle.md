@@ -237,3 +237,10 @@ On the right side of Belle's panel are some output ports and a few controls.
     * To the **left** of the port is a level knob for the CHAOS output. It ranges from silence up to +18&nbsp;dB, with a default of 0&nbsp;dB. This knob affects only the CHAOS output port. It is separate from the LEVEL control inside the CHAOS box, so you can send strong chaos out to other modules while keeping Belle's internal chaotic modulation subtle, or vice versa. The SPEED and SPREAD controls and the Running button in the CHAOS box do affect the CHAOS output. Also, when the CHAOS box LEVEL knob and its attenuverter are both set to zero, Belle pauses the chaos engine to save CPU, so the CHAOS output stops changing.
 * **LEVEL**: Controls the output audio level. This can be used as an additional VCA at the output layer, beyond the integrated ADSR envelope. The CV input port is polyphonic, so you can automate per-channel volume control using an external envelope if you want.
 * **L** and **R** output audio ports: Belle is designed to provide stereo output, but it can do so either with monophonic L and monophonic R (all the polyphonic channels unity-mixed), or with both output ports polyphonic, preserving the channels as defined by the input ports GATE and PITCH. Press the small button between the ports to toggle mono/poly.
+
+---
+
+### Toggle neon borders
+
+Right-click on Belle to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

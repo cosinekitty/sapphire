@@ -113,6 +113,11 @@ the top two controllers have anti-click enabled, but the bottom 3 do not.
 
 ![Moots button ramp symbol](images/moots_button_ramp.png)
 
+### Toggle neon borders
+
+Right-click on Moots to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).
+
 ---
 
 [Sapphire module list](plugin.md)

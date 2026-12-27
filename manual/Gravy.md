@@ -26,6 +26,10 @@ When you right-click on the Gravy panel, you will see the following context menu
 
 ![Gravy context menu](images/gravy_menu.png)
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### Toggle sensitivity on all attenuverters
 
 Gravy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).

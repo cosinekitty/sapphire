@@ -41,6 +41,11 @@ You can turn this warning off with the *Limiter warning light* option in the sam
 
 See the [Nucleus output limiter](Nucleus.md#Output-limiter) section for more details.
 
+### Toggle neon borders
+
+Right-click on Polynucleus to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).
+
 ---
 
 [Sapphire module list](plugin.md)

@@ -136,6 +136,10 @@ It includes options for controlling a built-in output limiter
 and for toggling the upper left input gate between VENT and SEAL,
 as described below.
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### Output limiter
 
 Tube Unit's physical model can produce a wide range of output voltage levels.

@@ -18,6 +18,10 @@ When you right-click on Pop's panel, the following context menu appears:
 
 Besides the Sync and Pulse mode actions described in [Panel buttons](#Panel-buttons), it includes these options:
 
+## Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ## Send trigger on every reset
 
 By default, Pop does not send an initial trigger when reset.

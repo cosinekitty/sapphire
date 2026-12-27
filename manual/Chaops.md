@@ -49,3 +49,8 @@ The default is to treat the input port as a gate. The button and gate input oper
 But when in trigger mode, a trigger received on the input port toggles the current freeze state. In this configuration, the voltage trigger and the manual button both act as mutual toggles with XOR logic.
 
 Note that the FREEZE control does not hinder the MORPH control. Changes to the morph mix still take effect even when the chaos module is frozen. This is because FREEZE only stops the flow of simulated time, but does not block the mix ratio between position and velocity.
+
+### Toggle neon borders
+
+Right-click on Chaops to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

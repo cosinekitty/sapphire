@@ -125,6 +125,10 @@ Nucleus's context menu looks like this:
 
 ![Nucleus context menu](images/nucleus_context_menu.png)
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### DC Reject Cutoff
 
 In [AUDIO mode](#Mode-button-AUDIO-CONTROL), Nucleus sends its outputs through a DC reject filter.

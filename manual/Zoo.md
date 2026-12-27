@@ -121,3 +121,8 @@ When you have done all the work to create a new chaotic attractor, it's a good i
 ![Zoo save user preset](images/zoo_save_preset.png)
 
 Your collection of presets will appear in the "User presets" section of the Preset menu.
+
+### Toggle neon borders
+
+Right-click on Zoo to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

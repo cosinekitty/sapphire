@@ -54,3 +54,8 @@ You can place a [Tricorder](Tricorder.md) immediately to the right of a Pivot to
 its output. Having a 3D oscilloscope helps you better understand the signal.
 
 ![Pivot graphed by Tricorder](images/pivot_tricorder.png)
+
+## Toggle neon borders
+
+Right-click on Pivot to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

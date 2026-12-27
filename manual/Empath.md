@@ -135,3 +135,5 @@ Stereo output of the entire Empath chain. In Polyphonic mode, only the left outp
 
 **Context Menu Options**:
 Interpolator: Adjusts audio quality. Higher settings sound better but use more CPU.
+
+Toggle neon borders: Makes the panel borders of the whole Empath chain glow. See [neon borders](NeonBorders.md).

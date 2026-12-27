@@ -82,3 +82,8 @@ If you place a Frolic immediately to the left of a Tricorder, Frolic
 will start to feed data into Tricorder, which will plot a 3D graph:
 
 ![Frolic and Tricorder](images/frolic_tricorder.png)
+
+### Toggle neon borders
+
+Right-click on Frolic to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

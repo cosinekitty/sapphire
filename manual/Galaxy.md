@@ -57,6 +57,10 @@ The right-click context menu for Galaxy looks like this:
 
 ![Galaxy menu](images/galaxy_menu.png)
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### Toggle sensitivity on all attenuverters
 
 Galaxy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).

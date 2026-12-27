@@ -99,3 +99,8 @@ If you place a Glee immediately to the left of a Tricorder, Glee
 will start to feed data into Tricorder, which will plot a 3D graph:
 
 ![Glee and Tricorder](images/glee_tricorder.png)
+
+### Toggle neon borders
+
+Right-click on Glee to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

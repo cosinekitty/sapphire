@@ -28,3 +28,6 @@ The CLEAR input is a trigger that tells any connected Tricorder to clear the scr
 
 The LEVEL attenuverter knob supports a [low sensitivity option](SapphireAttenuverters.md),
 which is often helpful for making CV control easier to adjust.
+
+Right-click on Tin to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

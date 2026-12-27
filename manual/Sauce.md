@@ -42,6 +42,10 @@ When you right-click on the Sauce panel, you will see the following context menu
 
 ![Sauce context menu](images/sauce_menu.png)
 
+### Toggle neon borders
+
+See [neon borders](NeonBorders.md).
+
 ### Toggle sensitivity on all attenuverters
 
 Sauce supports [low-sensitivity attenuverters](SapphireAttenuverters.md).

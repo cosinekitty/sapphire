@@ -99,3 +99,8 @@ If you place a Lark immediately to the left of a Tricorder, Lark
 will start to feed data into Tricorder, which will plot a 3D graph:
 
 ![Lark and Tricorder](images/lark_tricorder.png)
+
+### Toggle neon borders
+
+Right-click on Lark to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

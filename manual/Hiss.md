@@ -47,3 +47,8 @@ Peaks beyond &plusmn;6&nbsp;V are extremely rare.
 
 If you need a different level, use an attenuverter or a VCA to scale
 the output up or down.
+
+### Toggle neon borders
+
+Right-click on Hiss to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).

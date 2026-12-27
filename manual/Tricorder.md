@@ -81,3 +81,7 @@ However, you can change the speed by right-clicking to bring up the context menu
 
 By sliding the "Rotation speed" bar left or right, you can adjust the rotation speed from 0.01&nbsp;RPM to 100&nbsp;RPM.
 
+### Toggle neon borders
+
+Right-click on Tricorder to find options that make its panel border glow.
+See [neon borders](NeonBorders.md).
