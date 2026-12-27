@@ -1295,6 +1295,21 @@ namespace Sapphire
             // Use a bicubic limiter to keep the numbers inside a desired range.
 
             constexpr float strokeWidthPx = 0.5;
+
+            // NanoVG can't anti-alias the ends of a segment that is shorter than one physical screen pixel.
+            // Its color and brightness would depend on where it falls on the pixel grid,
+            // making identical channels look different. So we widen such segments to one pixel.
+            // See: https://github.com/cosinekitty/sapphire/issues/152
+            float xform[6];
+            nvgCurrentTransform(vg, xform);
+            const float screenScale = std::max<float>(0.01, xform[0]);      // physical pixels per drawing unit
+            const float minLength = 1 / screenScale;
+
+            // The more we zoom in, the more completely the overlapping strokes cover each pixel.
+            // Then a line that straddles two pixels looks brighter than a line centered on one pixel.
+            // Compensate by making the widened segments more transparent. The factor 0.4 was found by experiment.
+            const float minOpacity = std::min<float>(1, 0.4 / screenScale);
+
             for (int c = 0; c < currentNumChannels; ++c)
             {
                 float zs = power.sample[c] * zoom;
@@ -1302,6 +1317,18 @@ namespace Sapphire
                 p = std::max(ThinLineFraction, p);
                 Vec left   = position(sindex, c, p*leftLimit);
                 Vec right  = position(sindex, c, p*rightLimit);
+
+                color.a = 1;
+                const float length = right.x - left.x;
+                if (length < minLength)
+                {
+                    // Blend smoothly into the normal appearance as the length approaches one pixel.
+                    const float extra = (minLength - length) / 2;
+                    left.x  -= extra;
+                    right.x += extra;
+                    color.a = minOpacity + (1 - minOpacity)*(length / minLength);
+                }
+
                 nvgBeginPath(vg);
                 nvgLineCap(vg, NVG_BUTT);
                 nvgStrokeWidth(vg, strokeWidthPx);
