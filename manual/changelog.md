@@ -1,6 +1,6 @@
 ## Sapphire change log
 
-### 2.6.010 (26 Dec 2026)
+### 2.6.010 (27 Dec 2026)
 
 - [Belle](Belle.md#Model-selection) has a new **silence** model, for when you use Belle only to control another module through its ENV, PITCH, and EOC outputs. It makes no audio and uses very little CPU. While silence is selected, the knobs in the 3&times;4 grid that have no effect in this model are shaded gray and can't be turned.
 - The silence model comes after wind, so existing patches keep the model they had selected. However, if a patch changes the model with a voltage at the MODEL CV input, the models now wrap around every 6&nbsp;V instead of every 5&nbsp;V, so the same voltage may select a different model than before.
@@ -14,6 +14,7 @@
 - Belle's DEC (decay) control now works as it does in other ADSR envelopes: it sets only how fast a note falls to its sustain level. Before, changing DEC during a held note, by hand or with modulation, could make the envelope jump, even after the note had reached its sustain level. Patches that change DEC while notes are held may sound different.
 - Fixed a bug in Belle's **triangle** model: some notes started almost twice as loud as they should, for a small fraction of a second. This happened to the first note after opening a patch or changing the model, and to overlapping notes with 8 notes per channel. Those notes now start at their normal volume.
 - Fixed a bug in Belle's **saw** model: the output had a DC offset that grew with pitch, from a fraction of a volt on middle notes to several volts on very high notes. The saw sounds the same by itself, but patches that send high saw notes through distortion, or anything else that reacts to a DC offset, may sound different.
+- Fixed a cosmetic problem in Echo's signal graph with polyphonic cables: silent or very quiet channels could have different colors or brightness, even though they should look identical. It was most noticeable with 15 or 16 channels, and it changed with the zoom level. Now these channels all look nearly the same.
 
 ### 2.6.009 (23 Dec 2026)
 
