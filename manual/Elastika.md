@@ -22,7 +22,7 @@ This video shows Elastika producing sounds on its own without any audio input. I
 
 https://www.youtube.com/watch?v=PUflyPmi26o
 
-Here is another example of a generated sound texture. Using Instruo ochd to slighly permute the settings, Elastika exhibits indefinite reverberation while subtly changing texture throughout.
+Here is another example of a generated sound texture. Using Instruo ochd to slightly permute the settings, Elastika exhibits indefinite reverberation while subtly changing texture throughout.
 
 https://www.youtube.com/watch?v=2eVCLu9jH-4
 
