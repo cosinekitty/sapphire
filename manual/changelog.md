@@ -13,6 +13,7 @@
     - In Glide mode, a new note could start gliding from the wrong pitch. Now it glides from the pitch of the previous note.
 - Belle's DEC (decay) control now works as it does in other ADSR envelopes: it sets only how fast a note falls to its sustain level. Before, changing DEC during a held note, by hand or with modulation, could make the envelope jump, even after the note had reached its sustain level. Patches that change DEC while notes are held may sound different.
 - Fixed a bug in Belle's **triangle** model: some notes started almost twice as loud as they should, for a small fraction of a second. This happened to the first note after opening a patch or changing the model, and to overlapping notes with 8 notes per channel. Those notes now start at their normal volume.
+- Fixed a bug in Belle's **saw** model: the output had a DC offset that grew with pitch, from a fraction of a volt on middle notes to several volts on very high notes. The saw sounds the same by itself, but patches that send high saw notes through distortion, or anything else that reacts to a DC offset, may sound different.
 
 ### 2.6.009 (23 Dec 2026)
 

@@ -138,6 +138,21 @@ namespace Sapphire
 
     //--------------------------------------------------------------------------------------------------
 
+    double BlepDelaySamples(const blep_t& blep)
+    {
+        // Rack calculates the BLEP's step table when it runs. The delay depends on tiny
+        // rounding errors in that calculation, so it could differ between computers.
+        // Therefore, don't replace this with a constant.
+        // The delay is the area between an ideal step and the table's step.
+        // Use the trapezoid rule because the BLEP interpolates linearly between table entries.
+        constexpr unsigned n = BlepLengthSamples * BlepOversample;
+        double area = 0;
+        for (unsigned i = 0; i < n; ++i)
+            area += 1 - (static_cast<double>(blep.impulse[i]) + blep.impulse[i+1])/2;
+        return area / BlepOversample;
+    }
+
+
     BlepSquareResult MonoVoiceEngine::blepSquare(float sampleRateHz, const VoiceContext &context, const MonoSideInfo& side)
     {
         // IMPORTANT: This function is used directly for square waves,
@@ -312,7 +327,13 @@ namespace Sapphire
 
         // Empirically correct amplitude for BLEP effects to achieve 10 volts peak-to-peak.
         static constexpr float amplitude = PEAK_VOLTS * 0.839;
-        return amplitude * ((2*phase - 1) + blep.process());
+
+        // The BLEP delays each downward step, which adds the same area to every cycle.
+        // That is a DC offset proportional to frequency, so remove it.
+        // The step's height is 2.
+        const float offset = 2 * blepDelay * delta;
+
+        return amplitude * ((2*phase - 1) - offset + blep.process());
     }
 
     //--------------------------------------------------------------------------------------------------
@@ -330,7 +351,7 @@ namespace Sapphire
     static constexpr double TriangleLeak = 0.998;
 
 
-    float TriangleEngine::settledStart(const BlepSquareResult& br)
+    float TriangleEngine::settledStart(const BlepSquareResult& br) const
     {
         // Calculate where a triangle that has been running for a long time would be at phase=0.
         // That is near the bottom of the wave. Starting there prevents a loud DC offset
@@ -344,10 +365,9 @@ namespace Sapphire
         const double low = std::exp(-k*(1-duty));
         const double bottom = (8*br.splitFactor/k) * ((1-duty)*(low-cycle) - duty*(1-low)) / (1-cycle);
 
-        // The BLEP delays each step of the square wave by this many samples (measured).
-        // So the triangle is still on its way down to the bottom.
-        static constexpr double blepDelaySamples = 2.1066;
-        const double remaining = std::min(blepDelaySamples * br.delta, (1-duty)/2);
+        // The BLEP delays each step of the square wave, so the triangle is still on its
+        // way down to the bottom. Half a sample of the delay has already passed.
+        const double remaining = std::min((blepDelay - 0.5) * br.delta, (1-duty)/2);
         return bottom + 4*(1+br.area)*remaining;
     }
 

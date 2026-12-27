@@ -277,7 +277,11 @@ namespace Sapphire
 
     constexpr unsigned BlepZeroCrossings = 16;
     constexpr unsigned BlepLengthSamples = 2 * BlepZeroCrossings;
-    using blep_t = rack::dsp::MinBlepGenerator<BlepZeroCrossings, 16, float>;
+    constexpr unsigned BlepOversample = 16;
+    using blep_t = rack::dsp::MinBlepGenerator<BlepZeroCrossings, BlepOversample, float>;
+
+    // Returns how many samples a BLEP delays a step, on average.
+    double BlepDelaySamples(const blep_t& blep);
 
 
     struct MonoSideInfo         // any parameters that differ from left/right sides
@@ -358,8 +362,9 @@ namespace Sapphire
     {
         float triangle = 0;    // integral of BLEP-ed square
         bool isStarting = true;
+        double blepDelay = BlepDelaySamples(blep);
 
-        static float settledStart(const BlepSquareResult& br);
+        float settledStart(const BlepSquareResult& br) const;
         void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
@@ -367,6 +372,8 @@ namespace Sapphire
 
     struct SawEngine : MonoVoiceEngine
     {
+        double blepDelay = BlepDelaySamples(blep);
+
         void initialize() override;
         float update(float sampleRateHz, const VoiceContext& context, const MonoSideInfo& side, VoiceOutput& vox) override;
     };
