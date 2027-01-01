@@ -53,6 +53,7 @@ These rules apply to every user-facing Markdown file: `manual/*.md` and `README.
 - A wrong doc can reveal a code bug. Belle's DETUNE docs led to a fix (2.6.009). When the docs and the code disagree, ask Don which one is intended before changing either.
 
 ## Style
+- Write each paragraph and each list item as one long line, however long it is. Never break lines by hand; the editor wraps them. This applies to every Markdown file in the repository.
 - Write `&nbsp;` between a number and its unit (`20&nbsp;Hz`), and use `&plusmn;` and `&minus;`.
 - For a context-menu option, say which modules offer it: `**DC reject cutoff** (Echo module only)`.
 - Echo and Empath chains look like one seamless panel. Describe their controls relative to what the user sees (for example, "the button to the left of the spectrum graph"), not by which expander module holds them.

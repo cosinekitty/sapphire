@@ -85,7 +85,7 @@ Clicking the ENV label toggles it to DCK (Ducking) mode. In this mode, the envel
 
 **Automatic reset**: If something goes wrong and a filter's signal grows without limit (beyond 1,000,000&nbsp;V), that filter resets itself, goes silent for half a second, and flashes its panel red. Then it resumes filtering normally. Lower voltages that are still too loud are handled by the output limiters instead.
 
-**Remove filter** In the lower-left corner of each filter is a button with a red `<` symbol on it. Click this button to remove the filter. Empath modules to the right will shift left automatically to close the gap.
+**Remove filter**: In the lower-left corner of each filter is a button with a red `<` symbol on it. Click this button to remove the filter. Empath modules to the right will shift left automatically to close the gap.
 
 ---
 
