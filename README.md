@@ -2,29 +2,22 @@
 
 ## Installation
 
-The latest release of the Sapphire plugin is available in the
-[VCV Rack Library](https://library.vcvrack.com/CosineKitty-Sapphire).
+The latest release of the Sapphire plugin is available in the [VCV Rack Library](https://library.vcvrack.com/CosineKitty-Sapphire).
 
 ## User manual
 
-The [Sapphire user manual](https://library.vcvrack.com/CosineKitty-Sapphire#manual)
-is in the VCV Library, on the page for each module.
-In VCV Rack, right-click any Sapphire module and choose **Info &rarr; User manual**.
-The manual's source files are in the [manual](manual/) folder of this repository.
+The [Sapphire user manual](https://library.vcvrack.com/CosineKitty-Sapphire#manual) is in the VCV Library, on the page for each module. In VCV Rack, right-click any Sapphire module and choose **Info &rarr; User manual**. The manual's source files are in the [manual](manual/) folder of this repository.
 
 ## Video gallery
 
-Videos of [VCV Rack patches using Sapphire modules](https://library.vcvrack.com/CosineKitty-Sapphire/VideoGallery) by myself and others.
-No talking, just patching and listening.
+Videos of [VCV Rack patches using Sapphire modules](https://library.vcvrack.com/CosineKitty-Sapphire/VideoGallery) by myself and others. No talking, just patching and listening.
 
 [![Video gallery](https://img.youtube.com/vi/iNxV1i8zwNY/0.jpg)](https://library.vcvrack.com/CosineKitty-Sapphire/VideoGallery)
 
 ## Features shared by Sapphire modules
 
-* **[Neon borders](https://library.vcvrack.com/CosineKitty-Sapphire/NeonBorders)**: Make any Sapphire module's border glow, so it stands out
-  when you turn down the room brightness.
-* **[Attenuverter options](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireAttenuverters)**: Right-click a small attenuverter knob for
-  low sensitivity, unipolar mode, and V/OCT configuration.
+* **[Neon borders](https://library.vcvrack.com/CosineKitty-Sapphire/NeonBorders)**: Make any Sapphire module's border glow, so it stands out when you turn down the room brightness.
+* **[Attenuverter options](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireAttenuverters)**: Right-click a small attenuverter knob for low sensitivity, unipolar mode, and V/OCT configuration.
 * **Expander buttons**: Many modules have [buttons for adding expanders](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireExpanderButtons).
 
 ---
@@ -61,8 +54,7 @@ A customizable multi-tap delay that lets you build your own unique delay setup, 
 
 ## Elastika
 
-A complex sound generator that simulates the physics of a
-hexagonal mesh of balls and springs.
+A complex sound generator that simulates the physics of a hexagonal mesh of balls and springs.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Elastika#manual">Sapphire Elastika documentation</a>
 
@@ -72,8 +64,7 @@ hexagonal mesh of balls and springs.
 
 ## Empath
 
-An expandable array of parallel bandpass, notch, and comb filters.
-Features internal chaotic modulation options.
+An expandable array of parallel bandpass, notch, and comb filters. Features internal chaotic modulation options.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Empath#manual">Sapphire Empath documentation</a>
 
@@ -103,9 +94,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 ## Galaxy
 
-Galaxy is a stereo reverb filter, and is a clone of the
-[Airwindows](https://library.vcvrack.com/Airwin2Rack/Airwin2Rack) Galactic algorithm
-by [Chris Johnson](https://github.com/airwindows/airwindows).
+Galaxy is a stereo reverb filter, and is a clone of the [Airwindows](https://library.vcvrack.com/Airwin2Rack/Airwin2Rack) Galactic algorithm by [Chris Johnson](https://github.com/airwindows/airwindows).
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Galaxy#manual">Sapphire Galaxy documentation</a>
 
@@ -125,8 +114,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 ## Gravy
 
-A stereo filter with CV-controllable frequency, resonance, mix, and gain.
-Operates in lowpass, bandpass, or highpass mode.
+A stereo filter with CV-controllable frequency, resonance, mix, and gain. Operates in lowpass, bandpass, or highpass mode.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual">Sapphire Gravy documentation</a>
 
@@ -156,8 +144,7 @@ A [chaotic oscillator](https://library.vcvrack.com/CosineKitty-Sapphire/Sapphire
 
 ## Moots
 
-Simulates plugging/unplugging cables,
-which is sometimes different from setting their voltages to 0.
+Simulates plugging/unplugging cables, which is sometimes different from setting their voltages to 0.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Moots#manual">Sapphire Moots documentation</a>
 
@@ -167,8 +154,7 @@ which is sometimes different from setting their voltages to 0.
 
 ## Nucleus
 
-A simulation of five particles obeying alternative laws of physics.
-The output can be used for control voltages or audio signals.
+A simulation of five particles obeying alternative laws of physics. The output can be used for control voltages or audio signals.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Nucleus#manual">Sapphire Nucleus documentation</a>
 
@@ -178,11 +164,7 @@ The output can be used for control voltages or audio signals.
 
 ## Pivot
 
-Twists an input 3D vector by a CV-adjustable angle.
-Pivot is useful in combination with the [chaos modules](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireChaosModules)
-[Frolic](https://library.vcvrack.com/CosineKitty-Sapphire/Frolic#manual), [Glee](https://library.vcvrack.com/CosineKitty-Sapphire/Glee#manual), [Lark](https://library.vcvrack.com/CosineKitty-Sapphire/Lark#manual), [Zoo](https://library.vcvrack.com/CosineKitty-Sapphire/Zoo#manual),
-and with [Rotini](https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual)
-to create novel chaotic control signals for modulating generative movement in your patches.
+Twists an input 3D vector by a CV-adjustable angle. Pivot is useful in combination with the [chaos modules](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireChaosModules) [Frolic](https://library.vcvrack.com/CosineKitty-Sapphire/Frolic#manual), [Glee](https://library.vcvrack.com/CosineKitty-Sapphire/Glee#manual), [Lark](https://library.vcvrack.com/CosineKitty-Sapphire/Lark#manual), [Zoo](https://library.vcvrack.com/CosineKitty-Sapphire/Zoo#manual), and with [Rotini](https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual) to create novel chaotic control signals for modulating generative movement in your patches.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pivot#manual">Sapphire Pivot documentation</a>
 
@@ -192,8 +174,7 @@ to create novel chaotic control signals for modulating generative movement in yo
 
 ## Polynucleus
 
-Just like Nucleus, only with a single polyphonic port
-for each particle instead of 3 monophonic ports.
+Just like Nucleus, only with a single polyphonic port for each particle instead of 3 monophonic ports.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Polynucleus#manual">Sapphire Polynucleus documentation</a>
 
@@ -203,9 +184,7 @@ for each particle instead of 3 monophonic ports.
 
 ## Pop
 
-A polyphonic trigger generator that can simulate the statistical
-behavior of radioactive decay, generate completely regular pulses,
-or anywhere in between.
+A polyphonic trigger generator that can simulate the statistical behavior of radioactive decay, generate completely regular pulses, or anywhere in between.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Pop#manual">Sapphire Pop documentation</a>
 
@@ -215,9 +194,7 @@ or anywhere in between.
 
 ## Rotini
 
-A utility module for combining the outputs of [chaos modules](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireChaosModules)
-like Frolic, Glee, Lark, and Zoo into more complex chaotic 3D vector signals.
-Calculates the cross product of two input vectors.
+A utility module for combining the outputs of [chaos modules](https://library.vcvrack.com/CosineKitty-Sapphire/SapphireChaosModules) like Frolic, Glee, Lark, and Zoo into more complex chaotic 3D vector signals. Calculates the cross product of two input vectors.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Rotini#manual">Sapphire Rotini documentation</a>
 
@@ -227,9 +204,7 @@ Calculates the cross product of two input vectors.
 
 ## Sauce
 
-A polyphonic filter with CV-controllable frequency, resonance, mix, and gain.
-Provides simultaneous lowpass, bandpass, highpass, and notch outputs.
-This is the polyphonic version of the [Gravy](https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual) stereo filter.
+A polyphonic filter with CV-controllable frequency, resonance, mix, and gain. Provides simultaneous lowpass, bandpass, highpass, and notch outputs. This is the polyphonic version of the [Gravy](https://library.vcvrack.com/CosineKitty-Sapphire/Gravy#manual) stereo filter.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/Sauce#manual">Sapphire Sauce documentation</a>
 
@@ -239,9 +214,7 @@ This is the polyphonic version of the [Gravy](https://library.vcvrack.com/Cosine
 
 ## Split/Add/Merge
 
-Splits, adds, and/or merges a stereo or 3D polyphonic signal with 2 or 3 monophonic signals.
-This is like VCV Merge and VCV Split combined, but only for a maximum of 3 channels.
-SplitAddMerge saves patch screen space because it is only 2 HP wide.
+Splits, adds, and/or merges a stereo or 3D polyphonic signal with 2 or 3 monophonic signals. This is like VCV Merge and VCV Split combined, but only for a maximum of 3 channels. SplitAddMerge saves patch screen space because it is only 2 HP wide.
 
 <a href="https://library.vcvrack.com/CosineKitty-Sapphire/SplitAddMerge#manual">Split/Add/Merge documentation</a>
 

@@ -1,7 +1,6 @@
 # Sapphire expander buttons
 
-To make adding expanders simpler, many Sapphire modules now include buttons on their panels.
-Look for these buttons and hover your mouse over them to find out what they do.
+To make adding expanders simpler, many Sapphire modules now include buttons on their panels. Look for these buttons and hover your mouse over them to find out what they do.
 
 For example, start with Glee in a patch. Then click on the "Insert Chaops" button in the lower left.
 
@@ -34,9 +33,7 @@ These modules have buttons for adding Chaops, Tricorder, Tin, or Tout:
 
 You can also add expanders from a module's right-click menu:
 
-* **Insert Tricorder on right**: in every module that can send vectors to [Tricorder](Tricorder.md).
-  This includes [Elastika](Elastika.md), [Nucleus](Nucleus.md), and [Polynucleus](Polynucleus.md),
-  which don't have a button for it.
+* **Insert Tricorder on right**: in every module that can send vectors to [Tricorder](Tricorder.md). This includes [Elastika](Elastika.md), [Nucleus](Nucleus.md), and [Polynucleus](Polynucleus.md), which don't have a button for it.
 * **Insert Chaops on left**: in the [chaos modules](SapphireChaosModules.md) Frolic, Glee, Lark, and Zoo.
 
 Each option is hidden when that expander is already there.

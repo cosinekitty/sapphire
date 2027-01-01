@@ -24,15 +24,9 @@ If you are comfortable with algebra and vectors, you can enter in your own chaot
 
 ## Automatic reset
 
-Custom formulas in [Zoo](Zoo.md) can make the output run away toward infinity.
-Frolic, Glee, and Lark have the same safety feature, but their attractors are stable,
-so you should never see it happen there.
+Custom formulas in [Zoo](Zoo.md) can make the output run away toward infinity. Frolic, Glee, and Lark have the same safety feature, but their attractors are stable, so you should never see it happen there.
 
-If the output vector (X, Y, Z) ever gets farther than 100&nbsp;V from the origin,
-the module restarts its attractor from its starting point and briefly flashes its panel red,
-so you know it happened.
-If you don't want the flash, uncheck **Flash panel when overflow reset occurs**
-in the module's right-click menu.
+If the output vector (X, Y, Z) ever gets farther than 100&nbsp;V from the origin, the module restarts its attractor from its starting point and briefly flashes its panel red, so you know it happened. If you don't want the flash, uncheck **Flash panel when overflow reset occurs** in the module's right-click menu.
 
 ## Expanders
 

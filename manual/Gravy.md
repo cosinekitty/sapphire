@@ -2,8 +2,7 @@ Gravy is a stereophonic state-variable filter as described in the following pape
 
 > [https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf](https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf)
 
-For a more general polyphonic module based on the same state variable filter algorithm,
-see [Sauce](Sauce.md).
+For a more general polyphonic module based on the same state variable filter algorithm, see [Sauce](Sauce.md).
 
 ### Controls
 
@@ -32,10 +31,7 @@ See [neon borders](NeonBorders.md).
 
 ### Toggle sensitivity on all attenuverters
 
-Gravy supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
-This option toggles the sensitivity mode on all the attenuverter knobs.
-To change just one knob, right-click it. That menu also has the option
-[Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
+Gravy supports [low-sensitivity attenuverters](SapphireAttenuverters.md). This option toggles the sensitivity mode on all the attenuverter knobs. To change just one knob, right-click it. That menu also has the option [Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
 
 ### Inputs and outputs
 
@@ -43,52 +39,33 @@ Gravy has two audio input ports at the top of the panel, L and R.
 
 Likewise, there are two audio output ports at the bottom also labeled L and R.
 
-You can provide mono (1 mono cable), stereo (2 mono cables),
-or 1 polyphonic [stereo splitter cable](#Stereo-splitter-option) as input.
+You can provide mono (1 mono cable), stereo (2 mono cables), or 1 polyphonic [stereo splitter cable](#Stereo-splitter-option) as input.
 
-To provide mono input, connect your audio cable to the left input L **or** the right input R.
-When only one of the inputs is connected to a cable, Gravy will send half the voltage
-on that cable to both the left and right filter inputs. The voltage is divided by 2
-to preserve the same general volume level as mono input would if fed to a single channel.
+To provide mono input, connect your audio cable to the left input L **or** the right input R. When only one of the inputs is connected to a cable, Gravy will send half the voltage on that cable to both the left and right filter inputs. The voltage is divided by 2 to preserve the same general volume level as mono input would if fed to a single channel.
 
 To provide stereo input, connect one cable to L and one cable to R.
 
-Polyphonic input cables are summed across channels to provide
-a monophonic input signal for the port they are plugged into.
-This is true for the two audio input ports and all 5 CV input ports.
+Polyphonic input cables are summed across channels to provide a monophonic input signal for the port they are plugged into. This is true for the two audio input ports and all 5 CV input ports.
 
-By default, Gravy's left and right audio output ports are each monophonic.
-To send stereo through a single cable instead, see
-[Send polyphonic stereo to L output](#Send-polyphonic-stereo-to-L-output).
+By default, Gravy's left and right audio output ports are each monophonic. To send stereo through a single cable instead, see [Send polyphonic stereo to L output](#Send-polyphonic-stereo-to-L-output).
 
 ### Stereo splitter option
 
-The context menu option [Enable input stereo splitter](#Context-menu) overrides the audio input behavior
-described above, but only when a polyphonic cable is connected to either
-L or R. For the stereo splitter to work, the opposite port must remain unconnected.
+The context menu option [Enable input stereo splitter](#Context-menu) overrides the audio input behavior described above, but only when a polyphonic cable is connected to either L or R. For the stereo splitter to work, the opposite port must remain unconnected.
 
-If the single audio input cable has 2 or more channels, and the stereo splitter
-option is enabled, the cable's first channel is sent to the left input and its second
-channel is sent to the right input. Any remaining channels are ignored.
+If the single audio input cable has 2 or more channels, and the stereo splitter option is enabled, the cable's first channel is sent to the left input and its second channel is sent to the right input. Any remaining channels are ignored.
 
-To confirm that the stereo splitter is actually operational, the "L" and "R"
-input port labels are replaced by a single "2" label on whichever input
-port is connected to the polyphonic input cable.
+To confirm that the stereo splitter is actually operational, the "L" and "R" input port labels are replaced by a single "2" label on whichever input port is connected to the polyphonic input cable.
 
-The purpose of this option is to support a stereo input provided by a single
-cable, which can eliminate the need for a dedicated splitter module between
-the signal and Gravy.
+The purpose of this option is to support a stereo input provided by a single cable, which can eliminate the need for a dedicated splitter module between the signal and Gravy.
 
 You can also turn this option on or off by clicking the small green button between the L and R input ports.
 
 ### Send polyphonic stereo to L output
 
-When checked, this option causes stereo output to go to the L output only.
-The output is polyphonic with 2 channels, with channel 0 as the left
-output and channel 1 as the right output.
+When checked, this option causes stereo output to go to the L output only. The output is polyphonic with 2 channels, with channel 0 as the left output and channel 1 as the right output.
 
-Enabling polyphonic stereo output causes the output port labels to change from "L" and "R"
-to a "2" displayed on the left output port only.
+Enabling polyphonic stereo output causes the output port labels to change from "L" and "R" to a "2" displayed on the left output port only.
 
 You can also turn this option on or off by clicking the small yellow button between the L and R output ports.
 
@@ -100,22 +77,10 @@ High resonance settings can sometimes make the filter's output grow out of contr
 
 ### Output limiter
 
-Sometimes the output voltage from Gravy can be excessively large, especially
-if you use high resonance settings. It can be helpful to keep the output under
-control. To meet this need, Gravy includes a built-in output limiter option.
+Sometimes the output voltage from Gravy can be excessively large, especially if you use high resonance settings. It can be helpful to keep the output under control. To meet this need, Gravy includes a built-in output limiter option.
 
-In the context menu, the output limiter appears as a horizontal slider.
-You can find it by right-clicking either the panel or the GAIN knob.
-By default, the limiter is turned OFF. If you start to pull this horizontal
-slider to the left using your mouse, the limiter turns on. You can adjust the
-output limiter to any value from 5&nbsp;V to 50&nbsp;V. You can turn the limiter
-back off by sliding the level all the way to the right.
+In the context menu, the output limiter appears as a horizontal slider. You can find it by right-clicking either the panel or the GAIN knob. By default, the limiter is turned OFF. If you start to pull this horizontal slider to the left using your mouse, the limiter turns on. You can adjust the output limiter to any value from 5&nbsp;V to 50&nbsp;V. You can turn the limiter back off by sliding the level all the way to the right.
 
-When the output limiter is enabled, and the output goes beyond the limit,
-the limiter causes the GAIN knob to glow red as an indicator that the output
-level is being attenuated.
+When the output limiter is enabled, and the output goes beyond the limit, the limiter causes the GAIN knob to glow red as an indicator that the output level is being attenuated.
 
-Also in the context menu is the toggle option "Limiter warning light".
-By default, the warning light is enabled, causing the GAIN knob to glow red
-when the limiter is actively reducing the output level. You can uncheck this
-option to turn the red glow off.
+Also in the context menu is the toggle option "Limiter warning light". By default, the warning light is enabled, causing the GAIN knob to glow red when the limiter is actively reducing the output level. You can uncheck this option to turn the red glow off.

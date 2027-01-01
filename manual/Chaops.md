@@ -52,10 +52,8 @@ Note that the FREEZE control does not hinder the MORPH control. Changes to the m
 
 ### Attenuverter options
 
-Right-click any of Chaops's small attenuverter knobs for [options](SapphireAttenuverters.md)
-such as low sensitivity and unipolar mode.
+Right-click any of Chaops's small attenuverter knobs for [options](SapphireAttenuverters.md) such as low sensitivity and unipolar mode.
 
 ### Toggle neon borders
 
-Right-click on Chaops to find options that make its panel border glow.
-See [neon borders](NeonBorders.md).
+Right-click on Chaops to find options that make its panel border glow. See [neon borders](NeonBorders.md).

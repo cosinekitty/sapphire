@@ -30,24 +30,21 @@ To switch modes, click the letter **S** (Serial) or **P** (Parallel) near the to
 The Echo module already comes with one built-in tap and includes global controls that affect the entire delay setup.
 
 #### FDBK (Feedback)
-This control adjusts how much signal is sent back into the delay chain.
-In Serial mode, it controls the amount of audio fed from the last tap back into the first.
+This control adjusts how much signal is sent back into the delay chain. In Serial mode, it controls the amount of audio fed from the last tap back into the first.
 
 In Parallel mode, it influences the feedback level for each tap individually.
 
 There’s a dedicated CV input and attenuverter (±5V) for modulating feedback, so you can animate or shape the feedback dynamically.
 
 #### FRZ (Freeze)
-This button freezes the buffer across all taps, preventing new audio from being recorded while preserving the contents of the delay buffers.
-The freeze length depends on the delay time set on each tap.
+This button freezes the buffer across all taps, preventing new audio from being recorded while preserving the contents of the delay buffers. The freeze length depends on the delay time set on each tap.
 
 FRZ has a **gate input**: when the gate is high, the buffers remain frozen. However, you can press the FRZ button to toggle behavior. See [exclusive-OR logic on toggle buttons](#Exclusive-OR-XOR-logic-on-toggle-buttons) for more details.
 
 You can switch the input to trigger mode (via right-click on the input or the module) to toggle the freeze on and off with a single pulse—one trigger turns it on, the next turns it off.
 
 #### CLR (Clear)
-This button clears the buffers of all taps, instantly erasing the stored audio.
-Useful for starting fresh or creatively replacing what’s currently in the delay loop.
+This button clears the buffers of all taps, instantly erasing the stored audio. Useful for starting fresh or creatively replacing what’s currently in the delay loop.
 
 CLR has a dedicated trigger input, allowing you to clear buffers rhythmically or based on another event in your patch.
 
@@ -87,15 +84,13 @@ This button resets all settings on Echo, Echo Tap, and Echo Out, returning the w
 ---
 
 ### Echo Tap (Expander Module)
-Echo Tap is where you add and control individual delay taps. Each tap is identical in terms of features, and you can add as many as you want by clicking the small arrow in the upper right corner of the module.
-New taps are cloned from the one you used to add them, copying its settings for consistency. When you add a tap, any modules to the right (including Echo Out) will automatically shift over to make space.
+Echo Tap is where you add and control individual delay taps. Each tap is identical in terms of features, and you can add as many as you want by clicking the small arrow in the upper right corner of the module. New taps are cloned from the one you used to add them, copying its settings for consistency. When you add a tap, any modules to the right (including Echo Out) will automatically shift over to make space.
 
 Hold **Shift** while clicking the arrow to give the new tap default settings instead of copying them. Hold **Ctrl** (Cmd on Mac) while clicking to add the new tap with its LEVEL all the way down, so it stays silent until you turn it up. You can hold both keys together to get default settings with the LEVEL all the way down.
 
 
 #### REV / FLP (Reverse and Flip)
-Each tap has a REV button to reverse the playback direction for that specific tap.
-By default, REV does not enter the feedback path—it only affects playback from that tap.
+Each tap has a REV button to reverse the playback direction for that specific tap. By default, REV does not enter the feedback path—it only affects playback from that tap.
 
 REV has an input port that can be placed in either gate mode (high = reversed) or trigger mode (each trigger toggles). The mode is indicated by a symbol above the REV label. When in gate mode, the port looks like this:
 
@@ -107,8 +102,7 @@ Click on the symbol itself to toggle to trigger mode:
 
 If you click the REV button, the gate input must be low for the tap's audio output to be reversed. See [Exclusive-OR logic on toggle buttons](#Exclusive-OR-XOR-logic-on-toggle-buttons) for more details.
 
-You can click the REV label to switch to FLP mode (Flip).
-Flip behaves differently—it reverses the signal within the feedback loop, not just on playback.
+You can click the REV label to switch to FLP mode (Flip). Flip behaves differently—it reverses the signal within the feedback loop, not just on playback.
 
 In **Serial mode**, that reversed signal continues through the rest of the taps.
 
@@ -116,8 +110,7 @@ In **Parallel mode**, it creates a kind of ping-pong effect where the tap plays 
 
 #### TIME
 
-This sets the delay time for the tap, from 0.1 seconds up to 10 seconds.
-You can choose whether each tap is free-running or clock-synced by right-clicking the TIME knob.
+This sets the delay time for the tap, from 0.1 seconds up to 10 seconds. You can choose whether each tap is free-running or clock-synced by right-clicking the TIME knob.
 
 Having a mix of synced and unsynced taps can create very organic, interesting textures.
 
@@ -127,22 +120,19 @@ TIME has a 1V/Oct CV input with an attenuverter, allowing for expressive modulat
 
 #### PAN
 
-This controls the stereo placement of the tap’s output.
-Panning happens after the feedback loop, so it doesn’t affect how audio flows through the taps—just where each one lands in the stereo field.
+This controls the stereo placement of the tap’s output. Panning happens after the feedback loop, so it doesn’t affect how audio flows through the taps—just where each one lands in the stereo field.
 
 PAN has its own CV input and attenuverter (±5V), great for spatial modulation.
 
 #### LEVEL
 
-Sets the volume of the individual tap.
-Like panning, level changes happen outside the feedback loop, so they won’t alter the internal audio chain.
+Sets the volume of the individual tap. Like panning, level changes happen outside the feedback loop, so they won’t alter the internal audio chain.
 
 Level also has a CV input and attenuverter (±5V), making it easy to animate dynamically.
 
 #### MUTE and SOLO
 
-These buttons are especially helpful when dialing in or tweaking a specific tap.
-MUTE silences that tap.
+These buttons are especially helpful when dialing in or tweaking a specific tap. MUTE silences that tap.
 
 SOLO mutes all others so you can focus on one tap’s behavior or processing.
 
@@ -164,8 +154,7 @@ Each tap has an **envelope follower output** that tracks the signal's amplitude.
 * You can adjust the envelope level using the **gain knob** next to the output jack.
 * By default, this output is **monophonic**, but you can switch to **polyphonic envelope** output in the context menu.
 
-Clicking the **ENV** label toggles it to **DCK (Ducking)** mode.
-In this mode, the envelope is inverted: loud audio produces a lower voltage.
+Clicking the **ENV** label toggles it to **DCK (Ducking)** mode. In this mode, the envelope is inverted: loud audio produces a lower voltage.
 
 This is useful for classic ducking effects—automatically lowering the volume of another signal when this tap plays, for instance, using a VCA.
 
@@ -190,16 +179,14 @@ Once you have more than one tap, an arrow will appear in the lower-left corner o
 If you accidentally delete the Echo Out module in your chain, you can fix it in one of two ways: (1) use undo (Ctrl+Z) if you notice immediately, or (2) press the "Add Tap" button on the final tap module. As a special case, when you press the Add Tap button on the final tap in the chain, and there is no Echo Out immediately to the right of that last tap, it will insert an Echo Out module instead of an Echo Tap.
 
 #### Mix
-Sets the overall wet/dry balance.
-All the way left = dry signal only.
+Sets the overall wet/dry balance. All the way left = dry signal only.
 
 All the way right = fully processed signal only.
 
 Mix has its own **CV input** and **attenuverter** (±5V), so you can automate the wet/dry blend, create dynamic swells, or modulate it based on performance gestures.
 
 #### Level
-Controls the overall output volume of Echo—both dry and wet combined.
-This helps you dial in the right gain staging, and can also act as a global VCA.
+Controls the overall output volume of Echo—both dry and wet combined. This helps you dial in the right gain staging, and can also act as a global VCA.
 
 
 Great for fading in/out the entire effect.
@@ -209,8 +196,7 @@ Level has a **CV input** and **attenuverter** (±5V).
 
 
 #### Out
-Stereo output of the entire Echo chain.
-In **Polyphonic mode**, only the **left output** will carry the polyphonic signal.
+Stereo output of the entire Echo chain. In **Polyphonic mode**, only the **left output** will carry the polyphonic signal.
 
 
 

@@ -1,7 +1,6 @@
 ## Example videos using Sapphire modules for VCV Rack
 
-Here are some videos of patches that include [Sapphire](plugin.md) modules,
-by [myself](https://github.com/cosinekitty) and others. In these videos there is no talking, just patches playing.
+Here are some videos of patches that include [Sapphire](plugin.md) modules, by [myself](https://github.com/cosinekitty) and others. In these videos there is no talking, just patches playing.
 
 ---
 
@@ -36,8 +35,7 @@ https://www.youtube.com/watch?v=GXMeslgRw_w
 
 ## More Sapphire videos
 
-If you liked these videos, there are some more that focus on specific Sapphire modules
-in each of the following documentation pages:
+If you liked these videos, there are some more that focus on specific Sapphire modules in each of the following documentation pages:
 
 * [Elastika](Elastika.md)
 * [Nucleus](Nucleus.md)

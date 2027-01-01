@@ -1,11 +1,8 @@
-Zoo is a wide frequency band chaotic oscillator
-that is programmable by the user with 3 configurable math formulas.
+Zoo is a wide frequency band chaotic oscillator that is programmable by the user with 3 configurable math formulas.
 
 It belongs to the family of [Sapphire chaos modules](SapphireChaosModules.md).
 
-If you don't like algebra, Zoo also comes with plenty of example factory presets,
-each of which generates a distinctive chaotic output. **Right-click on the CHAOS knob** to see
-a list of example attractors you can load and use:
+If you don't like algebra, Zoo also comes with plenty of example factory presets, each of which generates a distinctive chaotic output. **Right-click on the CHAOS knob** to see a list of example attractors you can load and use:
 
 ![Zoo factory presets](images/zoo_factory_presets.png)
 
@@ -24,26 +21,15 @@ https://www.youtube.com/watch?v=5ZTE6D78Qsw
 
 ### Mathematical basis
 
-I created [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md) before Zoo.
-They are all chaotic oscillators, each using a different attractor formula.
-See the documentation links for the exact formulas used in each case.
+I created [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md) before Zoo. They are all chaotic oscillators, each using a different attractor formula. See the documentation links for the exact formulas used in each case.
 
-All three attractor formulas follow the same pattern. In every case,
-you model a particle in 3D space whose position vector is $(x, y, z)$
-and whose velocity vector is $(\dot{x}, \dot{y}, \dot{z})$.
-In every time step,
+All three attractor formulas follow the same pattern. In every case, you model a particle in 3D space whose position vector is $(x, y, z)$ and whose velocity vector is $(\dot{x}, \dot{y}, \dot{z})$. In every time step,
 
-$$
-\dot{x} = v_x(x,y,z)
-$$
+$$ \dot{x} = v_x(x,y,z) $$
 
-$$
-\dot{y} = v_y(x,y,z)
-$$
+$$ \dot{y} = v_y(x,y,z) $$
 
-$$
-\dot{z} = v_z(x,y,z)
-$$
+$$ \dot{z} = v_z(x,y,z) $$
 
 The functions $v_x$, $v_y$, and $v_z$ are particular to each kind of chaotic oscillator.
 
@@ -103,22 +89,15 @@ To fix this, there are 4 helpful sliders in the context menu that you can adjust
 
 ### SPEED knob and Turbo mode
 
-The SPEED knob makes the particle move faster or slower. It ranges from &minus;7 to +7,
-and each unit is a factor of 2.
-To go even faster, right-click the SPEED knob or the panel and enable *Turbo mode*, which adds 5 to the SPEED value.
-That makes Zoo run 32 times faster. The letter T appears on the SPEED knob while Turbo mode is on.
+The SPEED knob makes the particle move faster or slower. It ranges from &minus;7 to +7, and each unit is a factor of 2. To go even faster, right-click the SPEED knob or the panel and enable *Turbo mode*, which adds 5 to the SPEED value. That makes Zoo run 32 times faster. The letter T appears on the SPEED knob while Turbo mode is on.
 
 ### Flipping output voltages
 
-The X, Y, and Z output ports support [voltage flipping](VoltageFlipping.md):
-right-click a port to reverse the polarity of its voltage.
+The X, Y, and Z output ports support [voltage flipping](VoltageFlipping.md): right-click a port to reverse the polarity of its voltage.
 
 ### Automatic reset
 
-Some formulas and settings make the particle fly off toward infinity.
-When that happens, Zoo restarts by itself and flashes its panel red.
-If the panel keeps flashing, try adjusting your formulas or their center and spread values.
-See [Automatic reset](SapphireChaosModules.md#Automatic-reset) for details, including how to turn off the flash.
+Some formulas and settings make the particle fly off toward infinity. When that happens, Zoo restarts by itself and flashes its panel red. If the panel keeps flashing, try adjusting your formulas or their center and spread values. See [Automatic reset](SapphireChaosModules.md#Automatic-reset) for details, including how to turn off the flash.
 
 ### Programming tips
 
@@ -133,8 +112,7 @@ Chaops provides the following helpful functions for developing new Zoo presets:
 
 And of course, Tricorder lets you see the behavior of your custom chaotic attractor in real time.
 
-To add either one quickly, click the [small arrow buttons](SapphireExpanderButtons.md) in the lower corners of Zoo's panel,
-or right-click the panel and choose **Insert Chaops on left** or **Insert Tricorder on right**.
+To add either one quickly, click the [small arrow buttons](SapphireExpanderButtons.md) in the lower corners of Zoo's panel, or right-click the panel and choose **Insert Chaops on left** or **Insert Tricorder on right**.
 
 ### Save your attractor as a preset
 
@@ -146,12 +124,8 @@ Your collection of presets will appear in the "User presets" section of the Pres
 
 ### Attenuverter options
 
-Right-click any of Zoo's small attenuverter knobs for [options](SapphireAttenuverters.md)
-such as low sensitivity and unipolar mode.
-The SPEED attenuverter also has the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT),
-so that each volt of CV changes the speed by exactly one octave.
+Right-click any of Zoo's small attenuverter knobs for [options](SapphireAttenuverters.md) such as low sensitivity and unipolar mode. The SPEED attenuverter also has the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT), so that each volt of CV changes the speed by exactly one octave.
 
 ### Toggle neon borders
 
-Right-click on Zoo to find options that make its panel border glow.
-See [neon borders](NeonBorders.md).
+Right-click on Zoo to find options that make its panel border glow. See [neon borders](NeonBorders.md).

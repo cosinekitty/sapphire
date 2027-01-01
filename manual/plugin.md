@@ -2,15 +2,12 @@ Sapphire is a collection of modules for VCV Rack 2 by Don Cross.
 
 ## Video gallery
 
-Videos of [VCV Rack patches using Sapphire modules](VideoGallery.md) by myself and others.
-No talking, just patching and listening.
+Videos of [VCV Rack patches using Sapphire modules](VideoGallery.md) by myself and others. No talking, just patching and listening.
 
 ## Features shared by Sapphire modules
 
-* **[Neon borders](NeonBorders.md)**: Make any Sapphire module's border glow, so it stands out
-  when you turn down the room brightness.
-* **[Attenuverter options](SapphireAttenuverters.md)**: Right-click a small attenuverter knob for
-  low sensitivity, unipolar mode, and V/OCT configuration.
+* **[Neon borders](NeonBorders.md)**: Make any Sapphire module's border glow, so it stands out when you turn down the room brightness.
+* **[Attenuverter options](SapphireAttenuverters.md)**: Right-click a small attenuverter knob for low sensitivity, unipolar mode, and V/OCT configuration.
 * **Expander buttons**: Many modules have [buttons for adding expanders](SapphireExpanderButtons.md).
 * **[Chaos modules](SapphireChaosModules.md)**: An overview of the chaotic oscillators Frolic, Glee, Lark, and Zoo.
 * **[Voltage flipping](VoltageFlipping.md)**: Toggle the polarity of the X, Y, and Z outputs of the chaos modules, Pivot, and Rotini.

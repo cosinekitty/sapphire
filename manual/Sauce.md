@@ -2,8 +2,7 @@ Sauce is a polyphonic state-variable filter as described in the following paper 
 
 > [https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf](https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf)
 
-Sauce is very similar to the stereo filter [Gravy](Gravy.md), but is optimized for general polyphonic use.
-Sauce also includes a notch filter, which Gravy lacks.
+Sauce is very similar to the stereo filter [Gravy](Gravy.md), but is optimized for general polyphonic use. Sauce also includes a notch filter, which Gravy lacks.
 
 ### Input
 
@@ -48,35 +47,18 @@ See [neon borders](NeonBorders.md).
 
 ### Toggle sensitivity on all attenuverters
 
-Sauce supports [low-sensitivity attenuverters](SapphireAttenuverters.md).
-This option toggles the sensitivity mode on all the attenuverter knobs.
-To change just one knob, right-click it. That menu also has the option
-[Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
+Sauce supports [low-sensitivity attenuverters](SapphireAttenuverters.md). This option toggles the sensitivity mode on all the attenuverter knobs. To change just one knob, right-click it. That menu also has the option [Unipolar mode](SapphireAttenuverters.md#Unipolar-mode).
 
 ### Automatic reset
 
-High resonance settings can sometimes make the filter's output grow out of control.
-If any output ever goes beyond &plusmn;100&nbsp;V, Sauce resets its filters on all channels,
-silences its outputs for half a second, and flashes its panel red. Then it resumes filtering normally.
+High resonance settings can sometimes make the filter's output grow out of control. If any output ever goes beyond &plusmn;100&nbsp;V, Sauce resets its filters on all channels, silences its outputs for half a second, and flashes its panel red. Then it resumes filtering normally.
 
 ### Output limiter
 
-Sometimes an output voltage from Sauce can be excessively large, especially
-if you use high resonance settings. It can be helpful to keep the output under
-control. To meet this need, Sauce includes a built-in output limiter option.
+Sometimes an output voltage from Sauce can be excessively large, especially if you use high resonance settings. It can be helpful to keep the output under control. To meet this need, Sauce includes a built-in output limiter option.
 
-In the context menu, the output limiter appears as a horizontal slider.
-You can find it by right-clicking either the panel or the GAIN knob.
-By default, the limiter is turned OFF. If you start to pull this horizontal
-slider to the left using your mouse, the limiter turns on. You can adjust the
-output limiter to any value from 5&nbsp;V to 50&nbsp;V. You can turn the limiter
-back off by sliding the level all the way to the right.
+In the context menu, the output limiter appears as a horizontal slider. You can find it by right-clicking either the panel or the GAIN knob. By default, the limiter is turned OFF. If you start to pull this horizontal slider to the left using your mouse, the limiter turns on. You can adjust the output limiter to any value from 5&nbsp;V to 50&nbsp;V. You can turn the limiter back off by sliding the level all the way to the right.
 
-When the output limiter is enabled, and the output goes beyond the limit,
-the limiter causes the GAIN knob to glow red as an indicator that the output
-level is being attenuated.
+When the output limiter is enabled, and the output goes beyond the limit, the limiter causes the GAIN knob to glow red as an indicator that the output level is being attenuated.
 
-Also in the context menu is the toggle option "Limiter warning light".
-By default, the warning light is enabled, causing the GAIN knob to glow red
-when the limiter is actively reducing the output level. You can uncheck this
-option to turn the red glow off.
+Also in the context menu is the toggle option "Limiter warning light". By default, the warning light is enabled, causing the GAIN knob to glow red when the limiter is actively reducing the output level. You can uncheck this option to turn the red glow off.

@@ -1,5 +1,4 @@
-Empath is a customizable bandpass/notch/comb filter module that lets you build your own unique filter chain. It’s made up of three modules: the main Empath module, the Empath Filter expander, and the Empath Out expander. While the filter and output modules are technically expanders, they connect seamlessly—just place them to the right of the main module, and they’ll automatically integrate into the system.
-When you first add the Empath module from the module browser, a filter and output modules are added automatically, so you’re ready to start using the chain right away without having to manually build it.
+Empath is a customizable bandpass/notch/comb filter module that lets you build your own unique filter chain. It’s made up of three modules: the main Empath module, the Empath Filter expander, and the Empath Out expander. While the filter and output modules are technically expanders, they connect seamlessly—just place them to the right of the main module, and they’ll automatically integrate into the system. When you first add the Empath module from the module browser, a filter and output modules are added automatically, so you’re ready to start using the chain right away without having to manually build it.
 
 ![Empath](images/empath.png)
 
@@ -19,8 +18,7 @@ The input module is on the left side of the Empath expander chain. It contains s
 
 **IN (Input)**: These are input ports where you connect your input audio. Empath is optimized for stereo, with the left input normalled to the right if you're using only one cable. Empath also supports polyphonic signals of 2..16 channels on the left input port.
 
-**CASCADE:**  This control lets you "add" filters in series, for every filter expander, which will accentuate the cutoff slope. The higher the cascade, the narrower the slope.
-There’s a dedicated CV input and attenuverter (±5V) for modulating cascade, so you can animate or shape it dynamically.
+**CASCADE:**  This control lets you "add" filters in series, for every filter expander, which will accentuate the cutoff slope. The higher the cascade, the narrower the slope. There’s a dedicated CV input and attenuverter (±5V) for modulating cascade, so you can animate or shape it dynamically.
 
 **GAIN**: This control allows you to increase or decrease the input audio amplitude as it flows into Empath. It has a dedicated CV input and attenuverter (±5V).
 
@@ -65,47 +63,29 @@ With the spectrum graph, you can visually see the effect of the filter you’re 
 
 **Vertical scale knob**: The small knob to the right of the spectrum graph changes the vertical scale of every graph in the chain.
 
-**FREQ**:
-This control sets the center frequency of the filter. It has a dedicated CV input and attenuverter (±5V).
+**FREQ**: This control sets the center frequency of the filter. It has a dedicated CV input and attenuverter (±5V).
 
 **Filter mode button**: With this button, you can change the filter between a band-pass and a notch/comb.
 
-**RESONANCE / MORPH**:
-By default, this sets the resonance of the filter. When set to notch/comb, the Resonance control turns into a Morph control that allows you to morph between a notch filter and a comb filter. All the way left, it’s a notch, and all the way right, it’s a comb filter. This control has a dedicated CV input and attenuverter (±5V).
+**RESONANCE / MORPH**: By default, this sets the resonance of the filter. When set to notch/comb, the Resonance control turns into a Morph control that allows you to morph between a notch filter and a comb filter. All the way left, it’s a notch, and all the way right, it’s a comb filter. This control has a dedicated CV input and attenuverter (±5V).
 
-**PAN**:
-This controls the stereo placement of the filter’s output. PAN has its own CV input and attenuverter (±5V), great for spatial modulation.
+**PAN**: This controls the stereo placement of the filter’s output. PAN has its own CV input and attenuverter (±5V), great for spatial modulation.
 
-**LEVEL**:
-Sets the volume of the individual filter. Level also has a CV input and attenuverter (±5V), making it easy to animate dynamically.
-Each filter's LEVEL knob has its own output limiter, which works like the one on the final LEVEL knob described below. It defaults to 6V. Right-click a filter's LEVEL knob to adjust its limiter anywhere from 1V to 10V, turn it off, or turn off its red warning light.
+**LEVEL**: Sets the volume of the individual filter. Level also has a CV input and attenuverter (±5V), making it easy to animate dynamically. Each filter's LEVEL knob has its own output limiter, which works like the one on the final LEVEL knob described below. It defaults to 6V. Right-click a filter's LEVEL knob to adjust its limiter anywhere from 1V to 10V, turn it off, or turn off its red warning light.
 
-**MUTE and SOLO**:
-These buttons are especially helpful when dialing in or tweaking a specific filter.
-MUTE silences that filter.
-SOLO mutes all other filters so you can focus on one filter’s behavior or processing.
+**MUTE and SOLO**: These buttons are especially helpful when dialing in or tweaking a specific filter. MUTE silences that filter. SOLO mutes all other filters so you can focus on one filter’s behavior or processing.
 
-**SEND / RTRN (Send and Return) ports**:
-Every filter has its own send and return ports, which open the door to powerful per-filter processing chains—reverb, filtering, distortion, whatever you want. You can even send filter into one another or into external FX chains.
-Want to process a filter externally without routing the result back into the filter setup? Just plug a dummy cable into the RTRN port to keep the signal from re-entering.
+**SEND / RTRN (Send and Return) ports**: Every filter has its own send and return ports, which open the door to powerful per-filter processing chains—reverb, filtering, distortion, whatever you want. You can even send filter into one another or into external FX chains. Want to process a filter externally without routing the result back into the filter setup? Just plug a dummy cable into the RTRN port to keep the signal from re-entering.
 
-**ENV / DCK (Envelope Follower and Ducking)**:
-Each filter has an envelope follower output that tracks the signal's amplitude. Use it to modulate VCAs, filters, or effects elsewhere in your patch.
-You can adjust the envelope level using the gain knob next to the output jack.
-By default, this output is monophonic, but you can switch to polyphonic envelope output in the context menu.
+**ENV / DCK (Envelope Follower and Ducking)**: Each filter has an envelope follower output that tracks the signal's amplitude. Use it to modulate VCAs, filters, or effects elsewhere in your patch. You can adjust the envelope level using the gain knob next to the output jack. By default, this output is monophonic, but you can switch to polyphonic envelope output in the context menu.
 
-Clicking the ENV label toggles it to DCK (Ducking) mode.
-In this mode, the envelope is inverted: loud audio produces a lower voltage.
-This is useful for classic ducking effects—automatically lowering the volume of another signal when this filter plays, for instance, using a VCA.
+Clicking the ENV label toggles it to DCK (Ducking) mode. In this mode, the envelope is inverted: loud audio produces a lower voltage. This is useful for classic ducking effects—automatically lowering the volume of another signal when this filter plays, for instance, using a VCA.
 
-**Initialize this filter only**:
-Clicking this button at the bottom of a filter resets just that filter to its default settings, leaving the others untouched.
+**Initialize this filter only**: Clicking this button at the bottom of a filter resets just that filter to its default settings, leaving the others untouched.
 
-**Automatic reset**:
-If something goes wrong and a filter's signal grows without limit (beyond 1,000,000&nbsp;V), that filter resets itself, goes silent for half a second, and flashes its panel red. Then it resumes filtering normally. Lower voltages that are still too loud are handled by the output limiters instead.
+**Automatic reset**: If something goes wrong and a filter's signal grows without limit (beyond 1,000,000&nbsp;V), that filter resets itself, goes silent for half a second, and flashes its panel red. Then it resumes filtering normally. Lower voltages that are still too loud are handled by the output limiters instead.
 
-**Remove filter**
-In the lower-left corner of each filter is a button with a red `<` symbol on it. Click this button to remove the filter. Empath modules to the right will shift left automatically to close the gap.
+**Remove filter** In the lower-left corner of each filter is a button with a red `<` symbol on it. Click this button to remove the filter. Empath modules to the right will shift left automatically to close the gap.
 
 ---
 
@@ -115,29 +95,20 @@ In the lower-left corner of each filter is a button with a red `<` symbol on it.
 
 Empath Out is always added automatically when you place the Empath module in your patch. Just make sure it stays to the right of the last Empath Filter module. If you add or remove filters, Empath Out will automatically shift to the correct position.
 
-**MIX**:
-Sets the overall wet/dry balance.
-All the way left = dry signal only.
-All the way right = fully processed signal only.
+**MIX**: Sets the overall wet/dry balance. All the way left = dry signal only. All the way right = fully processed signal only.
 
 Mix has its own CV input and attenuverter (±5V), so you can automate the wet/dry blend, create dynamic swells, or modulate it based on performance gestures.
 
-**LEVEL**:
-Controls the overall output volume of Empath, both dry and wet combined.
-This helps you dial in the right gain staging, and can also act as a global VCA.
-Great for fading in/out the entire effect.
+**LEVEL**: Controls the overall output volume of Empath, both dry and wet combined. This helps you dial in the right gain staging, and can also act as a global VCA. Great for fading in/out the entire effect.
 
-LEVEL has a CV input and attenuverter (±5V).
-There is a built-in compressor/limiter on the output level to prevent the signal to be too loud at the output. When it’s active, the LEVEL knob will turn red. By default, it’s set to 6V, but you can change this by right-clicking the LEVEL knob, and even turn it completely off. You can also just turn off the warning light.
+LEVEL has a CV input and attenuverter (±5V). There is a built-in compressor/limiter on the output level to prevent the signal to be too loud at the output. When it’s active, the LEVEL knob will turn red. By default, it’s set to 6V, but you can change this by right-clicking the LEVEL knob, and even turn it completely off. You can also just turn off the warning light.
 
-**OUT**:
-Stereo output of the entire Empath chain. In Polyphonic mode, only the left output will carry the polyphonic signal.
+**OUT**: Stereo output of the entire Empath chain. In Polyphonic mode, only the left output will carry the polyphonic signal.
 
 
 **Add another Empath chain in series**: The arrow button in the upper right corner at the right end of the Empath chain adds a second, separate Empath chain immediately to its right. Sapphire moves any cables from the first chain's outputs to the new chain's outputs, and connects the first chain's outputs to the new chain's inputs, so the audio flows through both chains one after the other. In polyphonic mode it uses one cable; otherwise it uses a stereo pair.
 
-**Context Menu Options**:
-Interpolator: Adjusts audio quality. Higher settings sound better but use more CPU.
+**Context Menu Options**: Interpolator: Adjusts audio quality. Higher settings sound better but use more CPU.
 
 Attenuverter options: Right-click any small attenuverter knob for [options](SapphireAttenuverters.md) such as low sensitivity and unipolar mode. The attenuverters for each filter's FREQ and for SPEED in the CHAOS box also have the option [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT), so that each volt of CV changes the frequency or speed by exactly one octave.
 

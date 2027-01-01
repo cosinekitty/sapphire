@@ -1,15 +1,12 @@
 Tin is the inverse of [Tout](Tout.md).
 
-The name Tin stands for "Tricorder INput". Tin is an auxiliary input module for [Tricorder](Tricorder.md).
-It allows you to feed any 3 voltages you want to be graphed in 3D space by Tricorder.
+The name Tin stands for "Tricorder INput". Tin is an auxiliary input module for [Tricorder](Tricorder.md). It allows you to feed any 3 voltages you want to be graphed in 3D space by Tricorder.
 
-All you have to do is place Tin to the immediate left of Tricorder and they will connect
-the signal path for you:
+All you have to do is place Tin to the immediate left of Tricorder and they will connect the signal path for you:
 
 ![Tin and Tricorder](images/tin_tricorder.png)
 
-To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner,
-or right-click the panel and choose **Insert Tricorder on right**.
+To add a Tricorder quickly, click the [small arrow button](SapphireExpanderButtons.md) in the lower right corner, or right-click the panel and choose **Insert Tricorder on right**.
 
 The X, Y, and Z ports convert sum signals on any polyphonic cables into a single voltage.
 
@@ -29,8 +26,6 @@ where `sum(X)` represents the sum of all the channel voltages of the cable conne
 
 The CLEAR input is a trigger that tells any connected Tricorder to clear the screen. After clearing the screen Tricorder starts accumulating and graphing data again as soon as it's available.
 
-The LEVEL attenuverter knob supports [low sensitivity and unipolar mode](SapphireAttenuverters.md),
-which are often helpful for making CV control easier to adjust.
+The LEVEL attenuverter knob supports [low sensitivity and unipolar mode](SapphireAttenuverters.md), which are often helpful for making CV control easier to adjust.
 
-Right-click on Tin to find options that make its panel border glow.
-See [neon borders](NeonBorders.md).
+Right-click on Tin to find options that make its panel border glow. See [neon borders](NeonBorders.md).
