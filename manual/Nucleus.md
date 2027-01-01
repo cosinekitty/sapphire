@@ -77,7 +77,7 @@ where **F**, **R**, and **V** are vectors, and
 * *μ* is the *magnetic coupling coefficient* that expresses how strong the magnetic force is relative to the repulsive and attractive forces. The value of *μ* is controlled by the MAGNET knob. The allowed range is &minus;1 ≤ *μ* ≤ +1. Negative values reverse the direction of the magnetic field compared to positive values.
 * **V** is the *effective velocity* difference between the two particles. The direction of the velocity vector is left as-is, but its magnitude is conditioned using a bicubic limiter to improve stability of the simulation. The bicubic formula used by Nucleus is:
 
-> *y* = 4*x*³ / (27*L*²)
+> *y* = *x* &minus; 4*x*³ / (27*L*²)
 
 where *y* is the effective speed, *x* is the raw speed, and *L* is the maximum allowed value of the effective speed. When |*x*| &gt; (3/2)*L*, the value of *y* is clamped to &plusmn;*L*.
 
