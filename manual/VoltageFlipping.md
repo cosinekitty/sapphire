@@ -21,4 +21,4 @@ Toggled voltage values are reflected in the polyphonic output port P. In the exa
 
 Toggled voltage values are also reflected in the vector that these modules send to any [Tricorder](Tricorder.md)-like module immediately to their right.
 
-The purpose of voltage flipping is to allow the patch designer to select from $2^3=8$ different variations on curves produced by these modules. This greatly multiplies the number of ways that chaotic vector signals can be created and combined with each other.
+The purpose of voltage flipping is to allow the patch designer to select from 2³&nbsp;=&nbsp;8 different variations on curves produced by these modules. This greatly multiplies the number of ways that chaotic vector signals can be created and combined with each other.

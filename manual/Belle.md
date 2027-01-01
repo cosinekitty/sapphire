@@ -149,7 +149,7 @@ The envelope display, the oscilloscope, and the ENV output always follow the new
 
 The **PAN** control is polyphonic, and allows common or independent control of the left/right position of each note in the stereo field. By default, PAN is 0 and sends equal output to both the left and right channels. Turning PAN to &minus;1 sends all the audio output to the left channel. A value of +1 sends all audio output to the right channel. 
 
-When shifted toward either side (left or right), power is incrementally boosted using the power identity $L^2 + R^2 = 1$. This means if you pan all the way to the right or left, the audio level on the single channel will increase by about 41% (or +3&nbsp;dB) to maintain consistent perceived loudness of the original signal being heard on both channels.
+When shifted toward either side (left or right), power is incrementally boosted using the power identity *L*² + *R*² = 1. This means if you pan all the way to the right or left, the audio level on the single channel will increase by about 41% (or +3&nbsp;dB) to maintain consistent perceived loudness of the original signal being heard on both channels.
 
 ---
 

@@ -10,13 +10,13 @@ https://www.youtube.com/watch?v=OxAhUkqFE5c
 
 Glee is based on the [Aizawa Attractor](http://www.3d-meier.de/tut19/Seite3.html), a system of three differential equations
 
-$$ \frac{\mathrm{d}x}{\mathrm{d}t} = (z - B)x - D y $$
+> d*x*/d*t* = (*z* &minus; *B*)*x* &minus; *Dy*
+>
+> d*y*/d*t* = *Dx* + (*z* &minus; *B*)*y*
+>
+> d*z*/d*t* = *C* + *Az* &minus; *z*³/3 &minus; (*x*² + *y*²)(1 + *Ez*) + *Fzx*³
 
-$$ \frac{\mathrm{d}y}{\mathrm{d}t} = D x + (z - B)y $$
-
-$$ \frac{\mathrm{d}z}{\mathrm{d}t} = C + A z - \frac{z^3}{3} - (x^2+y^2)(1 + E z) + F z x^3 $$
-
-The right sides of these equations are all functions of $x$, $y$, and $z$. The left sides are all rates of change of these variables with time.
+The right sides of these equations are all functions of *x*, *y*, and *z*. The left sides are all rates of change of these variables with time.
 
 The equations above convert the current location of a particle into a velocity vector that points in the direction the particle must move. No matter where the particle is, Glee calculates its velocity vector and uses it to update the particle's position vector.
 
@@ -31,7 +31,7 @@ Each output wanders smoothly within about &plusmn;5&nbsp;V, a range that suits m
 
 ### Knobs
 
-**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be $2^3=8$ times faster. Thus the speed can made $2^7=128$ times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
+**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be 2³&nbsp;=&nbsp;8 times faster. Thus the speed can be made 2⁷&nbsp;=&nbsp;128 times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
 
 However, you can right-click on the SPEED knob and toggle *Turbo mode*, which adds a +5 bonus to the SPEED value. This is the same as multiplying the effective speed by 32.
 
@@ -46,10 +46,10 @@ When Turbo Mode is enabled, the letter T appears on top of the SPEED knob:
 
 Glee supports 4 distinct *chaos modes* that are named after kinds of fruit. Each fruit name starts with the same letter as the Aizawa parameter being controlled:
 
-* Apple for $A$.
-* Banana for $B$.
-* Cantaloupe for $C$. (This mode is boring, but kept for backward compatibility.)
-* Elderberry for $E$.
+* Apple for *A*.
+* Banana for *B*.
+* Cantaloupe for *C*. (This mode is boring, but kept for backward compatibility.)
+* Elderberry for *E*.
 
 The selected parameter A, B, C, or E appears on top of the CHAOS knob.
 

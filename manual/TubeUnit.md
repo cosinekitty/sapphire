@@ -28,7 +28,7 @@ Extra control parameters DECAY and ANGLE are involved in reflections of negative
 
 This polarization idea is where we depart from traditional physics. Instead of the air pressure in the system being a real number, Tube Unit models air pressure as a complex number. The complex value of the pressure leaving the tube becomes a stereo output signal. The pressure's real value is used for the left channel, and the imaginary value is used for the right channel.
 
-More precisely, DECAY is a real factor $0 \le \rho \lt 1$ that attenuates the reflected pressure, and ANGLE is a complex factor $e ^ {i \theta}$ that rotates its stereo orientation.
+More precisely, DECAY is a real factor 0 ≤ *ρ* &lt; 1 that attenuates the reflected pressure, and ANGLE is a complex factor cos&nbsp;*θ* + *i*&nbsp;sin&nbsp;*θ* that rotates its stereo orientation.
 
 Complex-valued pressure waves keep bouncing back and forth in the tube, interacting with the piston and affecting the chamber pressure whenever the piston seal is open.
 

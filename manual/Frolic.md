@@ -10,13 +10,13 @@ https://www.youtube.com/watch?v=OxAhUkqFE5c
 
 Frolic is based on the [Rucklidge Attractor](http://www.3d-meier.de/tut19/Seite17.html), a system of three differential equations
 
-$$ \frac{\mathrm{d}x}{\mathrm{d}t} = -2 x + A y - y z $$
+> d*x*/d*t* = &minus;2*x* + *Ay* &minus; *yz*
+>
+> d*y*/d*t* = *x*
+>
+> d*z*/d*t* = &minus;*z* + *y*²
 
-$$ \frac{\mathrm{d}y}{\mathrm{d}t} = x $$
-
-$$ \frac{\mathrm{d}z}{\mathrm{d}t} = -z + y^2 $$
-
-The right sides of these equations are all functions of $x$, $y$, and $z$. The left sides are all rates of change of these variables with time.
+The right sides of these equations are all functions of *x*, *y*, and *z*. The left sides are all rates of change of these variables with time.
 
 The equations above convert the current location of a particle into a velocity vector that points in the direction the particle must move. No matter where the particle is, Frolic calculates its velocity vector and uses it to update the particle's position vector.
 
@@ -31,7 +31,7 @@ Each output wanders smoothly within about &plusmn;5&nbsp;V, a range that suits m
 
 ### Knobs
 
-**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be $2^3=8$ times faster. Thus the speed can made $2^7=128$ times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
+**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be 2³&nbsp;=&nbsp;8 times faster. Thus the speed can be made 2⁷&nbsp;=&nbsp;128 times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
 
 However, you can right-click on the SPEED knob and toggle *Turbo mode*, which adds a +5 bonus to the SPEED value. This is the same as multiplying the effective speed by 32.
 
@@ -41,7 +41,7 @@ When Turbo Mode is enabled, the letter T appears on top of the SPEED knob:
 
 ![SPEED button turbo mode indicator](images/chaos_turbo_mode.png)
 
-**CHAOS**: This knob controls the value of the $A$ parameter in the first equation. The value of $A$ ranges from 3.8 to 6.7, which was experimentally determined to give a wide range of orbital behavior: from highly ordered to highly chaotic. In other words, when the CHAOS knob is set all the way down (&minus;1), the value of $A$ is set to 3.8, resulting in a simple repeated loop. If CHAOS is all the way right (+1), the value of $A$ is set to 6.7 and the output of Frolic will be more chaotic.
+**CHAOS**: This knob controls the value of the *A* parameter in the first equation. The value of *A* ranges from 3.8 to 6.7, which was experimentally determined to give a wide range of orbital behavior: from highly ordered to highly chaotic. In other words, when the CHAOS knob is set all the way down (&minus;1), the value of *A* is set to 3.8, resulting in a simple repeated loop. If CHAOS is all the way right (+1), the value of *A* is set to 6.7 and the output of Frolic will be more chaotic.
 
 Turbo Mode is also available in the right-click menu of the Frolic panel.
 

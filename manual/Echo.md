@@ -160,7 +160,7 @@ This is useful for classic ducking effects—automatically lowering the volume o
 
 Whether in ENV or DCK mode, this control always clamps output voltages to the range 0V...+10V. Before clamping, the input voltage is compressed using a bicubic limiter, which prevents harsh envelope clipping. This makes the output voltage more useful as unipolar CV for things like VCAs or gates.
 
-For readers who like mathematical precision: in DCK mode, the output signal is $D = 10\mathrm{V} - E$, where $D$ is the output voltage in DCK mode and $E$ is output voltage in ENV mode, assuming everything but the mode is the same.
+For readers who like mathematical precision: in DCK mode, the output signal is *D* = 10&nbsp;V &minus; *E*, where *D* is the output voltage in DCK mode and *E* is output voltage in ENV mode, assuming everything but the mode is the same.
 
 #### Initialize this tap only
 
@@ -261,7 +261,7 @@ As always, the delay time is clamped to the range 0.1 seconds to 10 seconds. Whe
 * 0.1 seconds &rarr; 10 Hz
 * 10 seconds &rarr; 0.1 Hz
 
-The usable range of the RATE input port is $\pm \log_2(10) \approx \pm3.322$ octaves, and thus the same number of volts. Voltages outside that range are valid but are clamped to the range.
+The usable range of the RATE input port is &plusmn;log₂(10) ≈ &plusmn;3.322&nbsp;octaves, and thus the same number of volts. Voltages outside that range are valid but are clamped to the range.
 
 The reason RATE is more agile is that you can immediately change its value and the delay time will immediately start to adjust toward that new value; think of a physical tape drive whose reels have angular momentum that limits how quickly you can speed up or slow down the playback rate.
 

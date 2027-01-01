@@ -23,15 +23,15 @@ https://www.youtube.com/watch?v=5ZTE6D78Qsw
 
 I created [Frolic](Frolic.md), [Glee](Glee.md), and [Lark](Lark.md) before Zoo. They are all chaotic oscillators, each using a different attractor formula. See the documentation links for the exact formulas used in each case.
 
-All three attractor formulas follow the same pattern. In every case, you model a particle in 3D space whose position vector is $(x, y, z)$ and whose velocity vector is $(\dot{x}, \dot{y}, \dot{z})$. In every time step,
+All three attractor formulas follow the same pattern. In every case, you model a particle in 3D space whose position vector is (*x*, *y*, *z*) and whose velocity vector is (d*x*/d*t*, d*y*/d*t*, d*z*/d*t*). In every time step,
 
-$$ \dot{x} = v_x(x,y,z) $$
+> d*x*/d*t* = *vx*(*x*, *y*, *z*)
+>
+> d*y*/d*t* = *vy*(*x*, *y*, *z*)
+>
+> d*z*/d*t* = *vz*(*x*, *y*, *z*)
 
-$$ \dot{y} = v_y(x,y,z) $$
-
-$$ \dot{z} = v_z(x,y,z) $$
-
-The functions $v_x$, $v_y$, and $v_z$ are particular to each kind of chaotic oscillator.
+The functions *vx*, *vy*, and *vz* are particular to each kind of chaotic oscillator.
 
 Zoo is a generalization of chaotic oscillators that use a particle's position to determine the direction and speed (the *velocity vector*) it must have at that moment in time. The velocity vector in turn causes a small update in position for each small time increment of the VCV Rack simulation.
 
@@ -47,7 +47,7 @@ You are allowed to use the variables `x`, `y`, `z` for the particle's position, 
 
 Division is supported only when the denominator has a constant numeric value. For example, `x/3.7` is allowed, but `x/a` is not allowed.
 
-You can use `^` for exponentiation. The exponent must be an integer 1..9. For example, `(x+a)^2` means $(x+a)^2$.
+You can use `^` for exponentiation. The exponent must be an integer 1..9. For example, `(x+a)^2` means (*x* + *a*)².
 
 You can use parentheses to group expressions. The usual rules of operator precedence apply: `a+b*x` means the same as `a+(b*x)`, not `(a+b)*x`, because multiplication has higher precedence than addition.
 

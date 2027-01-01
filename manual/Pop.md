@@ -32,7 +32,7 @@ The output channel count slider in the context menu allows you to select a numbe
 
 The SPEED knob ranges from &minus;7 to +7. The default value is 0, which results in a mean pulse rate of 2&nbsp;Hz. This frequency was chosen to match the default frequency of the [VCV LFO](https://library.vcvrack.com/Fundamental/LFO).
 
-Each time you increase the SPEED by 1, it doubles the mean pulse frequency. In other words, just like a V/OCT input, every volt represents an octave. Therefore, you can increase the speed by a factor of $2^7=128$ by turning the SPEED knob all the way to +7. This results in a mean pulse rate of 256&nbsp;Hz. If you turn SPEED all the way down to &minus;7, the effective frequency is $2^{-6}=\frac{1}{64}$ Hz, resulting in less than one pulse per minute on average.
+Each time you increase the SPEED by 1, it doubles the mean pulse frequency. In other words, just like a V/OCT input, every volt represents an octave. Therefore, you can increase the speed by a factor of 2⁷&nbsp;=&nbsp;128 by turning the SPEED knob all the way to +7. This results in a mean pulse rate of 256&nbsp;Hz. If you turn SPEED all the way down to &minus;7, the effective frequency is 2⁻⁶&nbsp;=&nbsp;1/64&nbsp;Hz, resulting in less than one pulse per minute on average.
 
 To use the SPEED CV input as a V/OCT control, right-click its attenuverter knob and choose [Configure for V/OCT](SapphireAttenuverters.md#Configure-for-V-OCT). This sets the attenuverter to exactly +100%.
 

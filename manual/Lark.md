@@ -10,13 +10,13 @@ https://www.youtube.com/watch?v=_ufJe73IkRg
 
 Lark is based on the [Dequan Li attractor](http://www.3d-meier.de/tut19/Seite9.html), a system of three differential equations
 
-$$ \frac{\mathrm{d}x}{\mathrm{d}t} = A (y - x) + D x z $$
+> d*x*/d*t* = *A*(*y* &minus; *x*) + *Dxz*
+>
+> d*y*/d*t* = *Kx* + *Fy* &minus; *xz*
+>
+> d*z*/d*t* = *Cz* + *xy* &minus; *Ex*²
 
-$$ \frac{\mathrm{d}y}{\mathrm{d}t} = K x + F y - x z $$
-
-$$ \frac{\mathrm{d}z}{\mathrm{d}t} = C z + x y - E x^2 $$
-
-The right sides of these equations are all functions of $x$, $y$, and $z$. The left sides are all rates of change of these variables with time.
+The right sides of these equations are all functions of *x*, *y*, and *z*. The left sides are all rates of change of these variables with time.
 
 The equations above convert the current location of a particle into a velocity vector that points in the direction the particle must move. No matter where the particle is, Lark calculates its velocity vector and uses it to update the particle's position vector.
 
@@ -35,7 +35,7 @@ Each output wanders smoothly within about &plusmn;5&nbsp;V, a range that suits m
 
 ### Knobs
 
-**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be $2^3=8$ times faster. Thus the speed can made $2^7=128$ times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
+**SPEED**: This knob allows varying how fast the simulation runs. The default speed is 0, but speed may be set anywhere from &minus;7 to +7. Each unit on this knob's scale represents a factor of 2. That means when you change SPEED from 0 to +3, it will be 2³&nbsp;=&nbsp;8 times faster. Thus the speed can be made 2⁷&nbsp;=&nbsp;128 times slower than the default by turning the SPEED knob all the way to the left, or 128 times faster than the default by turning it all the way to the right.
 
 However, you can right-click on the SPEED knob and toggle *Turbo mode*, which adds a +5 bonus to the SPEED value. This is the same as multiplying the effective speed by 32.
 
@@ -49,14 +49,14 @@ When Turbo Mode is enabled, the letter T appears on top of the SPEED knob:
 
 Lark supports 4 distinct *chaos modes* that are named after types of animals. Each animal name starts with the same letter as the Dequan Li parameter being controlled:
 
-* Aardvark for $A$.
-* Elephant for $E$.
-* Ferret for $F$.
-* Kangaroo for $K$.
+* Aardvark for *A*.
+* Elephant for *E*.
+* Ferret for *F*.
+* Kangaroo for *K*.
 
 The selected parameter A, E, F, or K appears on top of the CHAOS knob.
 
-(The parameters $C$ and $D$ do not appear as chaos mode options because I discovered they did not produce sufficiently interesting or different behavior from the other parameters.)
+(The parameters *C* and *D* do not appear as chaos mode options because I discovered they did not produce sufficiently interesting or different behavior from the other parameters.)
 
 You can change the chaos mode by right-clicking on the CHAOS knob and selecting one of the chaos mode options:
 

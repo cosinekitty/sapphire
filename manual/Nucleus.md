@@ -65,21 +65,21 @@ The particles are labeled A, B, C, D, and E. Particle A is the input particle. N
 
 By controlling Particle A's position, the other particles experience varying forces that cause them to move and interact with each other. The output positions of the particles B, C, D, E yield four vectors that have three dimensions each, for a total of 12 output voltages.
 
-The equation for the force vector between a pair of particles $i$ and $j$ is
+The equation for the force vector between a pair of particles *i* and *j* is
 
-$$ \overrightarrow F_{ij} = \left( R - \frac{1}{R^3} \right) \overrightarrow R + \frac{\mu}{R^3} \left( \overrightarrow V \times \overrightarrow R \right) $$
+> **F**(*i*, *j*) = (*d* &minus; 1/*d*³) **R** + (*μ*/*d*³) (**V** &times; **R**)
 
-where
+where **F**, **R**, and **V** are vectors, and
 
-* $\overrightarrow F_{ij}$ is the force of particle $j \in \lbrace \mathrm A, \mathrm B, \mathrm C, \mathrm D, \mathrm E \rbrace$ acting on particle $i \in \lbrace \mathrm A, \mathrm B, \mathrm C, \mathrm D, \mathrm E \rbrace$ where $i \ne j$. By Newton's laws, this force is equally strong but opposite in direction to the force of particle $i$ acting on particle $j$. That is, $\overrightarrow F_{ij} = -\overrightarrow F_{ji}$ for all pairs of distinct particles. This force symmetry is required for a realistic and stable simulation; otherwise, it is possible for the particles to explode in all directions!
-* $\overrightarrow R$ is the relative difference in position between the two particles: $\overrightarrow R = \overrightarrow r_j - \overrightarrow r_i$.
-* $R = | \overrightarrow R |$ is the scalar distance between particles $i$ and $j$.
-* $\mu$ is the *magnetic coupling coefficient* that expresses how strong the magnetic force is relative to the repulsive and attractive forces. The value of $\mu$ is controlled by the MAGNET knob. The allowed range is $-1 \le \mu \le +1$. Negative values reverse the direction of the magnetic field compared to positive values.
-* $\overrightarrow V$ is the *effective velocity* difference between the two particles. The direction of the velocity vector is left as-is, but its magnitude is conditioned using a bicubic limiter to improve stability of the simulation. The bicubic formula used by Nucleus is:
+* **F**(*i*, *j*) is the force of particle *j* acting on particle *i*, where *i* and *j* are any two different particles from A, B, C, D, and E. By Newton's laws, this force is equally strong but opposite in direction to the force of particle *i* acting on particle *j*. That is, **F**(*i*, *j*) = &minus;**F**(*j*, *i*) for all pairs of distinct particles. This force symmetry is required for a realistic and stable simulation; otherwise, it is possible for the particles to explode in all directions!
+* **R** is the relative difference in position between the two particles: **R** = **r**(*j*) &minus; **r**(*i*), where **r**(*i*) and **r**(*j*) are the positions of the particles.
+* *d* = |**R**| is the scalar distance between particles *i* and *j*.
+* *μ* is the *magnetic coupling coefficient* that expresses how strong the magnetic force is relative to the repulsive and attractive forces. The value of *μ* is controlled by the MAGNET knob. The allowed range is &minus;1 ≤ *μ* ≤ +1. Negative values reverse the direction of the magnetic field compared to positive values.
+* **V** is the *effective velocity* difference between the two particles. The direction of the velocity vector is left as-is, but its magnitude is conditioned using a bicubic limiter to improve stability of the simulation. The bicubic formula used by Nucleus is:
 
-$$ y = \frac {4 x^3} {27 L^2} $$
+> *y* = 4*x*³ / (27*L*²)
 
-where $y$ is the effective speed, $x$ is the raw speed, and $L$ is the maximum allowed value of the effective speed. When $|x| \gt \frac{3}{2} L$, the value of $y$ is clamped to $\pm L$.
+where *y* is the effective speed, *x* is the raw speed, and *L* is the maximum allowed value of the effective speed. When |*x*| &gt; (3/2)*L*, the value of *y* is clamped to &plusmn;*L*.
 
 The three inputs for Particle A's position vector are amplitude-controlled by the IN level control group.
 
