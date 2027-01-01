@@ -671,7 +671,7 @@ namespace Sapphire
                 configControlGroup("Chaos spread", CHAOS_SPREAD_PARAM, CHAOS_SPREAD_ATTEN, CHAOS_SPREAD_CV_INPUT, -1, +1, 0, "%", 0, 100);
                 configButton(CHAOS_RANDOMIZE_BUTTON_PARAM, "Randomize chaotic CV");
                 configButton(CHAOS_FREEZE_BUTTON_PARAM);
-                configButton(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM);
+                configButton(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM)->defaultValue = 1;
                 configButton(CHAOS_TOGGLE_POLY_PARAM, "Toggle all mono/poly");
                 attenuverterChaosOptIn(CHAOS_SPEED_ATTEN, ChaoticModulation::Monophonic);
             }

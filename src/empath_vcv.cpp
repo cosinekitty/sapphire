@@ -822,7 +822,7 @@ namespace Sapphire
                     configButton(CHAOS_STEREO_BUTTON_PARAM);
                     configButton(CHAOS_RANDOMIZE_BUTTON_PARAM, "Randomize chaotic CV");
                     configButton(CHAOS_FREEZE_BUTTON_PARAM);
-                    configButton(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM);
+                    configButton(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM)->defaultValue = 1;
                     attenuverterChaosOptIn(CASCADE_ATTEN, ChaoticModulation::Stereo);
                     attenuverterChaosOptIn(CHAOS_SPEED_ATTEN, ChaoticModulation::Monophonic);
                     attenuverterChaosOptIn(INPUT_GAIN_ATTEN, ChaoticModulation::Stereo);
@@ -836,6 +836,15 @@ namespace Sapphire
                     speedChaos.initialize();
                     chaosAntiClickSmoother.initialize();
                     requestedCableCount.store(0);
+                    params.at(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM).setValue(1);     // display voltage colors on attenuverters by default
+                }
+
+                void paramsFromJson(json_t* root) override
+                {
+                    // Sapphire 2.6.004 had Empath, but not the "display chaos voltages" button.
+                    // Patches from that version have no value for it, so keep their colors turned off.
+                    params.at(CHAOS_DISPLAY_VOLTAGES_BUTTON_PARAM).setValue(0);
+                    EmpathModule::paramsFromJson(root);
                 }
 
                 void onReset(const ResetEvent& e) override
