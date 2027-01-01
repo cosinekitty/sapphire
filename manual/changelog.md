@@ -1,5 +1,9 @@
 ## Sapphire change log
 
+### 2.6.011 (1 Jan 2027)
+
+- Fixed a bug in [Tube Unit](TubeUnit.md) that crashed VCV Rack when the engine sample rate was 22050 Hz or lower and the ROOT frequency was turned up very high.
+
 ### 2.6.010 (27 Dec 2026)
 
 - [Belle](Belle.md#Model-selection) has a new **silence** model, for when you use Belle only to control another module through its ENV, PITCH, and EOC outputs. It makes no audio and uses very little CPU. While silence is selected, the knobs in the 3&times;4 grid that have no effect in this model are shaded gray and can't be turned.
