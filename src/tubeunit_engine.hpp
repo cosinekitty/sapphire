@@ -95,7 +95,14 @@ namespace Sapphire
 
         void setSampleRate(float sampleRateHz)
         {
-            sampleRate = sampleRateHz;
+            if (sampleRateHz != sampleRate)
+            {
+                // The waves stored in the delay lines are spaced for the old sample rate.
+                // Silence them, so they don't keep echoing at the wrong speed.
+                outbound.clear();
+                inbound.clear();
+                sampleRate = sampleRateHz;
+            }
         }
 
         void setRootFrequency(float rootFrequencyHz)

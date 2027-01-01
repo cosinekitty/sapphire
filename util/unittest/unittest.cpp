@@ -1810,6 +1810,56 @@ static int TubeUnitTest_Stability(float sampleRate)
 }
 
 
+static double TubeUnitTest_Rms(Sapphire::TubeUnitEngine& engine, int nsamples)
+{
+    double sum = 0;
+    for (int i = 0; i < nsamples; ++i)
+    {
+        float left, right;
+        engine.process(left, right, 0.0f, 0.0f);
+        sum += static_cast<double>(left) * left;
+    }
+    return std::sqrt(sum / nsamples);
+}
+
+
+static int TubeUnitTest_RateChange(float oldRate, float newRate)
+{
+    // Changing the sample rate must silence the waves stored in the delay lines.
+    // Setting the same sample rate again must leave them alone.
+    const std::string caller =
+        "TubeUnitTest_RateChange(" + std::to_string(static_cast<int>(oldRate)) +
+        ", " + std::to_string(static_cast<int>(newRate)) + ")";
+
+    Sapphire::TubeUnitEngine engine;
+    engine.setAgcEnabled(false);
+    engine.setSampleRate(oldRate);
+    engine.setAirflow(1.0f);
+    engine.setRootFrequency(26.5f);
+    engine.setReflectionAngle(M_PI * 0.1f);
+    engine.setSpringConstant(0.5f);
+    engine.setBypassWidth(6.0f);
+    engine.setBypassCenter(5.0f);
+
+    TubeUnitTest_Rms(engine, static_cast<int>(2 * oldRate));    // let the sound settle
+    const double before = TubeUnitTest_Rms(engine, static_cast<int>(oldRate / 4));
+
+    engine.setSampleRate(oldRate);
+    const double same = TubeUnitTest_Rms(engine, static_cast<int>(oldRate / 4));
+
+    engine.setSampleRate(newRate);
+    const double after = TubeUnitTest_Rms(engine, static_cast<int>(newRate / 40));
+
+    printf("%s: RMS before=%g, same rate=%g, after=%g\n", caller.c_str(), before, same, after);
+    if (same < 0.8 * before)
+        return Fail(caller, "Setting the same sample rate changed the sound.");
+    if (after > 0.5 * before)
+        return Fail(caller, "The delay lines were not silenced.");
+
+    return Pass(caller);
+}
+
+
 static int TubeUnitTest()
 {
     // The ROOT knob goes up to 1024 Hz. At low sample rates, the tube is then
@@ -1825,6 +1875,9 @@ static int TubeUnitTest()
         TubeUnitTest_Stability(16000.0f) ||
         TubeUnitTest_Stability(22050.0f) ||
         TubeUnitTest_Stability(44100.0f) ||
+        TubeUnitTest_RateChange(44100.0f, 48000.0f) ||
+        TubeUnitTest_RateChange(48000.0f, 96000.0f) ||
+        TubeUnitTest_RateChange(96000.0f, 44100.0f) ||
         Pass("TubeUnitTest")
     ;
 }
