@@ -224,15 +224,18 @@ namespace Sapphire
             // Thus the tube must be 1/4 the length of the number of samples for a period of the root frequency.
 
             // Divide wavelength by 2 because we have both inbound and outbound delay lines.
-            // Add extra samples needed for the interpolator window, and round up to next higher integer.
-            double roundTripSamples = (sampleRate / (2.0 * rootFrequency));
+            // The outbound line must be long enough to fill the interpolator window,
+            // and the inbound line must hold at least one sample.
+            // At very low sample rates, this limits the highest frequency the tube can reach.
+            constexpr std::size_t minOutbound = windowSteps + 1;
+            constexpr std::size_t minInbound = 1;
+            double roundTripSamples = std::max<double>(minOutbound + minInbound, sampleRate / (2.0 * rootFrequency));
 
+            // Split the round trip evenly if possible. When the outbound half would be too short,
+            // move samples to it from the inbound half. Only the total length determines the pitch.
             std::size_t nsamples = static_cast<std::size_t>(std::floor(roundTripSamples));
-            std::size_t smallerHalf = nsamples / 2;
-            std::size_t largerHalf = nsamples - smallerHalf;
-
-            if (largerHalf < windowSteps + 1)
-                throw std::logic_error("outbound delay line is not large enough for interpolation.");
+            std::size_t largerHalf = std::max<std::size_t>(minOutbound, nsamples - nsamples/2);
+            std::size_t smallerHalf = nsamples - largerHalf;
 
             outbound.setLength(largerHalf + windowSteps);
             inbound.setLength(smallerHalf);

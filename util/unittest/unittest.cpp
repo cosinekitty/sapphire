@@ -6,6 +6,7 @@
 #include <string>
 #include "sapphire_engine.hpp"
 #include "galaxy_engine.hpp"
+#include "tubeunit_engine.hpp"
 #include "wavefile.hpp"
 #include "chaos.hpp"
 #include "chaos_fountain.hpp"
@@ -52,6 +53,7 @@ static int PopTest();
 static int QuadraticTest();
 static int ReadWave();
 static int TaperTest();
+static int TubeUnitTest();
 
 static int FountainInitBootstrap();
 
@@ -74,6 +76,7 @@ static const UnitTest CommandTable[] =
     { "readwave",   ReadWave            },
     { "scale",      AutoScale           },
     { "taper",      TaperTest           },
+    { "tubeunit",   TubeUnitTest        },
     { nullptr, nullptr }
 };
 
@@ -1726,6 +1729,60 @@ static int CalculatorTest()
         Calc_Bytecode("a^9", a, b, c, std::pow(a, 9.0)) ||
         Calc_Bytecode("a^9 + b^8 + c^(3+4) + a^6 + b^5", a, b, c, std::pow(a,9.0) + std::pow(b,8.0) + std::pow(c,7.0) + std::pow(a,6.0) + std::pow(b,5.0)) ||
         ProgChaosTest()
+    ;
+}
+
+
+//---------------------------------------------------------------------------------------
+
+
+static int TubeUnitTest_Case(float sampleRate, float rootFrequency)
+{
+    const std::string caller =
+        "TubeUnitTest(rate=" + std::to_string(static_cast<int>(sampleRate)) +
+        ", root=" + std::to_string(static_cast<int>(rootFrequency)) + ")";
+
+    try
+    {
+        Sapphire::TubeUnitEngine engine;
+        engine.setSampleRate(sampleRate);
+        engine.setRootFrequency(rootFrequency);
+        engine.setAirflow(1.0f);
+
+        float peak = 0;
+        const int nsamples = static_cast<int>(sampleRate);
+        for (int i = 0; i < nsamples; ++i)
+        {
+            float left, right;
+            engine.process(left, right, 0.0f, 0.0f);
+            if (!std::isfinite(left) || !std::isfinite(right))
+                return Fail(caller, "Non-finite output at sample " + std::to_string(i));
+            peak = std::max({peak, std::abs(left), std::abs(right)});
+        }
+
+        if (peak <= 0)
+            return Fail(caller, "The output is silent.");
+
+        return Pass(caller);
+    }
+    catch (const std::exception& ex)
+    {
+        return Fail(caller, std::string("EXCEPTION: ") + ex.what());
+    }
+}
+
+
+static int TubeUnitTest()
+{
+    // The ROOT knob goes up to 1024 Hz. At low sample rates, the tube is then
+    // so short that it needs special care to fill the interpolator window.
+    return
+        TubeUnitTest_Case(11025.0f, 1024.0f) ||
+        TubeUnitTest_Case(22050.0f, 1002.0f) ||
+        TubeUnitTest_Case(22050.0f, 1003.0f) ||
+        TubeUnitTest_Case(22050.0f, 1024.0f) ||
+        TubeUnitTest_Case(44100.0f, 1024.0f) ||
+        Pass("TubeUnitTest")
     ;
 }
 
