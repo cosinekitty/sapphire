@@ -3,6 +3,7 @@
 ### 2.6.011 (1 Jan 2027)
 
 - Fixed a bug in [Tube Unit](TubeUnit.md) that crashed VCV Rack when the engine sample rate was 22050 Hz or lower and the ROOT frequency was turned up very high.
+- Fixed a bug in Tube Unit: at engine sample rates of 16000 Hz or lower, it made the wrong sound, even with its initial settings. Now it sounds much as it does at higher sample rates. Patches that use Tube Unit at these low sample rates will sound different; at 22050 Hz and higher, they sound the same as before.
 
 ### 2.6.010 (27 Dec 2026)
 

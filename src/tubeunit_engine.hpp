@@ -288,7 +288,20 @@ namespace Sapphire
             else
             {
                 // Update the pressure in the mouth by adding inbound airflow and subtracting outbound airflow.
-                mouthPressure += (airflow - bypassFlowRate) / (mouthVolume * sampleRate);
+                complex_t pressureChange = (airflow - bypassFlowRate) / (mouthVolume * sampleRate);
+
+                // The bypass leaks away a fraction of the pressure difference on each sample.
+                // When the bypass is fully open, that fraction is `maxLeak`.
+                // If it exceeds 2, which happens at sample rates below 16667 Hz, each step overshoots
+                // by more than the step before, and the pressure blows up.
+                // Near or beyond that limit, use the exact exponential decay, which can't overshoot.
+                // Higher sample rates keep the original formula, so that existing patches sound the same.
+                const float maxLeak = bypassResistance / (mouthVolume * sampleRate);
+                const float leak = bypassFraction * maxLeak;
+                if (maxLeak > 1.9f && leak > 1.0e-4f)
+                    pressureChange *= -std::expm1(-leak) / leak;
+
+                mouthPressure += pressureChange;
             }
 
             // Update the piston's position and speed using F=ma,

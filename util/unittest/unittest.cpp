@@ -1772,6 +1772,44 @@ static int TubeUnitTest_Case(float sampleRate, float rootFrequency)
 }
 
 
+static int TubeUnitTest_Stability(float sampleRate)
+{
+    // Use the same settings as a freshly initialized Tube Unit module.
+    // Without the limiter, the raw output must stay at a reasonable level.
+    // At low sample rates, the mouth pressure used to blow up, with peaks in the thousands.
+    const std::string caller = "TubeUnitTest_Stability(rate=" + std::to_string(static_cast<int>(sampleRate)) + ")";
+
+    Sapphire::TubeUnitEngine engine;
+    engine.setSampleRate(sampleRate);
+    engine.setAgcEnabled(false);
+    engine.setAirflow(1.0f);
+    engine.setRootFrequency(26.5f);
+    engine.setReflectionDecay(0.5f);
+    engine.setReflectionAngle(M_PI * 0.1f);
+    engine.setSpringConstant(0.5f);
+    engine.setBypassWidth(6.0f);
+    engine.setBypassCenter(5.0f);
+    engine.setVortex(0.0f);
+
+    float peak = 0;
+    const int nsamples = static_cast<int>(4 * sampleRate);
+    for (int i = 0; i < nsamples; ++i)
+    {
+        float left, right;
+        engine.process(left, right, 0.0f, 0.0f);
+        if (!std::isfinite(left) || !std::isfinite(right))
+            return Fail(caller, "Non-finite output at sample " + std::to_string(i));
+        peak = std::max({peak, std::abs(left), std::abs(right)});
+    }
+
+    printf("%s: peak = %g\n", caller.c_str(), peak);
+    if (peak < 0.1f || peak > 5.0f)
+        return Fail(caller, "Peak output level is out of range.");
+
+    return Pass(caller);
+}
+
+
 static int TubeUnitTest()
 {
     // The ROOT knob goes up to 1024 Hz. At low sample rates, the tube is then
@@ -1782,6 +1820,11 @@ static int TubeUnitTest()
         TubeUnitTest_Case(22050.0f, 1003.0f) ||
         TubeUnitTest_Case(22050.0f, 1024.0f) ||
         TubeUnitTest_Case(44100.0f, 1024.0f) ||
+        TubeUnitTest_Stability(11025.0f) ||
+        TubeUnitTest_Stability(12000.0f) ||
+        TubeUnitTest_Stability(16000.0f) ||
+        TubeUnitTest_Stability(22050.0f) ||
+        TubeUnitTest_Stability(44100.0f) ||
         Pass("TubeUnitTest")
     ;
 }
